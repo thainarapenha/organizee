@@ -1,9 +1,13 @@
+
 import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
+import { Pressable } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 
 import { HeaderComponent } from "@/components/Header/Header";
 import { Button } from "@/components/Button/Button";
 import theme from "@/theme/lightTheme";
+
 
 import {
   Container,
@@ -15,14 +19,17 @@ import {
   Label,
   Input,
   ButtonContainer,
+  PasswordInput,
+  PasswordInputContainer,
 } from "./RegisterPresenterScreen.styles";
 
 export const RegisterPresenterScreen = () => {
   const navigation = useNavigation();
 
   const [name, setName] = useState("");
-  const [whatsapp, setWhatsapp] = useState("");
-  const [houseName, setHouseName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <Container>
@@ -44,31 +51,62 @@ export const RegisterPresenterScreen = () => {
               value={name}
               onChangeText={setName}
               placeholderTextColor={`${theme.colors.black}99`}
+              autoCapitalize="words"
+              autoCorrect={false}
+              autoComplete="name"
+              returnKeyType="next"
             />
           </FieldContainer>
 
           <FieldContainer>
-            <Label>Telefone (WhatsApp)</Label>
+            <Label>E-mail</Label>
 
             <Input
-              placeholder="(00)0 0000-0000"
-              value={whatsapp}
-              onChangeText={setWhatsapp}
+              placeholder="maria@exemplo.com"
+              value={email}
+              onChangeText={setEmail}
               placeholderTextColor={`${theme.colors.black}99`}
-              keyboardType="phone-pad"
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+              returnKeyType="next"
             />
           </FieldContainer>
 
           <FieldContainer>
-            <Label>Qual nome do seu apê?</Label>
+            <Label>Crie uma senha</Label>
 
-            <Input
-              placeholder="Ex.: República Aurora"
-              value={houseName}
-              onChangeText={setHouseName}
-              placeholderTextColor={`${theme.colors.black}99`}
-            />
+            <PasswordInputContainer>
+              <PasswordInput
+                placeholder="Digite sua senha"
+                value={password}
+                onChangeText={setPassword}
+                placeholderTextColor={`${theme.colors.black}99`}
+                secureTextEntry={!showPassword}
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="new-password"
+                returnKeyType="done"
+              />
+
+              <Pressable
+                onPress={() => setShowPassword((current) => !current)}
+                hitSlop={10}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  showPassword ? "Ocultar senha" : "Mostrar senha"
+                }
+              >
+                <Ionicons
+                  name={showPassword ? "eye-off-outline" : "eye-outline"}
+                  size={22}
+                  color={theme.colors.black}
+                />
+              </Pressable>
+            </PasswordInputContainer>
           </FieldContainer>
+
         </Form>
 
         <ButtonContainer>

@@ -5,6 +5,7 @@ import { DashboardPresenterScreen } from "@/presentation/DashboardPresenterScree
 import { CreateTaskPresenterScreen } from "@/presentation/CreateTaksPresenterScreen";
 import { StartPresenterScreen } from "@/presentation/StartPresenterScreen";
 import { RegisterPresenterScreen } from "@/presentation/RegisterPresenterScreen";
+import { LoginPresenterScreen } from "@/presentation/LoginPresenterScreen";
 import { HistoryPresenterScreen } from "@/presentation/HistoryPresenterScreen";
 
 const Stack = createNativeStackNavigator();
@@ -27,6 +28,11 @@ export const StackRoutes = () => {
         <Stack.Screen
           name="Register"
           component={RegisterPresenterScreen}
+        />
+
+        <Stack.Screen
+          name="Login"
+          component={LoginPresenterScreen}
         />
 
         <Stack.Screen
