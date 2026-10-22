@@ -1,13 +1,13 @@
 import styled from "styled-components/native";
 
-import type { TaskStatus } from "@/data/mocks/tasks";
+import type { TaskItemStatus } from "@/types/tasks";
 
 interface TitleProps {
   completed: boolean;
 }
 
 interface StatusProps {
-  status: TaskStatus;
+  status: TaskItemStatus;
 }
 
 interface CheckboxProps {
@@ -21,6 +21,7 @@ export const Container = styled.View`
   flex-direction: row;
   align-items: center;
 
+  margin-vertical: 4px;
   padding: 12px;
 
   border-radius: 12px;

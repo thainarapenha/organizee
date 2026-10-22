@@ -10,6 +10,16 @@ const theme = {
     white: "#FFFFFF",
     gray_50: "#eeeeee",
 
+    background: "#F4F7FA",
+    surface: "#FFFFFF",
+    text: "#1B1F27",
+    muted: "#8A93A3",
+    track: "#E8ECF3",
+    primarySoft: "#FCEFC7",
+    primaryBorder: "#F3D58A",
+    primaryText: "#5C4300",
+    dangerSoft: "#FDE6EA",
+
   },
 
   font_family: {

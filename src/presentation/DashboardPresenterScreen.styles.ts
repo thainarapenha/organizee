@@ -1,85 +1,92 @@
 import styled from "styled-components/native";
 
+interface TabProps {
+  isActive: boolean;
+}
+
 export const Container = styled.View`
   flex: 1;
-  width: 100%;
-  align-items: center;
-  background-color: ${({ theme }) => theme.colors.primary};
-`;
-
-export const HeaderContainer = styled.View`
-  width: 100%;
-
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
-
-  padding: 48px 6% 32px;
-`;
-
-export const HeaderTextContainer = styled.View`
-  flex: 1;
-  justify-content: center;
-`;
-
-export const Title = styled.Text`
-  color: ${({ theme }) => theme.colors.black};
-
-  font-size: ${({ theme }) => theme.font_size.md}px;
-  font-family: ${({ theme }) => theme.font_family.bold};
-`;
-
-export const Subtitle = styled.Text`
-  margin-top: 4px;
-
-  color: ${({ theme }) => theme.colors.black};
-
-  font-size: ${({ theme }) => theme.font_size.sm}px;
-  font-family: ${({ theme }) => theme.font_family.regular};
-`;
-
-export const UserImage = styled.Image`
-  width: 46px;
-  height: 46px;
-
-  border-radius: 28px;
-`;
-
-export const ContainerText = styled.View`
-  position: relative;
-  bottom: 0;
-
-  width: 100%;
-  height: 85%;
-
-  padding: 8% 8%;
-
-  border-top-left-radius: 22px;
-  border-top-right-radius: 22px;
-
-  background-color: ${({ theme }) => theme.colors.white};
-`;
-
-export const TitleSection = styled.Text`
-  margin-bottom: 16px;
-
-  color: ${({ theme }) => theme.colors.black};
-  font-size: ${({ theme }) => theme.font_size.md}px;
-  font-family: ${({ theme }) => theme.font_family.bold};
+  background-color: ${({ theme }) => theme.colors.background};
 `;
 
 export const ScrollContainer = styled.ScrollView.attrs({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: {
-    paddingBottom: 80,
+    paddingTop: 56,
+    paddingBottom: 140,
+    paddingHorizontal: 20,
   },
 })`
   flex: 1;
   width: 100%;
 `;
 
-export const ContainerInfo = styled.View`
-  width: 100%;
-  gap: 16px;
+export const MonthButton = styled.View`
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+`;
+
+export const MonthText = styled.Text`
+  color: ${({ theme }) => theme.colors.text};
+  font-size: ${({ theme }) => theme.font_size.xl}px;
+  font-family: ${({ theme }) => theme.font_family.bold};
+`;
+
+export const Tabs = styled.View`
+  flex-direction: row;
+  margin-top: 16px;
+  padding: 4px;
+  border-radius: 20px;
+  background-color: ${({ theme }) => theme.colors.track};
+`;
+
+export const TabButton = styled.Pressable<TabProps>`
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-radius: 16px;
+  background-color: ${({ theme, isActive }) =>
+    isActive ? theme.colors.surface : "transparent"};
+`;
+
+export const TabText = styled.Text<TabProps>`
+  color: ${({ theme, isActive }) =>
+    isActive ? theme.colors.text : theme.colors.muted};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.bold};
+`;
+
+export const TabCount = styled.Text<TabProps>`
+  color: ${({ theme, isActive }) =>
+    isActive ? theme.colors.text : theme.colors.muted};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.regular};
+`;
+
+export const SectionHeader = styled.View`
+  flex-direction: row;
+  align-items: center;
+  margin-top: 24px;
+  margin-bottom: 12px;
+`;
+
+export const SectionLabel = styled.Text`
+  flex: 1;
+  color: ${({ theme }) => theme.colors.text};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  letter-spacing: 1px;
+  font-family: ${({ theme }) => theme.font_family.bold};
+`;
+
+export const EmptyText = styled.Text`
+  margin-top: 32px;
+  text-align: center;
+  color: ${({ theme }) => theme.colors.muted};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.regular};
 `;

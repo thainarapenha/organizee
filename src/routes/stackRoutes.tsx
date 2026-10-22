@@ -37,6 +37,7 @@ export const StackRoutes = () => {
 
         <Stack.Screen
           name="Dashboard"
+
           component={DashboardPresenterScreen}
         />
 

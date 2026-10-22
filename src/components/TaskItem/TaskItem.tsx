@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 
-import type { Task } from "@/data/mocks/tasks";
+import type { TaskItemData } from "@/types/tasks";
 import theme from "@/theme/lightTheme";
 
 import {
@@ -16,21 +16,33 @@ import {
 } from "./TaskItem.styles";
 
 interface TaskItemProps {
-  task: Task;
+  task: TaskItemData;
+  onToggle?: () => void;
 }
 
-export const TaskItem = ({ task }: TaskItemProps) => {
-  const [completed, setCompleted] = useState(
+export const TaskItem = ({ task, onToggle }: TaskItemProps) => {
+  const [localCompleted, setLocalCompleted] = useState(
     task.status === "concluido"
   );
 
+  const completed = onToggle
+    ? task.status === "concluido"
+    : localCompleted;
+
   const handleToggle = () => {
-    setCompleted((current) => !current);
+    if (onToggle) {
+      onToggle();
+      return;
+    }
+
+    setLocalCompleted((current) => !current);
   };
 
   const currentStatus = completed
     ? "concluido"
-    : task.status;
+    : task.status === "concluido"
+      ? "pendente"
+      : task.status;
 
   return (
     <Container>
@@ -42,32 +54,22 @@ export const TaskItem = ({ task }: TaskItemProps) => {
       </IconContainer>
 
       <InfoContainer>
-        <Title completed={completed}>
-          {task.title}
-        </Title>
+        <Title completed={completed}>{task.title}</Title>
 
         <StatusContainer>
-          <Status status={currentStatus}>
-            {currentStatus}
-          </Status>
-
-          <Date>
-            {task.date}
-          </Date>
+          <Status status={currentStatus}>{currentStatus}</Status>
+          <Date>{task.date}</Date>
         </StatusContainer>
       </InfoContainer>
 
-      <Checkbox
-        selected={completed}
-        onPress={handleToggle}
-      >
-        {completed ? (
+      <Checkbox selected={completed} onPress={handleToggle}>
+        {completed && (
           <Ionicons
             name="checkmark"
             size={16}
             color={theme.colors.black}
           />
-        ) : null}
+        )}
       </Checkbox>
     </Container>
   );
