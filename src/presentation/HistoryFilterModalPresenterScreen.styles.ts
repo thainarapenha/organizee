@@ -5,7 +5,7 @@ export const ModalOverlay = styled.View`
 
   justify-content: flex-end;
 
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: ${({ theme }) => `${theme.colors.black}66`};
 `;
 
 export const ModalContainer = styled.View`
@@ -13,7 +13,7 @@ export const ModalContainer = styled.View`
 
   padding: 24px 5% 32px;
 
-  background-color: ${({ theme }) => theme.colors.white_100};
+  background-color: ${({ theme }) => theme.colors.white};
 
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
@@ -27,7 +27,7 @@ export const Title = styled.Text`
   font-size: ${({ theme }) => theme.font_size.lg}px;
   font-weight: 700;
 
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const StatusRow = styled.View`

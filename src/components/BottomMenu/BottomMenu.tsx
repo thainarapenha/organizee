@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import theme from "@/theme/lightTheme";
 
 import {
   Container,
@@ -27,7 +28,7 @@ export const BottomMenu = ({
         <Ionicons
           name="home-outline"
           size={23}
-          color={activeItem === "inicio" ? "#5045E6" : "#8E8E93"}
+          color={activeItem === "inicio" ? theme.colors.primary : theme.colors.black}
         />
 
         <MenuLabel active={activeItem === "inicio"}>
@@ -41,8 +42,8 @@ export const BottomMenu = ({
           size={23}
           color={
             activeItem === "historico"
-              ? "#5045E6"
-              : "#8E8E93"
+              ? theme.colors.primary
+              : theme.colors.black
           }
         />
 
@@ -61,8 +62,8 @@ export const BottomMenu = ({
           size={23}
           color={
             activeItem === "notificacoes"
-              ? "#5045E6"
-              : "#8E8E93"
+              ? theme.colors.primary
+              : theme.colors.black
           }
         />
 
@@ -77,8 +78,8 @@ export const BottomMenu = ({
           size={23}
           color={
             activeItem === "perfil"
-              ? "#5045E6"
-              : "#8E8E93"
+              ? theme.colors.primary
+              : theme.colors.black
           }
         />
 

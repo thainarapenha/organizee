@@ -13,13 +13,13 @@ export const Container = styled.TouchableOpacity<{ disabled: boolean }>`
 
   border-color: ${({ theme, disabled }) =>
     disabled
-      ? theme.colors.gray_200
-      : theme.colors.gray_200};
+      ? theme.colors.black
+      : theme.colors.black};
 
   background-color: ${({ theme, disabled }) =>
     disabled
-      ? theme.colors.white
-      : theme.colors.white_100};
+      ? theme.colors.gray_50
+      : theme.colors.white};
 
   opacity: ${({ disabled }) => (disabled ? 0.5 : 1)};
 `;
@@ -38,10 +38,10 @@ export const Circle = styled.View<{ selected: boolean; disabled: boolean }>`
 
   border-color: ${({ theme, selected, disabled }) =>
     disabled
-      ? theme.colors.gray_500
+      ? theme.colors.black
       : selected
         ? theme.colors.primary
-        : theme.colors.gray_500};
+        : theme.colors.black};
 
   align-items: center;
   justify-content: center;
@@ -57,7 +57,7 @@ export const InnerCircle = styled.View<{ disabled: boolean }>`
 
   background-color: ${({ theme, disabled }) =>
     disabled
-      ? theme.colors.gray_500
+      ? theme.colors.black
       : theme.colors.primary};
 `;
 
@@ -72,8 +72,8 @@ export const Title = styled.Text<{ disabled: boolean }>`
 
   color: ${({ theme, disabled }) =>
     disabled
-      ? theme.colors.gray_500
-      : theme.colors.gray_900};
+      ? theme.colors.black
+      : theme.colors.black};
 `;
 
 export const Subtitle = styled.Text<{ disabled: boolean }>`
@@ -83,6 +83,6 @@ export const Subtitle = styled.Text<{ disabled: boolean }>`
 
   color: ${({ theme, disabled }) =>
     disabled
-      ? theme.colors.gray_500
-      : theme.colors.gray_900};
+      ? theme.colors.black
+      : theme.colors.black};
 `;

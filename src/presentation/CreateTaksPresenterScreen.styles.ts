@@ -2,7 +2,7 @@ import styled from "styled-components/native";
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.white_300};
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 export const FormScroll = styled.ScrollView`
@@ -24,7 +24,7 @@ export const ButtonContainer = styled.View`
 
   padding: 16px 5%;
 
-  background-color: ${({ theme }) => theme.colors.white_300};
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 export const HeaderButton = styled.TouchableOpacity`
@@ -33,12 +33,12 @@ export const HeaderButton = styled.TouchableOpacity`
   border-radius: 24px;
   align-items: center;
   justify-content: center;
-  background-color: ${({ theme }) => theme.colors.gray_900};
+  background-color: ${({ theme }) => theme.colors.black};
 `;
 
 export const Label = styled.Text`
   font-size: ${({ theme }) => theme.font_size.md}px;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const SelectionSection = styled.View`
@@ -48,7 +48,7 @@ export const SelectionSection = styled.View`
 export const SelectionLabel = styled.Text`
   font-size: ${({ theme }) => theme.font_size.sm}px;
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
   margin-bottom: 8px;
 `;
 

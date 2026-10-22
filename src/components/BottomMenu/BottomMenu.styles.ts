@@ -15,9 +15,9 @@ export const Container = styled.View`
 
   padding: 8px 10px 10px;
 
-  background-color: ${({ theme }) => theme.colors.white_50};
+  background-color: ${({ theme }) => theme.colors.white};
 
-  shadow-color: #000;
+  shadow-color: ${({ theme }) => theme.colors.black};
   shadow-offset: 0px -4px;
   shadow-opacity: 0.24;
   shadow-radius: 12px;
@@ -37,8 +37,8 @@ export const MenuLabel = styled.Text<{ active: boolean }>`
 
   color: ${({ theme, active }) =>
     active
-      ? theme.colors.primary_500
-      : theme.colors.gray_500};
+      ? theme.colors.primary
+      : theme.colors.black};
 
   font-size: ${({ theme }) => theme.font_size.ssm}px;
 
@@ -61,7 +61,7 @@ export const AddButton = styled.TouchableOpacity`
 
   border-radius: 32px;
 
-  background-color: ${({ theme }) => theme.colors.primary_500};
+  background-color: ${({ theme }) => theme.colors.primary};
 
   elevation: 6;
 
@@ -71,7 +71,7 @@ export const AddButton = styled.TouchableOpacity`
 `;
 
 export const AddIcon = styled.Text`
-  color: ${({ theme }) => theme.colors.white_50};
+  color: ${({ theme }) => theme.colors.black};
 
   font-size: ${({ theme }) => theme.font_size.xxl}px;
   line-height: 38px;

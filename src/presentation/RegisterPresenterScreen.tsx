@@ -3,6 +3,7 @@ import { useNavigation } from "@react-navigation/native";
 
 import { HeaderComponent } from "@/components/Header/Header";
 import { Button } from "@/components/Button/Button";
+import theme from "@/theme/lightTheme";
 
 import {
   Container,
@@ -42,7 +43,7 @@ export const RegisterPresenterScreen = () => {
               placeholder="Maria da Silva"
               value={name}
               onChangeText={setName}
-              placeholderTextColor="#8E8E93"
+              placeholderTextColor={`${theme.colors.black}99`}
             />
           </FieldContainer>
 
@@ -53,7 +54,7 @@ export const RegisterPresenterScreen = () => {
               placeholder="(00)0 0000-0000"
               value={whatsapp}
               onChangeText={setWhatsapp}
-              placeholderTextColor="#8E8E93"
+              placeholderTextColor={`${theme.colors.black}99`}
               keyboardType="phone-pad"
             />
           </FieldContainer>
@@ -65,7 +66,7 @@ export const RegisterPresenterScreen = () => {
               placeholder="Ex.: República Aurora"
               value={houseName}
               onChangeText={setHouseName}
-              placeholderTextColor="#8E8E93"
+              placeholderTextColor={`${theme.colors.black}99`}
             />
           </FieldContainer>
         </Form>

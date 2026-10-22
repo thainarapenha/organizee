@@ -28,7 +28,7 @@ export const StackRoutes = () => {
           name="Register"
           component={RegisterPresenterScreen}
         />
-        
+
         <Stack.Screen
           name="Dashboard"
           component={DashboardPresenterScreen}
@@ -42,6 +42,11 @@ export const StackRoutes = () => {
         <Stack.Screen
           name="History"
           component={HistoryPresenterScreen}
+        />
+
+        <Stack.Screen
+          name="Profile"
+          component={DashboardPresenterScreen}
         />
       </Stack.Navigator>
     </NavigationContainer>

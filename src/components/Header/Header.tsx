@@ -16,7 +16,7 @@ export const HeaderComponent: React.FC<IHeaderProps> = ({ title, onPress }) => {
       <Feather
         name="arrow-left"
         size={30}
-        color={theme.colors.gray_900}
+        color={theme.colors.black}
       />
       <Title>{title}</Title>
     </Container>

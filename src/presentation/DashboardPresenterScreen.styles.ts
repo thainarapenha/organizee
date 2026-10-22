@@ -4,7 +4,7 @@ export const Container = styled.View`
   flex: 1;
   width: 100%;
   align-items: center;
-  background-color: ${({ theme }) => theme.colors.primary_500};
+  background-color: ${({ theme }) => theme.colors.primary};
 `;
 
 export const HeaderContainer = styled.View`
@@ -12,55 +12,61 @@ export const HeaderContainer = styled.View`
 
   flex-direction: row;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 16px;
 
-  padding: 16% 6%;
+  padding: 48px 6% 32px;
 `;
 
 export const HeaderTextContainer = styled.View`
   flex: 1;
+  justify-content: center;
 `;
 
 export const Title = styled.Text`
-  color: ${({ theme }) => theme.colors.white_50};
+  color: ${({ theme }) => theme.colors.black};
 
-  font-size: ${({ theme }) => theme.font_size.xxl}px;
+  font-size: ${({ theme }) => theme.font_size.md}px;
   font-family: ${({ theme }) => theme.font_family.bold};
 `;
 
 export const Subtitle = styled.Text`
   margin-top: 4px;
 
-  color: ${({ theme }) => theme.colors.white_200};
+  color: ${({ theme }) => theme.colors.black};
 
   font-size: ${({ theme }) => theme.font_size.sm}px;
   font-family: ${({ theme }) => theme.font_family.regular};
 `;
 
 export const UserImage = styled.Image`
-  width: 56px;
-  height: 56px;
-
-  margin-left: 16px;
+  width: 46px;
+  height: 46px;
 
   border-radius: 28px;
 `;
 
 export const ContainerText = styled.View`
-  position: absolute;
-  z-index: 1;
-
+  position: relative;
   bottom: 0;
 
   width: 100%;
-  height: 70%;
+  height: 85%;
 
-  padding: 18% 8% 8%;
+  padding: 8% 8%;
 
-  border-top-left-radius: 42px;
-  border-top-right-radius: 42px;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
 
-  background-color: ${({ theme }) => theme.colors.white_300};
+  background-color: ${({ theme }) => theme.colors.white};
+`;
+
+export const TitleSection = styled.Text`
+  margin-bottom: 16px;
+
+  color: ${({ theme }) => theme.colors.black};
+  font-size: ${({ theme }) => theme.font_size.md}px;
+  font-family: ${({ theme }) => theme.font_family.bold};
 `;
 
 export const ScrollContainer = styled.ScrollView.attrs({
@@ -76,12 +82,4 @@ export const ScrollContainer = styled.ScrollView.attrs({
 export const ContainerInfo = styled.View`
   width: 100%;
   gap: 16px;
-`;
-
-export const TitleSection = styled.Text`
-  margin-bottom: 16px;
-
-  color: ${({ theme }) => theme.colors.gray_900};
-  font-size: ${({ theme }) => theme.font_size.xl}px;
-  font-family: ${({ theme }) => theme.font_family.bold};
 `;

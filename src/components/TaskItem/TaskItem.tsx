@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 
 import type { Task } from "@/data/mocks/tasks";
+import theme from "@/theme/lightTheme";
 
 import {
   Container,
@@ -64,7 +65,7 @@ export const TaskItem = ({ task }: TaskItemProps) => {
           <Ionicons
             name="checkmark"
             size={16}
-            color="#ffffff"
+            color={theme.colors.black}
           />
         ) : null}
       </Checkbox>

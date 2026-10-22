@@ -23,14 +23,14 @@ export const Title = styled.Text`
   font-size: ${({ theme }) => theme.font_size.xxl}px;
   font-weight: 700;
   text-align: center;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const Subtitle = styled.Text`
   font-size: ${({ theme }) => theme.font_size.md}px;
   text-align: center;
   margin-top: 8px;
-  color: ${({ theme }) => theme.colors.gray_500};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const ButtonsContainer = styled.View`

@@ -14,6 +14,7 @@ import {
 
 import { Button } from "@/components/Button/Button";
 import { useNavigation } from "@react-navigation/native";
+import theme from "@/theme/lightTheme";
 
 type LoginModalProps = {
   visible: boolean;
@@ -57,7 +58,7 @@ export const LoginModalPresenterScreen = ({visible, onClose}: LoginModalProps) =
               value={whatsapp}
               onChangeText={setWhatsapp}
               keyboardType="phone-pad"
-              placeholderTextColor="#8E8E93"
+              placeholderTextColor={`${theme.colors.black}99`}
             />
           </Form>
 

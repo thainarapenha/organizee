@@ -22,6 +22,7 @@ import {
 import { useState } from "react";
 import { HistoryFilterModalPresenterScreen } from "./HistoryFilterModalPresenterScreen";
 import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
+import theme from "@/theme/lightTheme";
 
 export const HistoryPresenterScreen = () => {
   const navigation = useNavigation();
@@ -46,24 +47,20 @@ export const HistoryPresenterScreen = () => {
   return (
     <Container>
       <HeaderComponent
-        title=""
+        title="Histótico"
         onPress={() => navigation.goBack()}
       />
       <HeaderContainer>
         <TitleContainer>
-          <TitleTextContainer>
-            <Title>Histórico</Title>
-
-            <Subtitle>
-              Veja o que já foi feito no apê.
-            </Subtitle>
-          </TitleTextContainer>
+          <Subtitle>
+            Veja o que já foi feito no apê.
+          </Subtitle>
 
           <FilterButton onPress={() => setFilterVisible(true)}>
             <Ionicons
               name="options-outline"
               size={22}
-              color="#FFFFFF"
+              color={theme.colors.black}
             />
           </FilterButton>
         </TitleContainer>

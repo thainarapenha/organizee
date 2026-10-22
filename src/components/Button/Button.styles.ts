@@ -35,6 +35,6 @@ export const Text = styled.Text<{
 
   color: ${({ theme, variant }) =>
     variant === "filled"
-      ? theme.colors.white_100
+      ? theme.colors.black
       : theme.colors.primary};
 `;

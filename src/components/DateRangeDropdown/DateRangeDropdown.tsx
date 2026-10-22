@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Modal } from "react-native";
 import { Calendar } from "react-native-calendars";
+import theme from "@/theme/lightTheme";
 
 import {
   Container,
@@ -81,16 +82,16 @@ export const DateRangePicker = ({
   if (startDate) {
     markedDates[startDate] = {
       startingDay: true,
-      color: "#000",
-      textColor: "#fff",
+      color: theme.colors.primary,
+      textColor: theme.colors.black,
     };
   }
 
   if (endDate) {
     markedDates[endDate] = {
       endingDay: true,
-      color: "#000",
-      textColor: "#fff",
+      color: theme.colors.primary,
+      textColor: theme.colors.black,
     };
   }
 

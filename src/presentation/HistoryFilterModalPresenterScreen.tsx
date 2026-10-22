@@ -79,8 +79,8 @@ export const HistoryFilterModalPresenterScreen = ({
                     size={22}
                     color={
                       selectedStatus === "atrasado"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
+                      ? theme.colors.secondary
+                      : theme.colors.black
                     }
                   />
                 }
@@ -96,8 +96,8 @@ export const HistoryFilterModalPresenterScreen = ({
                     size={22}
                     color={
                       selectedStatus === "pendente"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
+                      ? theme.colors.secondary
+                      : theme.colors.black
                     }
                   />
                 }
@@ -113,8 +113,8 @@ export const HistoryFilterModalPresenterScreen = ({
                     size={22}
                     color={
                       selectedStatus === "concluido"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
+                      ? theme.colors.secondary
+                      : theme.colors.black
                     }
                   />
                 }

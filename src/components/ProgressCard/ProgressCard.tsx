@@ -1,12 +1,14 @@
 import { Circle, Svg } from "react-native-svg";
 
 import type { Task } from "@/data/mocks/tasks";
+import theme from "@/theme/lightTheme";
 
 import {
   Container,
-  Content,
-  Title,
-  Subtitle,
+  Header,
+  HeaderTitle,
+  HeaderContainer,
+  ProgressSubtitle,
   ProgressContainer,
   ProgressValue,
 } from "./ProgressCard.styles";
@@ -16,19 +18,23 @@ interface ProgressCardProps {
 }
 
 export const ProgressCard = ({ tasks }: ProgressCardProps) => {
-  const totalTasks = tasks.length;
+  const pendingTasks = tasks.filter(
+    (task) => task.status !== "concluido"
+  ).length;
 
   const completedTasks = tasks.filter(
     (task) => task.status === "concluido"
   ).length;
+
+  const totalTasks = tasks.length;
 
   const progress =
     totalTasks > 0
       ? Math.round((completedTasks / totalTasks) * 100)
       : 0;
 
-  const size = 96;
-  const strokeWidth = 9;
+  const size = 76;
+  const strokeWidth = 7;
   const radius = (size - strokeWidth) / 2;
   const circumference = 2 * Math.PI * radius;
 
@@ -37,48 +43,49 @@ export const ProgressCard = ({ tasks }: ProgressCardProps) => {
 
   return (
     <Container>
-      <Content>
-        <Title>Seu progresso da semana</Title>
+      <Header>
+        <HeaderContainer>
+          <HeaderTitle>Resumo da semana</HeaderTitle>
 
-        <Subtitle>
-          Veja como está sua participação esta semana.
-        </Subtitle>
-      </Content>
+          <ProgressSubtitle>
+            {completedTasks} de {totalTasks} tarefas concluídas
+          </ProgressSubtitle>
+        </HeaderContainer>
 
-      <ProgressContainer>
-        <Svg
-          width={size}
-          height={size}
-          viewBox={`0 0 ${size} ${size}`}
-        >
-          <Circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            stroke="#e5e5e5"
-            strokeWidth={strokeWidth}
-            fill="none"
-          />
 
-          <Circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            stroke="#5045e6"
-            strokeWidth={strokeWidth}
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={strokeDashoffset}
-            rotation="-90"
-            origin={`${size / 2}, ${size / 2}`}
-          />
-        </Svg>
+        <ProgressContainer>
+          <Svg
+            width={size}
+            height={size}
+            viewBox={`0 0 ${size} ${size}`}
+          >
+            <Circle
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              stroke={theme.colors.white}
+              strokeWidth={strokeWidth}
+              fill="none"
+            />
 
-        <ProgressValue>
-          {progress}%
-        </ProgressValue>
-      </ProgressContainer>
+            <Circle
+              cx={size / 2}
+              cy={size / 2}
+              r={radius}
+              stroke={theme.colors.info}
+              strokeWidth={strokeWidth}
+              fill="none"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
+              rotation="-90"
+              origin={`${size / 2}, ${size / 2}`}
+            />
+          </Svg>
+
+          <ProgressValue>{progress}%</ProgressValue>
+        </ProgressContainer>
+      </Header>
     </Container>
   );
 };

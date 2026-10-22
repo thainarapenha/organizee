@@ -12,7 +12,7 @@ export const Container = styled.View`
 
   border-radius: 10px;
 
-  background-color: ${({ theme }) => theme.colors.white_100};
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 export const IconContainer = styled.View`
@@ -26,7 +26,7 @@ export const IconContainer = styled.View`
   align-items: center;
   justify-content: center;
 
-  background-color: ${({ theme }) => theme.colors.white_300};
+  background-color: ${({ theme }) => theme.colors.primary};
 `;
 
 export const Content = styled.View`
@@ -45,7 +45,7 @@ export const Title = styled.Text`
   font-size: ${({ theme }) => theme.font_size.md}px;
   font-weight: 600;
 
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const Date = styled.Text`
@@ -53,7 +53,7 @@ export const Date = styled.Text`
 
   font-size: ${({ theme }) => theme.font_size.sm}px;
 
-  color: ${({ theme }) => theme.colors.gray_500};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const StatusContainer = styled.View`
@@ -84,5 +84,5 @@ export const Responsible = styled.Text`
 
   font-size: ${({ theme }) => theme.font_size.ssm}px;
 
-  color: ${({ theme }) => theme.colors.gray_500};
+  color: ${({ theme }) => theme.colors.black};
 `;

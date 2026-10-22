@@ -49,8 +49,8 @@ export const CreateTaskPresenterScreen = () => {
                   size={24}
                   color={
                     selectedRoom === "living_room"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
+                      ? theme.colors.black
+                      : theme.colors.black
                   }
                 />
               }
@@ -66,8 +66,8 @@ export const CreateTaskPresenterScreen = () => {
                   size={24}
                   color={
                     selectedRoom === "kitchen"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
+                      ? theme.colors.black
+                      : theme.colors.black
                   }
                 />
               }
@@ -83,8 +83,8 @@ export const CreateTaskPresenterScreen = () => {
                   size={24}
                   color={
                     selectedRoom === "bedroom"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
+                      ? theme.colors.black
+                      : theme.colors.black
                   }
                 />
               }
@@ -100,8 +100,8 @@ export const CreateTaskPresenterScreen = () => {
                   size={24}
                   color={
                     selectedRoom === "bathroom"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
+                      ? theme.colors.black
+                      : theme.colors.black
                   }
                 />
               }
@@ -155,7 +155,7 @@ export const CreateTaskPresenterScreen = () => {
         <Button
           title="Cadastrar tarefa"
           variant="filled"
-          onPress={() => {}}
+          onPress={() => { }}
         />
       </ButtonContainer>
     </Container>

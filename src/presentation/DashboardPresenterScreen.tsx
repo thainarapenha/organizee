@@ -3,7 +3,6 @@ import { useNavigation } from "@react-navigation/native";
 
 import { tasksMock } from "@/data/mocks/tasks";
 import { TaskItem } from "@/components/TaskItem/TaskItem";
-import { ProgressCard } from "@/components/ProgressCard/ProgressCard";
 import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
 
 import {
@@ -21,7 +20,7 @@ import {
 
 export const DashboardPresenterScreen = () => {
   const navigation = useNavigation();
-  
+
   const [tasks] = useState(tasksMock);
   return (
     <Container>
@@ -38,11 +37,9 @@ export const DashboardPresenterScreen = () => {
         />
       </HeaderContainer>
 
-
-      <ProgressCard tasks={tasks} />
       <ContainerText>
         <TitleSection>
-          Próximas tarefas
+          Próximas tarefa
         </TitleSection>
 
         <ScrollContainer>

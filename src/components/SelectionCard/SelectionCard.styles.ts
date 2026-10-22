@@ -2,10 +2,10 @@ import styled from "styled-components/native";
 
 export const Container = styled.TouchableOpacity<{ selected: boolean }>`
   width: 48%;
-  height: 46px;
+  height: 120px;
 
-  flex-direction: row;
   align-items: center;
+  justify-content: center;
 
   padding: 0 14px;
 
@@ -14,17 +14,16 @@ export const Container = styled.TouchableOpacity<{ selected: boolean }>`
 
   border-color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_600
-      : theme.colors.gray_200};
+      ? theme.colors.primary
+      : theme.colors.black};
 
   background-color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_50
-      : theme.colors.white_100};
+      ? theme.colors.primary
+      : theme.colors.white};
 `;
 
 export const IconContainer = styled.View`
-  margin-right: 10px;
 `;
 
 export const Label = styled.Text<{ selected: boolean }>`
@@ -32,6 +31,6 @@ export const Label = styled.Text<{ selected: boolean }>`
 
   color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_600
-      : theme.colors.gray_900};
+      ? theme.colors.black
+      : theme.colors.black};
 `;

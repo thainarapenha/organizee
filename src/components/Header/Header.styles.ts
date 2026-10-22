@@ -12,7 +12,7 @@ export const Container = styled.TouchableOpacity`
 
 export const Title = styled.Text`
   margin-left: 14px;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
   font-size: ${({ theme }) => theme.font_size.xl};
   font-family: ${({ theme }) => theme.font_family.medium};
 `;

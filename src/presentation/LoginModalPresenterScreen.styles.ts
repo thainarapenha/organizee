@@ -9,7 +9,7 @@ export const ModalOverlay = styled.View`
 
   justify-content: flex-end;
 
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: ${({ theme }) => `${theme.colors.black}66`};
 `;
 
 export const ModalContainer = styled.View`
@@ -17,7 +17,7 @@ export const ModalContainer = styled.View`
 
   padding: 32px 5%;
 
-  background-color: ${({ theme }) => theme.colors.white_300};
+  background-color: ${({ theme }) => theme.colors.white};
 
   border-top-left-radius: 24px;
   border-top-right-radius: 24px;
@@ -30,7 +30,7 @@ export const Title = styled.Text`
   font-size: ${({ theme }) => theme.font_size.xxl}px;
   font-weight: 700;
 
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const Form = styled.View`
@@ -41,7 +41,7 @@ export const Form = styled.View`
 export const Label = styled.Text`
   font-size: ${({ theme }) => theme.font_size.sm}px;
 
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 
   margin-bottom: 8px;
 `;
@@ -52,15 +52,15 @@ export const Input = styled.TextInput`
   padding: 0 16px;
 
   border-width: 1px;
-  border-color: ${({ theme }) => theme.colors.gray_200};
+  border-color: ${({ theme }) => theme.colors.black};
 
   border-radius: 8px;
 
-  background-color: ${({ theme }) => theme.colors.white_100};
+  background-color: ${({ theme }) => theme.colors.white};
 
   font-size: ${({ theme }) => theme.font_size.sm}px;
 
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const ButtonsContainer = styled.View`

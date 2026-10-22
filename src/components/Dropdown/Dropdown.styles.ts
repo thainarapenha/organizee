@@ -6,7 +6,7 @@ export const Container = styled.View`
 
 export const Label = styled.Text`
   font-size: ${({ theme }) => theme.font_size.md}px;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
   margin-bottom: 8px;
 `;
 
@@ -15,10 +15,10 @@ export const DropdownButton = styled.TouchableOpacity`
   padding: 0 16px;
 
   border-width: 1px;
-  border-color: ${({ theme }) => theme.colors.gray_200};
+  border-color: ${({ theme }) => theme.colors.black};
   border-radius: 8px;
 
-  background-color: ${({ theme }) => theme.colors.white_100};
+  background-color: ${({ theme }) => theme.colors.white};
 
   flex-direction: row;
   align-items: center;
@@ -30,18 +30,18 @@ export const DropdownText = styled.Text<{ selected: boolean }>`
 
   color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.gray_900
-      : theme.colors.gray_200};
+      ? theme.colors.black
+      : theme.colors.black};
 `;
 
 export const OptionsContainer = styled.View`
   margin-top: 4px;
 
   border-width: 1px;
-  border-color: ${({ theme }) => theme.colors.gray_200};
+  border-color: ${({ theme }) => theme.colors.black};
   border-radius: 8px;
 
-  background-color: ${({ theme }) => theme.colors.white_100};
+  background-color: ${({ theme }) => theme.colors.white};
 
   overflow: hidden;
 
@@ -55,5 +55,5 @@ export const Option = styled.TouchableOpacity`
 
 export const OptionText = styled.Text`
   font-size: ${({ theme }) => theme.font_size.sm}px;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;

@@ -17,13 +17,13 @@ export const Container = styled.TouchableOpacity<{
 
   border-color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_600
-      : theme.colors.gray_200};
+      ? theme.colors.black
+      : theme.colors.black};
 
   background-color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_50
-      : theme.colors.white_100};
+      ? theme.colors.primary
+      : theme.colors.white};
 `;
 
 export const IconContainer = styled.View`
@@ -43,6 +43,6 @@ export const Label = styled.Text<{
 
   color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_600
-      : theme.colors.gray_900};
+      ? theme.colors.black
+      : theme.colors.black};
 `;

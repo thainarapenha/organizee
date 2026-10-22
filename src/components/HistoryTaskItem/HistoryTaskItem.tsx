@@ -34,7 +34,7 @@ export const HistoryTaskItem = ({
         <Ionicons
           name={task.icon as keyof typeof Ionicons.glyphMap}
           size={22}
-          color={theme.colors.gray_900}
+          color={theme.colors.black}
         />
       </IconContainer>
 
