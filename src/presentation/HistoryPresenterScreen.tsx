@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -9,8 +10,6 @@ import {
   Container,
   Content,
   TitleContainer,
-  TitleTextContainer,
-  Title,
   Subtitle,
   FilterButton,
   List,
@@ -19,21 +18,13 @@ import {
   TaskList,
   HeaderContainer,
 } from "./HistoryPresenterScreen.styles";
-import { useState } from "react";
+
 import { HistoryFilterModalPresenterScreen } from "./HistoryFilterModalPresenterScreen";
 import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
 import theme from "@/theme/lightTheme";
 
 export const HistoryPresenterScreen = () => {
   const navigation = useNavigation();
-
-  const todayTasks = tasksMock.filter(
-    (task) => task.period === "hoje"
-  );
-
-  const lastWeekTasks = tasksMock.filter(
-    (task) => task.period === "ultima_semana"
-  );
 
   const [filterVisible, setFilterVisible] = useState(false);
 
@@ -44,17 +35,45 @@ export const HistoryPresenterScreen = () => {
 
   const [filterResponsible, setFilterResponsible] = useState("");
 
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const lastWeekStart = new Date(today);
+  lastWeekStart.setDate(today.getDate() - 7);
+
+  const isSameDay = (date: string | Date, reference: Date) => {
+    const parsedDate = new Date(date);
+    parsedDate.setHours(0, 0, 0, 0);
+
+    return parsedDate.getTime() === reference.getTime();
+  };
+
+  const historyTasks = useMemo(() => {
+    // Aplicar o ID do membro autenticado
+    return tasksMock;
+  }, []);
+
+  const todayTasks = historyTasks.filter((task) =>
+    isSameDay(task.startDate, today)
+  );
+
+  const lastWeekTasks = historyTasks.filter((task) => {
+    const startDate = new Date(task.startDate);
+    startDate.setHours(0, 0, 0, 0);
+
+    return startDate >= lastWeekStart && startDate < today;
+  });
+
   return (
     <Container>
       <HeaderComponent
-        title="Histótico"
+        title="Histórico"
         onPress={() => navigation.goBack()}
       />
+
       <HeaderContainer>
         <TitleContainer>
-          <Subtitle>
-            Veja o que já foi feito no apê.
-          </Subtitle>
+          <Subtitle>Veja o que já foi feito no apê.</Subtitle>
 
           <FilterButton onPress={() => setFilterVisible(true)}>
             <Ionicons
@@ -73,10 +92,7 @@ export const HistoryPresenterScreen = () => {
 
             <TaskList>
               {todayTasks.map((task) => (
-                <HistoryTaskItem
-                  key={task.id}
-                  task={task}
-                />
+                <HistoryTaskItem key={task.id} task={task} />
               ))}
             </TaskList>
           </Section>
@@ -86,10 +102,7 @@ export const HistoryPresenterScreen = () => {
 
             <TaskList>
               {lastWeekTasks.map((task) => (
-                <HistoryTaskItem
-                  key={task.id}
-                  task={task}
-                />
+                <HistoryTaskItem key={task.id} task={task} />
               ))}
             </TaskList>
           </Section>
@@ -103,14 +116,11 @@ export const HistoryPresenterScreen = () => {
             case "inicio":
               navigation.navigate("Dashboard");
               break;
-
             case "historico":
               break;
-
             case "notificacoes":
               navigation.navigate("Notifications");
               break;
-
             case "perfil":
               navigation.navigate("Profile");
               break;
@@ -125,15 +135,9 @@ export const HistoryPresenterScreen = () => {
         responsible={filterResponsible}
         onPeriodChange={setFilterPeriod}
         onResponsibleChange={setFilterResponsible}
-        onApply={() => {
-          setFilterVisible(false);
-        }}
+        onApply={() => setFilterVisible(false)}
         onClear={() => {
-          setFilterPeriod({
-            startDate: "",
-            endDate: "",
-          });
-
+          setFilterPeriod({ startDate: "", endDate: "" });
           setFilterResponsible("");
         }}
         onClose={() => setFilterVisible(false)}

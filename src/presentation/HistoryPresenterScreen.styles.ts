@@ -2,19 +2,18 @@ import styled from "styled-components/native";
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.white};
+  background-color: ${({ theme }) => theme.colors.background};
 `;
 
 export const HeaderContainer = styled.View`
   padding: 0 8% 0;
-  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 export const Content = styled.View`
   flex: 1;
   padding: 0 8% 0;
   height: 85%;
-  background-color: ${({ theme }) => theme.colors.white};
+  background-color: ${({ theme }) => theme.colors.background};
 `;
 
 export const TitleContainer = styled.View`

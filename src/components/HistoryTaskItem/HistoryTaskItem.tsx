@@ -1,7 +1,9 @@
 import { Ionicons } from "@expo/vector-icons";
 
-import type { Task } from "@/data/mocks/tasks";
+import type { Task } from "@/types/tasks";
 import { peopleOptions } from "@/data/mocks/peopleOptions";
+import { parseTaskDate, startOfDay, isSameDay } from "@/utils/date";
+import { ROOM_ICONS } from "@/utils/taskPresentation";
 import theme from "@/theme/lightTheme";
 
 import {
@@ -10,7 +12,7 @@ import {
   Content,
   TaskInfo,
   Title,
-  Date,
+  Date as TaskDate,
   StatusContainer,
   Status,
   Responsible,
@@ -20,19 +22,42 @@ interface HistoryTaskItemProps {
   task: Task;
 }
 
-export const HistoryTaskItem = ({
-  task,
-}: HistoryTaskItemProps) => {
+const formatDate = (value: string) =>
+  parseTaskDate(value).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
+const getTaskStatus = (task: Task) => {
+  if (task.status === "completed") {
+    return "Concluída";
+  }
+
+  const today = startOfDay(new Date());
+  const endDate = startOfDay(parseTaskDate(task.endDate));
+
+  return endDate < today ? "Atrasada" : "Pendente";
+};
+
+export const HistoryTaskItem = ({ task }: HistoryTaskItemProps) => {
   const responsibleName =
     peopleOptions.find(
-      (person) => person.value === task.responsible
+      (person) => person.value === task.responsibleMemberId
     )?.label ?? "Não informado";
+
+  const taskStatus = getTaskStatus(task);
+
+  const startDate = parseTaskDate(task.startDate);
+  const endDate = parseTaskDate(task.endDate);
+
+  const hasDifferentEndDate = !isSameDay(startDate, endDate);
 
   return (
     <Container>
       <IconContainer>
         <Ionicons
-          name={task.icon as keyof typeof Ionicons.glyphMap}
+          name={ROOM_ICONS[task.room]}
           size={22}
           color={theme.colors.black}
         />
@@ -40,20 +65,19 @@ export const HistoryTaskItem = ({
 
       <Content>
         <TaskInfo>
-          <Title>{task.title}</Title>
-          <Date>{task.date}</Date>
+          <Title>{task.description}</Title>
+
+          <TaskDate>
+            {formatDate(task.startDate)}
+            {hasDifferentEndDate && ` - ${formatDate(task.endDate)}`}
+          </TaskDate>
         </TaskInfo>
 
         <StatusContainer>
-          <Status status={task.status}>
-            {task.status}
-          </Status>
-
-          <Responsible>
-            {responsibleName}
-          </Responsible>
+          <Status status={taskStatus}>{taskStatus}</Status>
+          <Responsible>{responsibleName}</Responsible>
         </StatusContainer>
       </Content>
     </Container>
   );
-}
+};

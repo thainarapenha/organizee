@@ -1,17 +1,14 @@
+import { Ionicons } from "@expo/vector-icons";
 import type { Task, TaskItemData } from "@/types/tasks";
 import { formatTaskDate, parseTaskDate, startOfDay } from "@/utils/date";
 
-const ROOM_ICONS: Record<Task["room"], string> = {
+export const ROOM_ICONS: Record<Task["room"], keyof typeof Ionicons.glyphMap> = {
   living_room: "home-outline",
   kitchen: "restaurant-outline",
   bedroom: "bed-outline",
   bathroom: "water-outline",
 };
-
-export const toTaskItemData = (
-  task: Task,
-  currentDate: Date
-): TaskItemData => {
+export const toTaskItemData = (task: Task, currentDate: Date): TaskItemData => {
   const isOverdue =
     task.status === "pending" &&
     startOfDay(parseTaskDate(task.endDate)) <
