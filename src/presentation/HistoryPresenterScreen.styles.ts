@@ -6,7 +6,7 @@ export const Container = styled.View`
 `;
 
 export const HeaderContainer = styled.View`
-  padding: 0 8% 0;
+  padding: 4% 8% 0;
 `;
 
 export const Content = styled.View`

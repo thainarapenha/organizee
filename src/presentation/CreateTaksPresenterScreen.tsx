@@ -1,33 +1,27 @@
 import React, { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
 
-import { Container, ContainerForm, SelectionGrid, SelectionSection, Label, ButtonContainer, FormScroll } from "./CreateTaksPresenterScreen.styles";
+import { Container, ContainerForm, SelectionGrid, Label, ButtonContainer, FormScroll } from "./CreateTaksPresenterScreen.styles";
 import { HeaderComponent } from "@/components/Header/Header";
 import { Dropdown } from "@/components/Dropdown/Dropdown";
-import { taskOptions } from "@/data/tasks/taskOptions";
+import { taskOptions } from "@/constants/taskOptions";
 import { DateRangePicker } from "@/components/DateRangeDropdown/DateRangeDropdown";
-import { RadioButton } from "@/components/RadioButton/RadioButton";
 import { SelectionCard } from "@/components/SelectionCard/SelectionCard";
 
-import { Ionicons } from "@expo/vector-icons";
-import theme from "@/theme/lightTheme";
 import { Button } from "@/components/Button/Button";
-import { peopleOptions } from "@/data/mocks/peopleOptions";
+import { recurrenceOptions } from "@/constants/recurrenceOptions";
+import theme from "@/theme/lightTheme";
 
 export const CreateTaskPresenterScreen = () => {
   const navigation = useNavigation();
   const [task, setTask] = useState("");
   const [selectedRoom, setSelectedRoom] = useState("");
-  const [responsible, setResponsible] = useState("");
 
   const [period, setPeriod] = useState({
     startDate: "",
     endDate: "",
   });
-
-  const [taskType, setTaskType] = useState<
-    "single" | "weekly" | ""
-  >("");
 
   return (
     <Container>
@@ -38,7 +32,7 @@ export const CreateTaskPresenterScreen = () => {
 
       <FormScroll showsVerticalScrollIndicator={false}>
         <ContainerForm>
-          <Label>Selecione um cômodo</Label>
+          <Label>1. Onde será feito?</Label>
 
           <SelectionGrid>
             <SelectionCard
@@ -111,42 +105,26 @@ export const CreateTaskPresenterScreen = () => {
           </SelectionGrid>
 
           <Dropdown
-            label="Qual tarefa deve ser feita?"
-            placeholder="Selecione"
+            label="2. Qual tarefa?"
+            placeholder="Selecione a tarefa"
             options={taskOptions}
             value={task}
             onChange={setTask}
           />
 
           <DateRangePicker
-            label="Defina uma data"
+            label="3. Quando?"
             placeholder="Selecione um dia ou período"
             value={period}
             onChange={setPeriod}
           />
 
-          <RadioButton
-            title="Tarefa única"
-            subtitle="A tarefa será realizada uma única vez."
-            selected={taskType === "single"}
-            disabled={!period.startDate || !period.endDate}
-            onPress={() => setTaskType("single")}
-          />
-
-          <RadioButton
-            title="Repetir semanalmente"
-            subtitle="A tarefa será repetida semanalmente durante o período selecionado."
-            selected={taskType === "weekly"}
-            disabled={!period.startDate || !period.endDate}
-            onPress={() => setTaskType("weekly")}
-          />
-
           <Dropdown
-            label="Quem fica responsável?"
-            placeholder="Selecione o morador"
-            options={peopleOptions}
-            value={responsible}
-            onChange={setResponsible}
+            label="4. Com que frequência?"
+            placeholder="Selecione a frequência"
+            options={recurrenceOptions}
+            value={task}
+            onChange={setTask}
           />
         </ContainerForm>
       </FormScroll>

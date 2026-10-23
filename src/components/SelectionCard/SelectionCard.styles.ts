@@ -2,15 +2,17 @@ import styled from "styled-components/native";
 
 export const Container = styled.TouchableOpacity<{ selected: boolean }>`
   width: 48%;
-  height: 120px;
+  height: 48px;
+
+  flex-direction: row;
 
   align-items: center;
   justify-content: center;
 
-  padding: 0 14px;
+  padding: 0 10px;
 
   border-width: 1px;
-  border-radius: 10px;
+  border-radius: 8px;
 
   border-color: ${({ theme, selected }) =>
     selected
@@ -24,6 +26,7 @@ export const Container = styled.TouchableOpacity<{ selected: boolean }>`
 `;
 
 export const IconContainer = styled.View`
+  margin-right: 8%;
 `;
 
 export const Label = styled.Text<{ selected: boolean }>`

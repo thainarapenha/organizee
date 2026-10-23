@@ -1,16 +1,19 @@
 import styled from "styled-components/native";
 
 export const Container = styled.TouchableOpacity`
-  height: 70px;
-  flex-direction: row;
-
-  top: 4%;
   width: 100%;
-  padding: 0 5%;
+  height:76px;
+
+  padding: 0 4% 0;
   flex-direction: row;
+  align-items: center;
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
+
 export const Title = styled.Text`
+  top: 12px;
+
   margin-left: 14px;
   color: ${({ theme }) => theme.colors.black};
   font-size: ${({ theme }) => theme.font_size.xl};
