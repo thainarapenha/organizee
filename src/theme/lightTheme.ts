@@ -9,6 +9,9 @@ const theme = {
     black: "#000407",
     white: "#FFFFFF",
     gray_50: "#eeeeee",
+    gray_100: "#E5E5E5",
+    gray_300: "#BDBDBD",
+    gray_500: "#757575",
 
     background: "#F4F7FA",
     surface: "#FFFFFF",

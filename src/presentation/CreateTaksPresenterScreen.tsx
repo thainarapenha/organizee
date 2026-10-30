@@ -2,26 +2,47 @@ import React, { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { Container, ContainerForm, SelectionGrid, Label, ButtonContainer, FormScroll } from "./CreateTaksPresenterScreen.styles";
 import { HeaderComponent } from "@/components/Header/Header";
 import { Dropdown } from "@/components/Dropdown/Dropdown";
-import { taskOptions } from "@/constants/taskOptions";
 import { DateRangePicker } from "@/components/DateRangeDropdown/DateRangeDropdown";
 import { SelectionCard } from "@/components/SelectionCard/SelectionCard";
-
 import { Button } from "@/components/Button/Button";
+
+import { taskOptions } from "@/constants/taskOptions";
 import { recurrenceOptions } from "@/constants/recurrenceOptions";
 import theme from "@/theme/lightTheme";
+
+import {
+  Container,
+  ContainerForm,
+  SelectionGrid,
+  Label,
+  ButtonContainer,
+  FormScroll
+} from "./CreateTaksPresenterScreen.styles";
 
 export const CreateTaskPresenterScreen = () => {
   const navigation = useNavigation();
   const [task, setTask] = useState("");
   const [selectedRoom, setSelectedRoom] = useState("");
+  const [recurrenceIntervalWeeks, setRecurrenceIntervalWeeks] = useState("");
 
   const [period, setPeriod] = useState({
     startDate: "",
     endDate: "",
   });
+
+  const handleRoomChange = (room: string) => {
+    setSelectedRoom(room);
+    setTask("");
+  }
+
+  const isFormValid =
+    selectedRoom !== "" &&
+    task !== "" &&
+    period.startDate !== "" &&
+    period.endDate !== "" &&
+    recurrenceIntervalWeeks !== "";
 
   return (
     <Container>
@@ -49,7 +70,7 @@ export const CreateTaskPresenterScreen = () => {
                 />
               }
               selected={selectedRoom === "living_room"}
-              onPress={() => setSelectedRoom("living_room")}
+              onPress={() => handleRoomChange("living_room")}
             />
 
             <SelectionCard
@@ -66,7 +87,7 @@ export const CreateTaskPresenterScreen = () => {
                 />
               }
               selected={selectedRoom === "kitchen"}
-              onPress={() => setSelectedRoom("kitchen")}
+              onPress={() => handleRoomChange("kitchen")}
             />
 
             <SelectionCard
@@ -83,7 +104,7 @@ export const CreateTaskPresenterScreen = () => {
                 />
               }
               selected={selectedRoom === "bedroom"}
-              onPress={() => setSelectedRoom("bedroom")}
+              onPress={() => handleRoomChange("bedroom")}
             />
 
             <SelectionCard
@@ -100,21 +121,22 @@ export const CreateTaskPresenterScreen = () => {
                 />
               }
               selected={selectedRoom === "bathroom"}
-              onPress={() => setSelectedRoom("bathroom")}
+              onPress={() => handleRoomChange("bathroom")}
             />
           </SelectionGrid>
 
           <Dropdown
             label="2. Qual tarefa?"
             placeholder="Selecione a tarefa"
-            options={taskOptions}
+            options={taskOptions[selectedRoom] ?? []}
             value={task}
             onChange={setTask}
+            disabled={!selectedRoom}
           />
 
           <DateRangePicker
             label="3. Quando?"
-            placeholder="Selecione um dia ou período"
+            placeholder="Selecione um dia"
             value={period}
             onChange={setPeriod}
           />
@@ -123,8 +145,8 @@ export const CreateTaskPresenterScreen = () => {
             label="4. Com que frequência?"
             placeholder="Selecione a frequência"
             options={recurrenceOptions}
-            value={task}
-            onChange={setTask}
+            value={recurrenceIntervalWeeks}
+            onChange={setRecurrenceIntervalWeeks}
           />
         </ContainerForm>
       </FormScroll>
@@ -134,6 +156,7 @@ export const CreateTaskPresenterScreen = () => {
           title="Cadastrar tarefa"
           variant="filled"
           onPress={() => { }}
+          disabled={!isFormValid}
         />
       </ButtonContainer>
     </Container>

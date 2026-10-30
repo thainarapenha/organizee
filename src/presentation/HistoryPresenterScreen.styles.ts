@@ -81,3 +81,10 @@ export const SectionTitle = styled.Text`
 export const TaskList = styled.View`
   gap: 10px;
 `;
+
+export const EmptyMessage = styled.Text`
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  color: ${({ theme }) => theme.colors.gray_500};
+  text-align: center;
+  padding: 20px 0;
+`;

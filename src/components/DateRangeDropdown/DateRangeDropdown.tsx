@@ -1,7 +1,9 @@
-import { useState } from "react";
-import { Modal } from "react-native";
-import { Calendar } from "react-native-calendars";
-import theme from "@/theme/lightTheme";
+import { useEffect, useState } from "react"
+import { Modal } from "react-native"
+import { Calendar } from "react-native-calendars"
+import { formatDate } from "@/utils/formatDate"
+import "@/utils/calendarLocale"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -33,80 +35,60 @@ type DateRangePickerProps = {
 
 export const DateRangePicker = ({
   label,
-  placeholder = "Selecione o período",
+  placeholder = "Selecione um dia",
   value,
   onChange,
 }: DateRangePickerProps) => {
   const [isOpen, setIsOpen] = useState(false);
-
-  const [startDate, setStartDate] = useState(
-    value?.startDate ?? ""
+  const [selectedDate, setSelectedDate] = useState(
+    value?.startDate ?? "",
   );
 
-  const [endDate, setEndDate] = useState(
-    value?.endDate ?? ""
-  );
+  useEffect(() => {
+    if (!isOpen) {
+      setSelectedDate(value?.startDate ?? "");
+    }
+  }, [isOpen, value?.startDate]);
 
   function handleDayPress(day: { dateString: string }) {
-    const selectedDate = day.dateString;
-
-    if (!startDate || endDate) {
-      setStartDate(selectedDate);
-      setEndDate("");
-      return;
-    }
-
-    if (selectedDate < startDate) {
-      setStartDate(selectedDate);
-      return;
-    }
-
-    setEndDate(selectedDate);
+    setSelectedDate(day.dateString);
   }
 
   function handleConfirm() {
-    if (!startDate || !endDate) {
+    if (!selectedDate) {
       return;
     }
 
     onChange?.({
-      startDate,
-      endDate,
+      startDate: selectedDate,
+      endDate: selectedDate,
     });
 
     setIsOpen(false);
   }
 
-  const markedDates: Record<string, object> = {};
-
-  if (startDate) {
-    markedDates[startDate] = {
-      startingDay: true,
-      color: theme.colors.primary,
-      textColor: theme.colors.black,
-    };
-  }
-
-  if (endDate) {
-    markedDates[endDate] = {
-      endingDay: true,
-      color: theme.colors.primary,
-      textColor: theme.colors.black,
-    };
-  }
+  const markedDates: Record<string, object> = selectedDate
+    ? {
+      [selectedDate]: {
+        selected: true,
+        selectedColor: theme.colors.primary,
+        selectedTextColor: theme.colors.black,
+      },
+    }
+    : {};
 
   return (
     <Container>
       <Label>{label}</Label>
 
       <DropdownButton onPress={() => setIsOpen(true)}>
-        <DropdownText selected={!!startDate && !!endDate}>
-          {startDate && endDate
-            ? `${formatDate(startDate)} - ${formatDate(endDate)}`
+        <DropdownText selected={!!selectedDate}>
+          {selectedDate
+            ? formatDate(selectedDate)
             : placeholder}
         </DropdownText>
 
-        <DropdownText selected={!!startDate && !!endDate}>
+        <DropdownText selected={!!selectedDate}>
           ▼
         </DropdownText>
       </DropdownButton>
@@ -118,10 +100,10 @@ export const DateRangePicker = ({
         statusBarTranslucent
         onRequestClose={() => setIsOpen(false)}
       >
-        <ModalOverlay>
-          <ModalContainer>
+        <ModalOverlay onTouchEnd={() => setIsOpen(false)}>
+          <ModalContainer onTouchEnd={(event) => event.stopPropagation()}>
             <ModalHeader>
-              <ModalTitle>Selecionar período</ModalTitle>
+              <ModalTitle>Selecionar data</ModalTitle>
 
               <CloseButton onPress={() => setIsOpen(false)}>
                 <CloseText>×</CloseText>
@@ -129,14 +111,15 @@ export const DateRangePicker = ({
             </ModalHeader>
 
             <Calendar
-              markingType="period"
               markedDates={markedDates}
               onDayPress={handleDayPress}
+              firstDay={0}
+              enableSwipeMonths
             />
 
             <ConfirmButton
               onPress={handleConfirm}
-              disabled={!startDate || !endDate}
+              disabled={!selectedDate}
             >
               <ConfirmText>Confirmar</ConfirmText>
             </ConfirmButton>
@@ -145,10 +128,4 @@ export const DateRangePicker = ({
       </Modal>
     </Container>
   );
-}
-
-function formatDate(date: string) {
-  const [year, month, day] = date.split("-");
-
-  return `${day}/${month}/${year}`;
 }

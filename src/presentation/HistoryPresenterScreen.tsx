@@ -17,6 +17,7 @@ import {
   SectionTitle,
   TaskList,
   HeaderContainer,
+  EmptyMessage,
 } from "./HistoryPresenterScreen.styles";
 
 import { HistoryFilterModalPresenterScreen } from "./HistoryFilterModalPresenterScreen";
@@ -91,9 +92,15 @@ export const HistoryPresenterScreen = () => {
             <SectionTitle>Hoje</SectionTitle>
 
             <TaskList>
-              {todayTasks.map((task) => (
-                <HistoryTaskItem key={task.id} task={task} />
-              ))}
+              {todayTasks.length > 0 ? (
+                todayTasks.map((task) => (
+                  <HistoryTaskItem key={task.id} task={task} />
+                ))
+              ) : (
+                <EmptyMessage>
+                  Nenhuma tarefa programada para hoje.
+                </EmptyMessage>
+              )}
             </TaskList>
           </Section>
 
