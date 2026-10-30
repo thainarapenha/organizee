@@ -1,6 +1,9 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
+import { ApartmentSetupPresenterScreen } from "@/presentation/ApartmentSetupPresenterScreen";
+import { CreateApartmentPresenterScreen } from "@/presentation/CreateApartmentPresenterScreen";
+import { JoinApartmentPresenterScreen } from "@/presentation/JoinApartmentPresenterScreen";
 import { DashboardPresenterScreen } from "@/presentation/DashboardPresenterScreen";
 import { CreateTaskPresenterScreen } from "@/presentation/CreateTaksPresenterScreen";
 import { StartPresenterScreen } from "@/presentation/StartPresenterScreen";
@@ -33,6 +36,21 @@ export const StackRoutes = () => {
         <Stack.Screen
           name="Login"
           component={LoginPresenterScreen}
+        />
+
+        <Stack.Screen
+          name="ApartmentSetup"
+          component={ApartmentSetupPresenterScreen}
+        />
+
+        <Stack.Screen
+          name="CreateApartment"
+          component={CreateApartmentPresenterScreen}
+        />
+
+        <Stack.Screen
+          name="JoinApartment"
+          component={JoinApartmentPresenterScreen}
         />
 
         <Stack.Screen

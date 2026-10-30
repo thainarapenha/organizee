@@ -95,7 +95,7 @@ export const LoginPresenterScreen = () => {
           <Button
             title="Entrar"
             variant="filled"
-            onPress={() => navigation.navigate("Dashboard")}
+            onPress={() => navigation.navigate("ApartmentSetup")}
           />
         </ButtonContainer>
       </Content>
