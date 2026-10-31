@@ -1,3 +1,7 @@
+
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
+
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
@@ -11,13 +15,136 @@ import { RegisterPresenterScreen } from "@/presentation/RegisterPresenterScreen"
 import { LoginPresenterScreen } from "@/presentation/LoginPresenterScreen";
 import { HistoryPresenterScreen } from "@/presentation/HistoryPresenterScreen";
 
+import { getSessionUseCase, getMyApartmentUseCase, logoutUseCase } from "@/infrastructure/factories/authFactory";
+import { ApiError } from "@/infrastructure/api/api";
+
+import theme from "@/theme/lightTheme";
+
 const Stack = createNativeStackNavigator();
 
+type InitialRoute = "Start" | "Dashboard" | "ApartmentSetup";
+
 export const StackRoutes = () => {
+  const [initialRoute, setInitialRoute] = useState<InitialRoute | null>(null);
+  const [initializationError, setInitializationError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const initializeSession = async () => {
+      try {
+        const token = await getSessionUseCase.execute();
+
+        if (!token) {
+          if (isMounted) {
+            setInitialRoute("Start");
+          }
+
+          return;
+        }
+
+        const apartment = await getMyApartmentUseCase.execute();
+
+        if (isMounted) {
+          setInitialRoute(
+            apartment ? "Dashboard" : "ApartmentSetup",
+          );
+        }
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          await logoutUseCase.execute().catch(() => undefined);
+
+          if (isMounted) {
+            setInitialRoute("Start");
+          }
+
+          return;
+        }
+
+        if (isMounted) {
+          setInitializationError(true);
+        }
+      }
+    };
+
+    initializeSession();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [retryCount]);
+
+  if (initializationError) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          padding: 24,
+          backgroundColor: theme.colors.white,
+        }}
+      >
+        <Text
+          style={{
+            fontSize: theme.font_size.md,
+            color: theme.colors.black,
+            textAlign: "center",
+            marginBottom: 20,
+          }}
+        >
+          Não foi possível verificar sua sessão. Verifique sua conexão e tente novamente.
+        </Text>
+
+        <Pressable
+          onPress={() => {
+            setInitializationError(false);
+            setInitialRoute(null);
+            setRetryCount((current) => current + 1);
+          }}
+          style={{
+            backgroundColor: theme.colors.primary,
+            paddingVertical: 12,
+            paddingHorizontal: 24,
+            borderRadius: 8,
+          }}
+        >
+          <Text
+            style={{
+              color: theme.colors.black,
+              fontWeight: "700",
+            }}
+          >
+            Tentar novamente
+          </Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  if (!initialRoute) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: theme.colors.white,
+        }}
+      >
+        <ActivityIndicator
+          size="large"
+          color={theme.colors.primary}
+        />
+      </View>
+    );
+  }
+
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Start"
+        initialRouteName={initialRoute}
         screenOptions={{
           headerShown: false,
           animation: "slide_from_right",
@@ -55,7 +182,6 @@ export const StackRoutes = () => {
 
         <Stack.Screen
           name="Dashboard"
-
           component={DashboardPresenterScreen}
         />
 
