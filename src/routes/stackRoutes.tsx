@@ -14,6 +14,7 @@ import { StartPresenterScreen } from "@/presentation/StartPresenterScreen";
 import { RegisterPresenterScreen } from "@/presentation/RegisterPresenterScreen";
 import { LoginPresenterScreen } from "@/presentation/LoginPresenterScreen";
 import { HistoryPresenterScreen } from "@/presentation/HistoryPresenterScreen";
+import { ProfilePresenterScreen } from "@/presentation/ProfilePresenterScreen";
 
 import { getSessionUseCase, getMyApartmentUseCase, logoutUseCase } from "@/infrastructure/factories/authFactory";
 import { ApiError } from "@/infrastructure/api/api";
@@ -197,7 +198,7 @@ export const StackRoutes = () => {
 
         <Stack.Screen
           name="Profile"
-          component={DashboardPresenterScreen}
+          component={ProfilePresenterScreen}
         />
       </Stack.Navigator>
     </NavigationContainer>
