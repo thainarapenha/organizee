@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -10,6 +11,8 @@ import { Button } from "@/components/Button/Button";
 
 import { taskOptions } from "@/constants/taskOptions";
 import { recurrenceOptions } from "@/constants/recurrenceOptions";
+import { createTaskUseCase } from "@/infrastructure/factories/taskFactory";
+import type { TaskRoom } from "@/domain/entities/Task";
 import theme from "@/theme/lightTheme";
 
 import {
@@ -18,13 +21,14 @@ import {
   SelectionGrid,
   Label,
   ButtonContainer,
-  FormScroll
+  FormScroll,
 } from "./CreateTaksPresenterScreen.styles";
 
 export const CreateTaskPresenterScreen = () => {
   const navigation = useNavigation();
+
   const [task, setTask] = useState("");
-  const [selectedRoom, setSelectedRoom] = useState("");
+  const [selectedRoom, setSelectedRoom] = useState<TaskRoom | "">("");
   const [recurrenceIntervalWeeks, setRecurrenceIntervalWeeks] = useState("");
 
   const [period, setPeriod] = useState({
@@ -32,17 +36,62 @@ export const CreateTaskPresenterScreen = () => {
     endDate: "",
   });
 
-  const handleRoomChange = (room: string) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleRoomChange = (room: TaskRoom) => {
     setSelectedRoom(room);
     setTask("");
-  }
+  };
 
   const isFormValid =
     selectedRoom !== "" &&
     task !== "" &&
     period.startDate !== "" &&
-    period.endDate !== "" &&
     recurrenceIntervalWeeks !== "";
+
+  const handleSubmit = async () => {
+    if (!isFormValid || isSubmitting) return;
+
+    const recurrenceValue =
+      recurrenceIntervalWeeks === "none"
+        ? null
+        : (Number(recurrenceIntervalWeeks) as 1 | 2 | 3 | 4);
+
+    const payload = {
+      room: selectedRoom,
+      description: task,
+      scheduledDate: period.startDate,
+      recurrenceIntervalWeeks: recurrenceValue,
+    };
+
+    try {
+      setIsSubmitting(true);
+
+      console.log("Enviando criação de tarefa:", payload);
+
+      await createTaskUseCase.execute(payload);
+
+      Alert.alert(
+        "Sucesso",
+        "Tarefa cadastrada com sucesso.",
+        [
+          {
+            text: "OK",
+            onPress: () => navigation.goBack(),
+          },
+        ],
+      );
+    } catch (error) {
+      Alert.alert(
+        "Erro",
+        error instanceof Error
+          ? error.message
+          : "Não foi possível cadastrar a tarefa.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <Container>
@@ -62,11 +111,7 @@ export const CreateTaskPresenterScreen = () => {
                 <Ionicons
                   name="tv-outline"
                   size={24}
-                  color={
-                    selectedRoom === "living_room"
-                      ? theme.colors.black
-                      : theme.colors.black
-                  }
+                  color={theme.colors.black}
                 />
               }
               selected={selectedRoom === "living_room"}
@@ -79,11 +124,7 @@ export const CreateTaskPresenterScreen = () => {
                 <Ionicons
                   name="restaurant-outline"
                   size={24}
-                  color={
-                    selectedRoom === "kitchen"
-                      ? theme.colors.black
-                      : theme.colors.black
-                  }
+                  color={theme.colors.black}
                 />
               }
               selected={selectedRoom === "kitchen"}
@@ -96,11 +137,7 @@ export const CreateTaskPresenterScreen = () => {
                 <Ionicons
                   name="bed-outline"
                   size={24}
-                  color={
-                    selectedRoom === "bedroom"
-                      ? theme.colors.black
-                      : theme.colors.black
-                  }
+                  color={theme.colors.black}
                 />
               }
               selected={selectedRoom === "bedroom"}
@@ -113,11 +150,7 @@ export const CreateTaskPresenterScreen = () => {
                 <Ionicons
                   name="water-outline"
                   size={24}
-                  color={
-                    selectedRoom === "bathroom"
-                      ? theme.colors.black
-                      : theme.colors.black
-                  }
+                  color={theme.colors.black}
                 />
               }
               selected={selectedRoom === "bathroom"}
@@ -153,12 +186,12 @@ export const CreateTaskPresenterScreen = () => {
 
       <ButtonContainer>
         <Button
-          title="Cadastrar tarefa"
+          title={isSubmitting ? "Cadastrando..." : "Cadastrar tarefa"}
           variant="filled"
-          onPress={() => { }}
-          disabled={!isFormValid}
+          onPress={handleSubmit}
+          disabled={!isFormValid || isSubmitting}
         />
       </ButtonContainer>
     </Container>
   );
-}
+};

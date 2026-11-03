@@ -1,62 +1,88 @@
-import type { Task } from "@/types/tasks";
+import type { Task } from "@/domain/entities/Task";
+import type { DashboardTask } from "@/types/tasks";
 import { isSameDay, parseTaskDate, startOfDay } from "@/utils/date";
 
 interface DashboardTasksResult {
-  overdueTasks: Task[];
-  pendingTasks: Task[];
-  doneTasks: Task[];
-  visiblePendingTasks: Task[];
+  overdueTasks: DashboardTask[];
+  pendingTasks: DashboardTask[];
+  doneTasks: DashboardTask[];
+  visiblePendingTasks: DashboardTask[];
 }
 
-const isScheduledForDate = (task: Task, date: Date): boolean => {
-  const selectedDay = startOfDay(date).getTime();
-  const startDate = startOfDay(parseTaskDate(task.startDate)).getTime();
-  const endDate = startOfDay(parseTaskDate(task.endDate)).getTime();
+const getTaskOccurrences = (
+  tasks: Task[],
+  currentDate: Date,
+): DashboardTask[] => {
+  const today = startOfDay(currentDate);
 
-  return selectedDay >= startDate && selectedDay <= endDate;
+  return tasks
+    .filter((task) => task.isActive)
+    .flatMap((task) =>
+      task.occurrences.map((occurrence) => {
+        const scheduledDate = parseTaskDate(occurrence.scheduledDate);
+        const isOverdue =
+          occurrence.status === "pending" &&
+          startOfDay(scheduledDate) < today;
+
+        return {
+          id: occurrence.id,
+          taskId: task.id,
+          description: task.description,
+          room: task.room,
+          scheduledDate: occurrence.scheduledDate,
+          status: isOverdue ? "overdue" : occurrence.status,
+        };
+      }),
+    );
+};
+
+const isScheduledForDate = (
+  task: DashboardTask,
+  date: Date,
+): boolean => {
+  return isSameDay(
+    parseTaskDate(task.scheduledDate),
+    date,
+  );
 };
 
 export const getDashboardTasks = (
   tasks: Task[],
   selectedDate: Date,
-  currentDate: Date
+  currentDate: Date,
 ): DashboardTasksResult => {
   const today = startOfDay(currentDate);
   const isViewingToday = isSameDay(selectedDate, today);
 
-  const overdueTasks = tasks.filter(
-    (task) =>
-      task.status === "pending" &&
-      startOfDay(parseTaskDate(task.endDate)) < today
+  const occurrences = getTaskOccurrences(tasks, today);
+
+  const overdueTasks = occurrences.filter(
+    (task) => task.status === "overdue",
   );
 
-  const dayTasks = tasks.filter((task) =>
-    isScheduledForDate(task, selectedDate)
+  const dayTasks = occurrences.filter((task) =>
+    isScheduledForDate(task, selectedDate),
   );
 
   const pendingTasks = dayTasks.filter(
-    (task) => task.status === "pending"
+    (task) => task.status === "pending",
   );
 
   const doneTasks = dayTasks.filter(
-    (task) => task.status === "completed"
+    (task) => task.status === "completed",
   );
-
-  const overdueIds = new Set(overdueTasks.map((task) => task.id));
 
   const visiblePendingTasks = [
     ...(isViewingToday ? overdueTasks : []),
-    ...pendingTasks.filter((task) => !overdueIds.has(task.id)),
+    ...pendingTasks,
   ].sort((first, second) => {
-    const firstDate = startOfDay(parseTaskDate(first.endDate)).getTime();
-    const secondDate = startOfDay(parseTaskDate(second.endDate)).getTime();
+    const firstDate = startOfDay(
+      parseTaskDate(first.scheduledDate),
+    ).getTime();
 
-    const firstIsOverdue = firstDate < today.getTime();
-    const secondIsOverdue = secondDate < today.getTime();
-
-    if (firstIsOverdue !== secondIsOverdue) {
-      return firstIsOverdue ? -1 : 1;
-    }
+    const secondDate = startOfDay(
+      parseTaskDate(second.scheduledDate),
+    ).getTime();
 
     return firstDate - secondDate;
   });

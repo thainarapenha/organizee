@@ -1,29 +1,24 @@
-export type TaskStatus = "pending" | "completed";
+export type {
+  Task,
+  TaskRoom,
+  RecurrenceIntervalWeeks,
+} from "@/domain/entities/Task";
 
-export type TaskRoom =
-  | "living_room"
-  | "kitchen"
-  | "bedroom"
-  | "bathroom";
-
-export type TaskRecurrence = "single" | "weekly";
-
-export interface Task {
-  id: string;
-  apartmentId: string;
-  responsibleMemberId: string;
-  createdByMemberId: string;
-  room: TaskRoom;
-  description: string;
-  startDate: string;
-  endDate: string;
-  recurrence: TaskRecurrence;
-  status: TaskStatus;
-  createdAt: string;
-  updatedAt: string;
-}
+export type {
+  TaskOccurrence,
+  TaskOccurrenceStatus,
+} from "@/domain/entities/TaskOccurrence";
 
 export type TaskItemStatus = "pendente" | "atrasado" | "concluido";
+
+export interface DashboardTask {
+  id: string;
+  taskId: string;
+  description: string;
+  room: import("@/domain/entities/Task").TaskRoom;
+  scheduledDate: string;
+  status: "pending" | "completed" | "overdue";
+}
 
 export interface TaskItemData {
   id: string;

@@ -1,9 +1,13 @@
-import { useState } from "react";
-import { useNavigation } from "@react-navigation/native";
+import { useCallback, useState } from "react";
+import { ActivityIndicator, Alert } from "react-native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { tasksMock } from "@/data/mocks/tasks";
-import type { Task } from "@/types/tasks";
+import type { Task } from "@/domain/entities/Task";
+import type { DashboardTask } from "@/types/tasks";
+
+import { getTasksUseCase, updateTaskOccurrenceUseCase } from "@/infrastructure/factories/taskFactory";
+
 import { getDashboardTasks } from "@/utils/dashboardTasks";
 import { isSameDay, startOfDay } from "@/utils/date";
 import { toTaskItemData } from "@/utils/taskPresentation";
@@ -25,6 +29,7 @@ import {
   SectionLabel,
   EmptyText,
 } from "./DashboardPresenterScreen.styles";
+import theme from "@/theme/lightTheme";
 
 type TabKey = "pending" | "done";
 
@@ -35,8 +40,31 @@ export const DashboardPresenterScreen = () => {
     startOfDay(new Date())
   );
   const [tab, setTab] = useState<TabKey>("pending");
-  const [tasks, setTasks] = useState<Task[]>(tasksMock);
-  const [recentlyCompletedTaskIds, setRecentlyCompletedTaskIds] = useState<string[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [updatingOccurrenceIds, setUpdatingOccurrenceIds] = useState<string[]>([]);
+  const [loadError, setLoadError] = useState(false);
+
+  const loadTasks = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      setLoadError(false);
+
+      const response = await getTasksUseCase.execute();
+
+      setTasks(response);
+    } catch {
+      setLoadError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadTasks();
+    }, [loadTasks])
+  );
 
   const today = startOfDay(new Date());
   const isViewingToday = isSameDay(selectedDate, today);
@@ -47,49 +75,65 @@ export const DashboardPresenterScreen = () => {
     today
   );
 
-  const recentlyCompletedTasks = isViewingToday
-    ? tasks.filter(
-      (task) =>
-        task.status === "completed" &&
-        recentlyCompletedTaskIds.includes(task.id) &&
-        !doneTasks.some((doneTask) => doneTask.id === task.id)
-    )
-    : [];
-
-  const visibleDoneTasks = [...doneTasks, ...recentlyCompletedTasks];
-
   const displayedTasks =
-    tab === "pending" ? visiblePendingTasks : visibleDoneTasks;
+    tab === "pending" ? visiblePendingTasks : doneTasks;
 
   const pendingCount = visiblePendingTasks.length;
-  const doneCount = visibleDoneTasks.length;
+  const doneCount = doneTasks.length;
 
-  const handleToggle = (id: string) => {
-    const task = tasks.find((item) => item.id === id);
+  const handleToggle = async (occurrence: DashboardTask) => {
+    if (updatingOccurrenceIds.includes(occurrence.id)) {
+      return;
+    }
 
-    if (!task) return;
+    const newStatus =
+      occurrence.status === "completed" ? "pending" : "completed";
 
-    const isCompleting = task.status !== "completed";
+    try {
+      setUpdatingOccurrenceIds((current) => [
+        ...current,
+        occurrence.id,
+      ]);
 
-    setTasks((current) =>
-      current.map((item) =>
-        item.id === id
-          ? {
-            ...item,
-            status: isCompleting ? "completed" : "pending",
-            updatedAt: new Date().toISOString(),
+      await updateTaskOccurrenceUseCase.execute(
+        occurrence.id,
+        newStatus
+      );
+
+      setTasks((current) =>
+        current.map((task) => {
+          if (task.id !== occurrence.taskId) {
+            return task;
           }
-          : item
-      )
-    );
 
-    setRecentlyCompletedTaskIds((current) => {
-      if (isCompleting && isViewingToday) {
-        return current.includes(id) ? current : [...current, id];
-      }
-
-      return current.filter((taskId) => taskId !== id);
-    });
+          return {
+            ...task,
+            occurrences: task.occurrences.map((item) =>
+              item.id === occurrence.id
+                ? {
+                  ...item,
+                  status: newStatus,
+                  completedAt:
+                    newStatus === "completed"
+                      ? new Date().toISOString()
+                      : null,
+                  updatedAt: new Date().toISOString(),
+                }
+                : item
+            ),
+          };
+        })
+      );
+    } catch {
+      Alert.alert(
+        "Erro",
+        "Não foi possível atualizar o status da tarefa."
+      );
+    } finally {
+      setUpdatingOccurrenceIds((current) =>
+        current.filter((id) => id !== occurrence.id)
+      );
+    }
   };
 
   const renderSectionTitle = () => {
@@ -140,7 +184,16 @@ export const DashboardPresenterScreen = () => {
           </TabButton>
         </Tabs>
 
-        {displayedTasks.length > 0 ? (
+        {isLoading ? (
+          <ActivityIndicator
+            size="large"
+            color={theme.colors.primary}
+          />
+        ) : loadError ? (
+          <EmptyText>
+            Não foi possível carregar as tarefas. Tente novamente ao abrir a tela.
+          </EmptyText>
+        ) : displayedTasks.length > 0 ? (
           <>
             <SectionHeader>
               <SectionLabel>{renderSectionTitle()}</SectionLabel>
@@ -149,8 +202,8 @@ export const DashboardPresenterScreen = () => {
             {displayedTasks.map((task) => (
               <TaskItem
                 key={task.id}
-                task={toTaskItemData(task, today)}
-                onToggle={() => handleToggle(task.id)}
+                task={toTaskItemData(task)}
+                onToggle={() => handleToggle(task)}
               />
             ))}
           </>

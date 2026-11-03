@@ -48,6 +48,11 @@ async function request<T>(
   if (!response.ok) {
     const error = await response.json().catch(() => null);
 
+    console.log(
+      "Erros detalhados da API:",
+      JSON.stringify(error?.errors, null, 2),
+    );
+
     throw new ApiError(
       error?.message ?? "Erro ao comunicar com o servidor.",
       response.status,
