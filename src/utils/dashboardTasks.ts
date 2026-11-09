@@ -31,6 +31,7 @@ const getTaskOccurrences = (
           room: task.room,
           scheduledDate: occurrence.scheduledDate,
           status: isOverdue ? "overdue" : occurrence.status,
+          isRecurring: task.recurrenceIntervalWeeks !== null,
         };
       }),
     );

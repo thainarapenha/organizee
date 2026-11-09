@@ -1,4 +1,27 @@
-import type { Task } from "@/types/tasks";
+import type { TaskRoom } from "@/domain/entities/Task";
+
+export type TaskStatus =
+  | "concluido"
+  | "atrasado"
+  | "pendente"
+  | "Concluída"
+  | "Atrasada"
+  | "Pendente";
+
+export interface Task {
+  id: string;
+  apartmentId: string;
+  responsibleMemberId: string | null;
+  createdByMemberId: string;
+  room: TaskRoom;
+  description: string;
+  startDate: string;
+  endDate: string;
+  recurrence: "single" | "weekly";
+  status: "completed" | "pending" | "concluido";
+  createdAt: string;
+  updatedAt: string;
+}
 
 const apartmentId = "a1000000-0000-4000-8000-000000000001";
 const createdByMemberId = "b1000000-0000-4000-8000-000000000001";

@@ -1,6 +1,7 @@
 import { GetTasksUseCase } from "@/application/use-cases/tasks/GetTasksUseCase";
 import { CreateTaskUseCase } from "@/application/use-cases/tasks/CreateTaskUseCase";
 import { UpdateTaskOccurrenceUseCase } from "@/application/use-cases/tasks/UpdateTaskOccurrenceUseCase";
+import { DeleteTaskUseCase } from "@/application/use-cases/tasks/DeleteTaskUseCase";
 
 import { TaskRepositoryImpl } from "@/infrastructure/repositories/TaskRepositoryImpl";
 
@@ -15,5 +16,9 @@ export const createTaskUseCase = new CreateTaskUseCase(
 );
 
 export const updateTaskOccurrenceUseCase = new UpdateTaskOccurrenceUseCase(
+  taskRepository,
+);
+
+export const deleteTaskUseCase = new DeleteTaskUseCase(
   taskRepository,
 );

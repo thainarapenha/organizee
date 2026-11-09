@@ -11,8 +11,7 @@ export interface CreateTaskData {
 
 export interface TaskRepository {
   getAll(): Promise<Task[]>;
-
   create(data: CreateTaskData): Promise<void>;
-
   updateOccurrenceStatus(occurrenceId: string, status: UpdateTaskOccurrenceStatus): Promise<void>;
+  delete(taskId: string): Promise<void>;
 }

@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 
-import type { Task } from "@/types/tasks";
+import type { Task } from "@/data/mocks/tasks";
 import { peopleOptions } from "@/data/mocks/peopleOptions";
 import { parseTaskDate, startOfDay, isSameDay } from "@/utils/date";
 import { ROOM_ICONS } from "@/utils/taskPresentation";

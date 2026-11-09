@@ -22,4 +22,8 @@ export class TaskRepositoryImpl implements TaskRepository {
       { status },
     );
   }
+
+  async delete(taskId: string): Promise<void> {
+    await api.delete<void>(`/tasks/${taskId}`);
+  }
 }

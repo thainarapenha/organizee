@@ -6,7 +6,11 @@ import { Ionicons } from "@expo/vector-icons";
 import type { Task } from "@/domain/entities/Task";
 import type { DashboardTask } from "@/types/tasks";
 
-import { getTasksUseCase, updateTaskOccurrenceUseCase } from "@/infrastructure/factories/taskFactory";
+import {
+  getTasksUseCase,
+  updateTaskOccurrenceUseCase,
+  deleteTaskUseCase,
+} from "@/infrastructure/factories/taskFactory";
 
 import { getDashboardTasks } from "@/utils/dashboardTasks";
 import { isSameDay, startOfDay } from "@/utils/date";
@@ -43,6 +47,7 @@ export const DashboardPresenterScreen = () => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [updatingOccurrenceIds, setUpdatingOccurrenceIds] = useState<string[]>([]);
+  const [deletingTaskIds, setDeletingTaskIds] = useState<string[]>([]);
   const [loadError, setLoadError] = useState(false);
 
   const loadTasks = useCallback(async () => {
@@ -136,6 +141,72 @@ export const DashboardPresenterScreen = () => {
     }
   };
 
+  const executeDelete = async (occurrence: DashboardTask) => {
+    if (deletingTaskIds.includes(occurrence.taskId)) {
+      return;
+    }
+
+    try {
+      setDeletingTaskIds((current) => [
+        ...current,
+        occurrence.taskId,
+      ]);
+
+      await deleteTaskUseCase.execute(occurrence.taskId);
+
+      setTasks((current) =>
+        current.filter((task) => task.id !== occurrence.taskId),
+      );
+    } catch {
+      Alert.alert(
+        "Erro",
+        "Não foi possível excluir a tarefa. Tente novamente.",
+      );
+    } finally {
+      setDeletingTaskIds((current) =>
+        current.filter((id) => id !== occurrence.taskId),
+      );
+    }
+  };
+
+  const handleDelete = (occurrence: DashboardTask) => {
+    if (occurrence.isRecurring) {
+      Alert.alert(
+        "Excluir tarefa recorrente",
+        "A tarefa e toda a recorrência serão excluídas.",
+        [
+          {
+            text: "Cancelar",
+            style: "cancel",
+          },
+          {
+            text: "Excluir",
+            style: "destructive",
+            onPress: () => executeDelete(occurrence),
+          },
+        ],
+      );
+
+      return;
+    }
+
+    Alert.alert(
+      "Excluir tarefa",
+      "Esta tarefa será excluída.",
+      [
+        {
+          text: "Cancelar",
+          style: "cancel",
+        },
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: () => executeDelete(occurrence),
+        },
+      ],
+    );
+  };
+
   const renderSectionTitle = () => {
     if (tab === "done") return "CONCLUÍDAS";
     if (isViewingToday) return "TAREFAS DE HOJE";
@@ -203,7 +274,15 @@ export const DashboardPresenterScreen = () => {
               <TaskItem
                 key={task.id}
                 task={toTaskItemData(task)}
-                onToggle={() => handleToggle(task)}
+                onToggle={tab === "pending" ? () => handleToggle(task) : undefined}
+                onEdit={tab === "pending" ? () => {
+                  Alert.alert(
+                    "Editar tarefa",
+                    "A edição será implementada na próxima etapa."
+                  );
+                } : undefined}
+                onDelete={tab === "pending" ? () => handleDelete(task) : undefined}
+                readOnly={tab === "done"}
               />
             ))}
           </>

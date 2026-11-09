@@ -14,6 +14,10 @@ interface CheckboxProps {
   selected: boolean;
 }
 
+interface ActionButtonProps {
+  variant: "edit" | "delete";
+}
+
 export const Container = styled.View`
   width: 100%;
   min-height: 72px;
@@ -103,12 +107,41 @@ export const Checkbox = styled.TouchableOpacity<CheckboxProps>`
   border-radius: 6px;
 
   border-color: ${({ theme, selected }) =>
-    selected
-      ? theme.colors.info
-      : theme.colors.black};
+    selected ? theme.colors.info : theme.colors.black};
 
   background-color: ${({ theme, selected }) =>
-    selected
+    selected ? theme.colors.info : theme.colors.white};
+`;
+
+export const ActionsContainer = styled.View`
+  flex-direction: row;
+  align-items: center;
+
+  margin-vertical: 4px;
+  margin-left: 8px;
+`;
+
+export const ActionButton = styled.TouchableOpacity<ActionButtonProps>`
+  width: 68px;
+  height: 72px;
+
+  align-items: center;
+  justify-content: center;
+
+  background-color: ${({ theme, variant }) =>
+    variant === "edit"
       ? theme.colors.info
-      : theme.colors.white};
+      : theme.colors.danger};
+
+  ${({ variant }) =>
+    variant === "edit" ? "border-top-left-radius: 12px; border-bottom-left-radius: 12px;" : ""}
+`;
+
+export const ActionText = styled.Text`
+  margin-top: 3px;
+
+  color: ${({ theme }) => theme.colors.white};
+
+  font-size: ${({ theme }) => theme.font_size.md}px;
+  font-family: ${({ theme }) => theme.font_family.medium};
 `;

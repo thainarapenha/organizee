@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
+import { Swipeable } from "react-native-gesture-handler";
 
 import type { TaskItemData } from "@/types/tasks";
 import theme from "@/theme/lightTheme";
@@ -13,14 +14,28 @@ import {
   Status,
   Date,
   Checkbox,
+  ActionsContainer,
+  ActionButton,
+  ActionText,
 } from "./TaskItem.styles";
 
 interface TaskItemProps {
   task: TaskItemData;
   onToggle?: () => void;
+  onEdit?: () => void;
+  onDelete?: () => void;
+  readOnly?: boolean;
 }
 
-export const TaskItem = ({ task, onToggle }: TaskItemProps) => {
+export const TaskItem = ({
+  task,
+  onToggle,
+  onEdit,
+  onDelete,
+  readOnly = false,
+}: TaskItemProps) => {
+  const isReadOnly = readOnly || task.status === "concluido";
+  const hasActions = !isReadOnly && Boolean(onEdit || onDelete);
   const [localCompleted, setLocalCompleted] = useState(
     task.status === "concluido"
   );
@@ -30,6 +45,10 @@ export const TaskItem = ({ task, onToggle }: TaskItemProps) => {
     : localCompleted;
 
   const handleToggle = () => {
+    if (isReadOnly) {
+      return;
+    }
+
     if (onToggle) {
       onToggle();
       return;
@@ -44,33 +63,80 @@ export const TaskItem = ({ task, onToggle }: TaskItemProps) => {
       ? "pendente"
       : task.status;
 
-  return (
-    <Container>
-      <IconContainer>
-        <Ionicons
-          name={task.icon as keyof typeof Ionicons.glyphMap}
-          size={22}
-        />
-      </IconContainer>
-
-      <InfoContainer>
-        <Title completed={completed}>{task.title}</Title>
-
-        <StatusContainer>
-          <Status status={currentStatus}>{currentStatus}</Status>
-          <Date>{task.date}</Date>
-        </StatusContainer>
-      </InfoContainer>
-
-      <Checkbox selected={completed} onPress={handleToggle}>
-        {completed && (
+  const renderRightActions = () => (
+    <ActionsContainer>
+      {onEdit && !isReadOnly && (
+        <ActionButton
+          variant="edit"
+          onPress={onEdit}
+        >
           <Ionicons
-            name="checkmark"
-            size={16}
-            color={theme.colors.black}
+            name="create-outline"
+            size={22}
+            color={theme.colors.white}
           />
-        )}
-      </Checkbox>
-    </Container>
+          <ActionText>Editar</ActionText>
+        </ActionButton>
+      )}
+
+      {onDelete && !isReadOnly && (
+        <ActionButton
+          variant="delete"
+          onPress={onDelete}
+        >
+          <Ionicons
+            name="trash-outline"
+            size={22}
+            color={theme.colors.white}
+          />
+          <ActionText>Excluir</ActionText>
+        </ActionButton>
+      )}
+    </ActionsContainer>
+  );
+
+  return (
+    <Swipeable
+      renderRightActions={hasActions
+        ? renderRightActions
+        : undefined}
+      overshootRight={false}
+      friction={2}
+      rightThreshold={40}
+    >
+      <Container>
+        <IconContainer>
+          <Ionicons
+            name={task.icon as keyof typeof Ionicons.glyphMap}
+            size={22}
+          />
+        </IconContainer>
+
+        <InfoContainer>
+          <Title completed={completed}>{task.title}</Title>
+
+          <StatusContainer>
+            <Status status={currentStatus}>
+              {currentStatus}
+            </Status>
+            <Date>{task.date}</Date>
+          </StatusContainer>
+        </InfoContainer>
+
+        <Checkbox
+          selected={completed}
+          onPress={handleToggle}
+          disabled={isReadOnly}
+        >
+          {completed && (
+            <Ionicons
+              name="checkmark"
+              size={16}
+              color={theme.colors.black}
+            />
+          )}
+        </Checkbox>
+      </Container>
+    </Swipeable>
   );
 };
