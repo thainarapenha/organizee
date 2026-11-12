@@ -16,7 +16,6 @@ export interface Task {
   description: string;
   recurrenceStartDate: string;
   recurrenceIntervalWeeks: RecurrenceIntervalWeeks | null;
-  isActive: boolean;
   occurrences: TaskOccurrence[];
   createdAt: string;
   updatedAt: string;

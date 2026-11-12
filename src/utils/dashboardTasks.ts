@@ -16,7 +16,6 @@ const getTaskOccurrences = (
   const today = startOfDay(currentDate);
 
   return tasks
-    .filter((task) => task.isActive)
     .flatMap((task) =>
       task.occurrences.map((occurrence) => {
         const scheduledDate = parseTaskDate(occurrence.scheduledDate);
