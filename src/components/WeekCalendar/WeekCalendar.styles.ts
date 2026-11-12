@@ -13,20 +13,20 @@ export const CalendarContainer = styled.View`
   background-color: ${({ theme }) => theme.colors.surface};
 `;
 
-export const DayButton = styled.Pressable<SelectedProps>`
+export const DayButton = styled.View<SelectedProps>`
   flex: 1;
   align-items: center;
   justify-content: center;
   gap: 4px;
   padding: 10px 0;
-  border-radius: 18px;
+  border-radius: 8px;
   background-color: ${({ theme, isSelected }) =>
     isSelected ? theme.colors.primary : "transparent"};
 `;
 
 export const DayLabel = styled.Text<SelectedProps>`
   color: ${({ theme, isSelected }) =>
-    isSelected ? theme.colors.white : theme.colors.muted};
+    isSelected ? theme.colors.black : theme.colors.muted};
   font-size: 11px;
   letter-spacing: 0.6px;
   font-family: ${({ theme }) => theme.font_family.regular};
@@ -34,7 +34,7 @@ export const DayLabel = styled.Text<SelectedProps>`
 
 export const DayNumber = styled.Text<SelectedProps>`
   color: ${({ theme, isSelected }) =>
-    isSelected ? theme.colors.white : theme.colors.text};
+    isSelected ? theme.colors.black : theme.colors.text};
   font-size: 18px;
   font-family: ${({ theme }) => theme.font_family.bold};
 `;
@@ -44,5 +44,5 @@ export const TodayDot = styled.View<SelectedProps>`
   height: 4px;
   border-radius: 2px;
   background-color: ${({ theme, isSelected }) =>
-    isSelected ? theme.colors.white : theme.colors.primary};
+    isSelected ? theme.colors.black : theme.colors.primary};
 `;

@@ -17,6 +17,7 @@ export interface DashboardTask {
   description: string;
   room: import("@/domain/entities/Task").TaskRoom;
   scheduledDate: string;
+  completedAt: string | null;
   status: "pending" | "completed" | "overdue";
   isRecurring: boolean;
 }

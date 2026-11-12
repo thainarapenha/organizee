@@ -1,96 +1,97 @@
 import type { Task } from "@/domain/entities/Task";
 import type { DashboardTask } from "@/types/tasks";
-import { isSameDay, parseTaskDate, startOfDay } from "@/utils/date";
+import { parseTaskDate, startOfDay, startOfWeek } from "@/utils/date";
 
 interface DashboardTasksResult {
-  overdueTasks: DashboardTask[];
   pendingTasks: DashboardTask[];
   doneTasks: DashboardTask[];
-  visiblePendingTasks: DashboardTask[];
 }
 
 const getTaskOccurrences = (
   tasks: Task[],
-  currentDate: Date,
 ): DashboardTask[] => {
-  const today = startOfDay(currentDate);
-
   return tasks
     .flatMap((task) =>
       task.occurrences.map((occurrence) => {
-        const scheduledDate = parseTaskDate(occurrence.scheduledDate);
-        const isOverdue =
-          occurrence.status === "pending" &&
-          startOfDay(scheduledDate) < today;
-
         return {
           id: occurrence.id,
           taskId: task.id,
           description: task.description,
           room: task.room,
           scheduledDate: occurrence.scheduledDate,
-          status: isOverdue ? "overdue" : occurrence.status,
+          completedAt: occurrence.completedAt,
+          status: occurrence.status,
           isRecurring: task.recurrenceIntervalWeeks !== null,
         };
       }),
     );
 };
 
-const isScheduledForDate = (
-  task: DashboardTask,
-  date: Date,
+const isWithinWindow = (
+  value: string,
+  windowStart: Date,
+  windowEnd: Date,
 ): boolean => {
-  return isSameDay(
-    parseTaskDate(task.scheduledDate),
-    date,
+  const date = startOfDay(parseTaskDate(value));
+
+  return date >= windowStart && date <= windowEnd;
+};
+
+const sortByDate = (
+  first: DashboardTask,
+  second: DashboardTask,
+): number => {
+  return (
+    startOfDay(parseTaskDate(first.scheduledDate)).getTime() -
+    startOfDay(parseTaskDate(second.scheduledDate)).getTime()
   );
+};
+
+const sortPendingTasks = (today: Date) => (
+  first: DashboardTask,
+  second: DashboardTask,
+): number => {
+  const firstDate = startOfDay(parseTaskDate(first.scheduledDate));
+  const secondDate = startOfDay(parseTaskDate(second.scheduledDate));
+  const firstIsOverdue = firstDate < today;
+  const secondIsOverdue = secondDate < today;
+
+  if (firstIsOverdue !== secondIsOverdue) {
+    return firstIsOverdue ? -1 : 1;
+  }
+
+  return sortByDate(first, second);
 };
 
 export const getDashboardTasks = (
   tasks: Task[],
-  selectedDate: Date,
   currentDate: Date,
 ): DashboardTasksResult => {
+  const weekStart = startOfWeek(currentDate);
   const today = startOfDay(currentDate);
-  const isViewingToday = isSameDay(selectedDate, today);
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekEnd.getDate() + 6);
 
-  const occurrences = getTaskOccurrences(tasks, today);
+  const occurrences = getTaskOccurrences(tasks);
 
-  const overdueTasks = occurrences.filter(
-    (task) => task.status === "overdue",
+  const pendingTasks = occurrences.filter(
+    (task) =>
+      task.status === "pending" &&
+      (startOfDay(parseTaskDate(task.scheduledDate)) < today ||
+        isWithinWindow(task.scheduledDate, weekStart, weekEnd)),
   );
 
-  const dayTasks = occurrences.filter((task) =>
-    isScheduledForDate(task, selectedDate),
+  const doneTasks = occurrences.filter(
+    (task) =>
+      task.status === "completed" &&
+      isWithinWindow(task.scheduledDate, weekStart, weekEnd),
   );
 
-  const pendingTasks = dayTasks.filter(
-    (task) => task.status === "pending",
-  );
-
-  const doneTasks = dayTasks.filter(
-    (task) => task.status === "completed",
-  );
-
-  const visiblePendingTasks = [
-    ...(isViewingToday ? overdueTasks : []),
-    ...pendingTasks,
-  ].sort((first, second) => {
-    const firstDate = startOfDay(
-      parseTaskDate(first.scheduledDate),
-    ).getTime();
-
-    const secondDate = startOfDay(
-      parseTaskDate(second.scheduledDate),
-    ).getTime();
-
-    return firstDate - secondDate;
-  });
+  pendingTasks.sort(sortPendingTasks(today));
+  doneTasks.sort(sortByDate);
 
   return {
-    overdueTasks,
     pendingTasks,
     doneTasks,
-    visiblePendingTasks,
   };
 };

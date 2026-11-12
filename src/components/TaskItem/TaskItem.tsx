@@ -45,7 +45,7 @@ export const TaskItem = ({
     : localCompleted;
 
   const handleToggle = () => {
-    if (isReadOnly) {
+    if (!onToggle && isReadOnly) {
       return;
     }
 
@@ -126,7 +126,7 @@ export const TaskItem = ({
         <Checkbox
           selected={completed}
           onPress={handleToggle}
-          disabled={isReadOnly}
+          disabled={!onToggle && isReadOnly}
         >
           {completed && (
             <Ionicons

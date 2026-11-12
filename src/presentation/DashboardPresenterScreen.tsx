@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Alert } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
@@ -13,7 +13,7 @@ import {
 } from "@/infrastructure/factories/taskFactory";
 
 import { getDashboardTasks } from "@/utils/dashboardTasks";
-import { isSameDay, startOfDay } from "@/utils/date";
+import { startOfDay } from "@/utils/date";
 import { toTaskItemData } from "@/utils/taskPresentation";
 
 import { TaskItem } from "@/components/TaskItem/TaskItem";
@@ -40,7 +40,7 @@ type TabKey = "pending" | "done";
 export const DashboardPresenterScreen = () => {
   const navigation = useNavigation<any>();
 
-  const [selectedDate, setSelectedDate] = useState(() =>
+  const [currentDate, setCurrentDate] = useState(() =>
     startOfDay(new Date())
   );
   const [tab, setTab] = useState<TabKey>("pending");
@@ -49,6 +49,14 @@ export const DashboardPresenterScreen = () => {
   const [updatingOccurrenceIds, setUpdatingOccurrenceIds] = useState<string[]>([]);
   const [deletingTaskIds, setDeletingTaskIds] = useState<string[]>([]);
   const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentDate(startOfDay(new Date()));
+    }, 60_000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const loadTasks = useCallback(async () => {
     try {
@@ -71,19 +79,14 @@ export const DashboardPresenterScreen = () => {
     }, [loadTasks])
   );
 
-  const today = startOfDay(new Date());
-  const isViewingToday = isSameDay(selectedDate, today);
-
-  const { visiblePendingTasks, doneTasks } = getDashboardTasks(
+  const { pendingTasks, doneTasks } = getDashboardTasks(
     tasks,
-    selectedDate,
-    today
+    currentDate,
   );
 
-  const displayedTasks =
-    tab === "pending" ? visiblePendingTasks : doneTasks;
+  const displayedTasks = tab === "pending" ? pendingTasks : doneTasks;
 
-  const pendingCount = visiblePendingTasks.length;
+  const pendingCount = pendingTasks.length;
   const doneCount = doneTasks.length;
 
   const handleToggle = async (occurrence: DashboardTask) => {
@@ -209,12 +212,11 @@ export const DashboardPresenterScreen = () => {
 
   const renderSectionTitle = () => {
     if (tab === "done") return "CONCLUÍDAS";
-    if (isViewingToday) return "TAREFAS DE HOJE";
 
-    return "TAREFAS DO DIA";
+    return "TAREFAS PENDENTES";
   };
 
-  const monthName = selectedDate
+  const monthName = currentDate
     .toLocaleDateString("pt-BR", { month: "long" })
     .replace(/^./, (letter) => letter.toUpperCase());
 
@@ -223,15 +225,12 @@ export const DashboardPresenterScreen = () => {
       <ScrollContainer>
         <MonthButton>
           <MonthText>
-            {monthName} {selectedDate.getFullYear()}
+            {monthName} {currentDate.getFullYear()}
           </MonthText>
           <Ionicons name="calendar-outline" size={18} />
         </MonthButton>
 
-        <WeekCalendar
-          selectedDate={selectedDate}
-          onSelectDate={setSelectedDate}
-        />
+        <WeekCalendar />
 
         <Tabs>
           <TabButton
@@ -274,14 +273,14 @@ export const DashboardPresenterScreen = () => {
               <TaskItem
                 key={task.id}
                 task={toTaskItemData(task)}
-                onToggle={tab === "pending" ? () => handleToggle(task) : undefined}
-                onEdit={tab === "pending" ? () => {
+                onToggle={() => handleToggle(task)}
+                onEdit={tab !== "done" ? () => {
                   Alert.alert(
                     "Editar tarefa",
                     "A edição será implementada na próxima etapa."
                   );
                 } : undefined}
-                onDelete={tab === "pending" ? () => handleDelete(task) : undefined}
+                onDelete={tab !== "done" ? () => handleDelete(task) : undefined}
                 readOnly={tab === "done"}
               />
             ))}
@@ -289,8 +288,8 @@ export const DashboardPresenterScreen = () => {
         ) : (
           <EmptyText>
             {tab === "pending"
-              ? "Nenhuma tarefa pendente para este dia."
-              : "Nenhuma tarefa concluída para este dia."}
+              ? "Nenhuma tarefa pendente na semana atual."
+              : "Nenhuma tarefa concluída na semana atual."}
           </EmptyText>
         )}
       </ScrollContainer>
