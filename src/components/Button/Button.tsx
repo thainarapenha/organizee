@@ -1,7 +1,4 @@
-import {
-  Container,
-  Text,
-} from "./Button.styles";
+import { Container, Text } from "./Button.styles";
 
 type ButtonVariant = "filled" | "outline";
 
@@ -25,7 +22,10 @@ export const Button = ({
       disabled={disabled}
       activeOpacity={0.8}
     >
-      <Text variant={variant}>
+      <Text
+        variant={variant}
+        disabled={disabled}
+      >
         {title}
       </Text>
     </Container>

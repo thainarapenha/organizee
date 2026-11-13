@@ -1,105 +1,128 @@
-export type TaskStatus = "concluido" | "atrasado" | "pendente";
+import type { TaskRoom } from "@/domain/entities/Task";
 
-export type TaskPeriod = "hoje" | "ultima_semana";
+export type TaskStatus =
+  | "concluido"
+  | "atrasado"
+  | "pendente"
+  | "Concluída"
+  | "Atrasada"
+  | "Pendente";
 
 export interface Task {
   id: string;
-  title: string;
-  status: TaskStatus;
-  date: string;
-  icon: string;
-  period: TaskPeriod;
-  responsible: string;
+  apartmentId: string;
+  responsibleMemberId: string | null;
+  createdByMemberId: string;
+  room: TaskRoom;
+  description: string;
+  startDate: string;
+  endDate: string;
+  recurrence: "single" | "weekly";
+  status: "completed" | "pending" | "concluido";
+  createdAt: string;
+  updatedAt: string;
 }
+
+const apartmentId = "a1000000-0000-4000-8000-000000000001";
+const createdByMemberId = "b1000000-0000-4000-8000-000000000001";
 
 export const tasksMock: Task[] = [
   {
-    id: "1",
-    title: "Limpar a cozinha",
-    status: "concluido",
-    date: "24/08/2026",
-    icon: "restaurant-outline",
-    period: "hoje",
-    responsible: "ana_beatriz",
+    id: "c1000000-0000-4000-8000-000000000001",
+    apartmentId,
+    responsibleMemberId: "b1000000-0000-4000-8000-000000000002",
+    createdByMemberId,
+    room: "kitchen",
+    description: "Limpar a cozinha",
+    startDate: "2026-10-22T12:00:00.000Z",
+    endDate: "2026-10-22T12:00:00.000Z",
+    recurrence: "single",
+    status: "completed",
+    createdAt: "2026-10-20T12:00:00.000Z",
+    updatedAt: "2026-10-22T12:00:00.000Z",
   },
-
   {
-    id: "2",
-    title: "Lavar os banheiros",
-    status: "concluido",
-    date: "24/08/2026",
-    icon: "water-outline",
-    period: "hoje",
-    responsible: "carlos_eduardo",
+    id: "c1000000-0000-4000-8000-000000000002",
+    apartmentId,
+    responsibleMemberId: "b1000000-0000-4000-8000-000000000003",
+    createdByMemberId,
+    room: "bathroom",
+    description: "Lavar os banheiros",
+    startDate: "2026-10-22T12:00:00.000Z",
+    endDate: "2026-10-22T12:00:00.000Z",
+    recurrence: "single",
+    status: "completed",
+    createdAt: "2026-10-20T12:00:00.000Z",
+    updatedAt: "2026-10-22T12:00:00.000Z",
   },
-
   {
-    id: "3",
-    title: "Aspirar a sala",
-    status: "pendente",
-    date: "24/08/2026",
-    icon: "home-outline",
-    period: "hoje",
-    responsible: "mariana_alves",
+    id: "c1000000-0000-4000-8000-000000000003",
+    apartmentId,
+    responsibleMemberId: "b1000000-0000-4000-8000-000000000004",
+    createdByMemberId,
+    room: "living_room",
+    description: "Aspirar a sala",
+    startDate: "2026-10-22T12:00:00.000Z",
+    endDate: "2026-10-22T12:00:00.000Z",
+    recurrence: "single",
+    status: "pending",
+    createdAt: "2026-10-21T12:00:00.000Z",
+    updatedAt: "2026-10-21T12:00:00.000Z",
   },
-
   {
-    id: "4",
-    title: "Lavar as roupas",
-    status: "concluido",
-    date: "22/08/2026",
-    icon: "shirt-outline",
-    period: "ultima_semana",
-    responsible: "ana_beatriz",
+    id: "c1000000-0000-4000-8000-000000000004",
+    apartmentId,
+    responsibleMemberId: "b1000000-0000-4000-8000-000000000002",
+    createdByMemberId,
+    room: "bedroom",
+    description: "Organizar o quarto",
+    startDate: "2026-10-21T12:00:00.000Z",
+    endDate: "2026-10-21T12:00:00.000Z",
+    recurrence: "single",
+    status: "pending",
+    createdAt: "2026-10-19T12:00:00.000Z",
+    updatedAt: "2026-10-19T12:00:00.000Z",
   },
-
   {
-    id: "5",
-    title: "Organizar o quarto",
-    status: "pendente",
-    date: "21/08/2026",
-    icon: "bed-outline",
-    period: "ultima_semana",
-    responsible: "carlos_eduardo",
+    id: "c1000000-0000-4000-8000-000000000005",
+    apartmentId,
+    responsibleMemberId: "b1000000-0000-4000-8000-000000000004",
+    createdByMemberId,
+    room: "living_room",
+    description: "Limpar os vidros",
+    startDate: "2026-10-19T12:00:00.000Z",
+    endDate: "2026-10-19T12:00:00.000Z",
+    recurrence: "single",
+    status: "pending",
+    createdAt: "2026-10-18T12:00:00.000Z",
+    updatedAt: "2026-10-18T12:00:00.000Z",
   },
-
   {
-    id: "6",
-    title: "Limpar os vidros",
-    status: "atrasado",
-    date: "20/08/2026",
-    icon: "sparkles-outline",
-    period: "ultima_semana",
-    responsible: "mariana_alves",
+    id: "c1000000-0000-4000-8000-000000000006",
+    apartmentId,
+    responsibleMemberId: "b1000000-0000-4000-8000-000000000003",
+    createdByMemberId,
+    room: "bathroom",
+    description: "Limpar o banheiro",
+    startDate: "2026-10-23T12:00:00.000Z",
+    endDate: "2026-10-23T12:00:00.000Z",
+    recurrence: "single",
+    status: "pending",
+    createdAt: "2026-10-21T12:00:00.000Z",
+    updatedAt: "2026-10-21T12:00:00.000Z",
   },
-
   {
-    id: "7",
-    title: "Lavar as roupas",
-    status: "concluido",
-    date: "19/08/2026",
-    icon: "shirt-outline",
-    period: "ultima_semana",
-    responsible: "carlos_eduardo",
-  },
-
-  {
-    id: "8",
-    title: "Organizar o quarto",
-    status: "pendente",
-    date: "18/08/2026",
-    icon: "bed-outline",
-    period: "ultima_semana",
-    responsible: "ana_beatriz",
-  },
-
-  {
-    id: "9",
-    title: "Limpar os vidros",
-    status: "atrasado",
-    date: "17/08/2026",
-    icon: "sparkles-outline",
-    period: "ultima_semana",
-    responsible: "mariana_alves",
+    id: "c1000000-0000-4000-8000-000000000007",
+    apartmentId,
+    responsibleMemberId: "b1000000-0000-4000-8000-000000000002",
+    createdByMemberId,
+    room: "kitchen",
+    description: "Organizar a cozinha",
+    startDate: "2026-10-26T12:00:00.000Z",
+    endDate: "2026-10-26T12:00:00.000Z",
+    recurrence: "weekly",
+    status: "pending",
+    createdAt: "2026-10-20T12:00:00.000Z",
+    updatedAt: "2026-10-20T12:00:00.000Z",
   },
 ];

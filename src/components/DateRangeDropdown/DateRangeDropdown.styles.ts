@@ -5,9 +5,10 @@ export const Container = styled.View`
 `;
 
 export const Label = styled.Text`
-  font-size: ${({ theme }) => theme.font_size.md}px;
-  color: ${({ theme }) => theme.colors.gray_900};
   margin-bottom: 8px;
+  font-size: ${({ theme }) => theme.font_size.md}px;
+  font-weight: ${({ theme }) => theme.font_weight.medium};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const DropdownButton = styled.TouchableOpacity`
@@ -15,10 +16,10 @@ export const DropdownButton = styled.TouchableOpacity`
   padding: 0 16px;
 
   border-width: 1px;
-  border-color: ${({ theme }) => theme.colors.gray_200};
+  border-color: ${({ theme }) => theme.colors.black};
   border-radius: 8px;
 
-  background-color: ${({ theme }) => theme.colors.white_100};
+  background-color: ${({ theme }) => theme.colors.white};
 
   flex-direction: row;
   align-items: center;
@@ -30,18 +31,18 @@ export const DropdownText = styled.Text<{ selected: boolean }>`
 
   color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.gray_900
-      : theme.colors.gray_200};
+      ? theme.colors.black
+      : theme.colors.black};
 `;
 
 export const ModalOverlay = styled.View`
   flex: 1;
   justify-content: flex-end;
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: ${({ theme }) => `${theme.colors.black}66`};
 `;
 
 export const ModalContainer = styled.View`
-  background-color: ${({ theme }) => theme.colors.white_100};
+  background-color: ${({ theme }) => theme.colors.white};
 
   border-top-left-radius: 20px;
   border-top-right-radius: 20px;
@@ -60,7 +61,7 @@ export const ModalHeader = styled.View`
 export const ModalTitle = styled.Text`
   font-size: ${({ theme }) => theme.font_size.md}px;
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const CloseButton = styled.TouchableOpacity`
@@ -69,7 +70,7 @@ export const CloseButton = styled.TouchableOpacity`
 
 export const CloseText = styled.Text`
   font-size: ${({ theme }) => theme.font_size.lg}px;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const ConfirmButton = styled.TouchableOpacity`
@@ -88,5 +89,5 @@ export const ConfirmButton = styled.TouchableOpacity`
 export const ConfirmText = styled.Text`
   font-size: ${({ theme }) => theme.font_size.md}px;
   font-weight: 600;
-  color: ${({ theme }) => theme.colors.white_100};
+  color: ${({ theme }) => theme.colors.white};
 `;

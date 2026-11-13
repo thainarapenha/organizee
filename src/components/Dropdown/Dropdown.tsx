@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { Modal, Pressable, ScrollView } from "react-native";
 
 import {
   Container,
   Label,
   DropdownButton,
   DropdownText,
+  ModalOverlay,
   OptionsContainer,
   Option,
   OptionText,
@@ -21,6 +23,7 @@ type DropdownProps = {
   options: DropdownOption[];
   value?: string;
   onChange?: (value: string) => void;
+  disabled?: boolean;
 };
 
 export const Dropdown = ({
@@ -29,11 +32,12 @@ export const Dropdown = ({
   options,
   value,
   onChange,
+  disabled = false
 }: DropdownProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const selectedOption = options.find(
-    (option) => option.value === value
+    (option) => option.value === value,
   );
 
   function handleSelect(option: DropdownOption) {
@@ -45,28 +49,58 @@ export const Dropdown = ({
     <Container>
       <Label>{label}</Label>
 
-      <DropdownButton onPress={() => setIsOpen((previous) => !previous)}>
-        <DropdownText selected={!!selectedOption}>
+      <DropdownButton
+        disabled={disabled}
+        onPress={() => setIsOpen(true)}
+      >
+        <DropdownText selected={!!value} disabled={disabled}>
           {selectedOption?.label ?? placeholder}
         </DropdownText>
 
-        <DropdownText selected={!!selectedOption}>
+        <DropdownText selected={!!value} disabled={disabled}>
           {isOpen ? "▲" : "▼"}
         </DropdownText>
       </DropdownButton>
 
-      {isOpen && (
-        <OptionsContainer>
-          {options.map((option) => (
-            <Option
-              key={option.value}
-              onPress={() => handleSelect(option)}
+      <Modal
+        visible={isOpen}
+        transparent
+        animationType="fade"
+        statusBarTranslucent
+        onRequestClose={() => setIsOpen(false)}
+      >
+        <ModalOverlay>
+          <Pressable
+            style={{
+              position: "absolute",
+              top: 0,
+              right: 0,
+              bottom: 0,
+              left: 0,
+            }}
+            onPress={() => setIsOpen(false)}
+          />
+
+          <OptionsContainer>
+            <ScrollView
+              nestedScrollEnabled
+              showsVerticalScrollIndicator
+              keyboardShouldPersistTaps="handled"
             >
-              <OptionText>{option.label}</OptionText>
-            </Option>
-          ))}
-        </OptionsContainer>
-      )}
+              {options.map((option) => (
+                <Option
+                  key={option.value}
+                  onPress={() => handleSelect(option)}
+                >
+                  <OptionText>
+                    {option.label}
+                  </OptionText>
+                </Option>
+              ))}
+            </ScrollView>
+          </OptionsContainer>
+        </ModalOverlay>
+      </Modal>
     </Container>
   );
-}
+};

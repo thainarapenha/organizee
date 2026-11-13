@@ -1,7 +1,8 @@
 import { Ionicons } from "@expo/vector-icons";
 
-import type { Task } from "@/data/mocks/tasks";
-import { peopleOptions } from "@/data/mocks/peopleOptions";
+import type { TaskHistoryItem } from "@/domain/entities/TaskHistory";
+import { formatDate as formatDateOnly } from "@/utils/formatDate";
+import { ROOM_ICONS } from "@/utils/taskPresentation";
 import theme from "@/theme/lightTheme";
 
 import {
@@ -10,50 +11,46 @@ import {
   Content,
   TaskInfo,
   Title,
-  Date,
+  Date as TaskDate,
   StatusContainer,
   Status,
   Responsible,
 } from "./HistoryTaskItem.styles";
 
 interface HistoryTaskItemProps {
-  task: Task;
+  task: TaskHistoryItem;
 }
 
-export const HistoryTaskItem = ({
-  task,
-}: HistoryTaskItemProps) => {
-  const responsibleName =
-    peopleOptions.find(
-      (person) => person.value === task.responsible
-    )?.label ?? "Não informado";
+const formatScheduledDate = (value: string | null) =>
+  value
+    ? formatDateOnly(/^\d{4}-\d{2}-\d{2}/.exec(value)?.[0] ?? value)
+    : "Data não informada";
+
+export const HistoryTaskItem = ({ task }: HistoryTaskItemProps) => {
+  const responsibleName = task.responsible.name ?? "Não informado";
 
   return (
     <Container>
       <IconContainer>
         <Ionicons
-          name={task.icon as keyof typeof Ionicons.glyphMap}
+          name={ROOM_ICONS[task.room]}
           size={22}
-          color={theme.colors.gray_900}
+          color={theme.colors.black}
         />
       </IconContainer>
 
       <Content>
         <TaskInfo>
-          <Title>{task.title}</Title>
-          <Date>{task.date}</Date>
+          <Title>{task.description}</Title>
+
+          <TaskDate>{formatScheduledDate(task.scheduledDate)}</TaskDate>
         </TaskInfo>
 
         <StatusContainer>
-          <Status status={task.status}>
-            {task.status}
-          </Status>
-
-          <Responsible>
-            {responsibleName}
-          </Responsible>
+          <Status status="concluido">Concluída</Status>
+          <Responsible>{responsibleName}</Responsible>
         </StatusContainer>
       </Content>
     </Container>
   );
-}
+};

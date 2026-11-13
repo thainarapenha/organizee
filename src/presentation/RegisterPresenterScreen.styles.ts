@@ -2,7 +2,7 @@ import styled from "styled-components/native";
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.white_300};
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 export const Content = styled.View`
@@ -13,14 +13,14 @@ export const Content = styled.View`
 export const Title = styled.Text`
   font-size: ${({ theme }) => theme.font_size.xxl}px;
   font-weight: 700;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const Subtitle = styled.Text`
   margin-top: 8px;
 
   font-size: ${({ theme }) => theme.font_size.md}px;
-  color: ${({ theme }) => theme.colors.gray_500};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const Form = styled.View`
@@ -35,7 +35,7 @@ export const FieldContainer = styled.View`
 
 export const Label = styled.Text`
   font-size: ${({ theme }) => theme.font_size.md}px;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
   margin-bottom: 8px;
 `;
 
@@ -45,15 +45,42 @@ export const Input = styled.TextInput`
   padding: 0 16px;
 
   border-width: 1px;
-  border-color: ${({ theme }) => theme.colors.gray_200};
+  border-color: ${({ theme }) => theme.colors.black};
   border-radius: 8px;
 
-  background-color: ${({ theme }) => theme.colors.white_100};
+  background-color: ${({ theme }) => theme.colors.white};
 
   font-size: ${({ theme }) => theme.font_size.sm}px;
-  color: ${({ theme }) => theme.colors.gray_900};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const ButtonContainer = styled.View`
   margin-top: 24px;
+`;
+
+
+export const PasswordInputContainer = styled.View`
+  width: 100%;
+  height: 58px;
+
+  flex-direction: row;
+  align-items: center;
+
+  padding-right: 16px;
+
+  border-width: 1px;
+  border-color: ${({ theme }) => theme.colors.black};
+  border-radius: 8px;
+
+  background-color: ${({ theme }) => theme.colors.white};
+`;
+
+export const PasswordInput = styled.TextInput`
+  flex: 1;
+  height: 100%;
+
+  padding: 0 16px;
+
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  color: ${({ theme }) => theme.colors.black};
 `;

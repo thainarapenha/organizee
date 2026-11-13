@@ -2,29 +2,31 @@ import styled from "styled-components/native";
 
 export const Container = styled.TouchableOpacity<{ selected: boolean }>`
   width: 48%;
-  height: 46px;
+  height: 48px;
 
   flex-direction: row;
-  align-items: center;
 
-  padding: 0 14px;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 10px;
 
   border-width: 1px;
-  border-radius: 10px;
+  border-radius: 8px;
 
   border-color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_600
-      : theme.colors.gray_200};
+      ? theme.colors.primary
+      : theme.colors.black};
 
   background-color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_50
-      : theme.colors.white_100};
+      ? theme.colors.primary
+      : theme.colors.white};
 `;
 
 export const IconContainer = styled.View`
-  margin-right: 10px;
+  margin-right: 8%;
 `;
 
 export const Label = styled.Text<{ selected: boolean }>`
@@ -32,6 +34,6 @@ export const Label = styled.Text<{ selected: boolean }>`
 
   color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.primary_600
-      : theme.colors.gray_900};
+      ? theme.colors.black
+      : theme.colors.black};
 `;

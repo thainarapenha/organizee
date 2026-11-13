@@ -1,61 +1,303 @@
-import { useState } from "react";
-import { useNavigation } from "@react-navigation/native";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ActivityIndicator, Alert } from "react-native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
 
-import { tasksMock } from "@/data/mocks/tasks";
+import type { Task } from "@/domain/entities/Task";
+import type { DashboardTask } from "@/types/tasks";
+
+import {
+  getTasksUseCase,
+  updateTaskOccurrenceUseCase,
+  deleteTaskUseCase,
+} from "@/infrastructure/factories/taskFactory";
+
+import { getDashboardTasks } from "@/utils/dashboardTasks";
+import { startOfDay } from "@/utils/date";
+import { toTaskItemData } from "@/utils/taskPresentation";
+
 import { TaskItem } from "@/components/TaskItem/TaskItem";
-import { ProgressCard } from "@/components/ProgressCard/ProgressCard";
+import { WeekCalendar } from "@/components/WeekCalendar/WeekCalendar";
 import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
 
 import {
   Container,
-  ContainerInfo,
-  ContainerText,
-  HeaderContainer,
-  HeaderTextContainer,
   ScrollContainer,
-  Subtitle,
-  Title,
-  TitleSection,
-  UserImage,
+  MonthButton,
+  MonthText,
+  Tabs,
+  TabButton,
+  TabText,
+  TabCount,
+  SectionHeader,
+  SectionLabel,
+  EmptyText,
 } from "./DashboardPresenterScreen.styles";
+import theme from "@/theme/lightTheme";
+
+type TabKey = "pending" | "done";
 
 export const DashboardPresenterScreen = () => {
-  const navigation = useNavigation();
-  
-  const [tasks] = useState(tasksMock);
+  const navigation = useNavigation<any>();
+
+  const [currentDate, setCurrentDate] = useState(() =>
+    startOfDay(new Date())
+  );
+  const [tab, setTab] = useState<TabKey>("pending");
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [updatingOccurrenceIds, setUpdatingOccurrenceIds] = useState<string[]>([]);
+  const [deletingTaskIds, setDeletingTaskIds] = useState<string[]>([]);
+  const [loadError, setLoadError] = useState(false);
+  const updatingOccurrenceIdsRef = useRef(new Set<string>());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentDate(startOfDay(new Date()));
+    }, 60_000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const loadTasks = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      setLoadError(false);
+
+      const response = await getTasksUseCase.execute();
+
+      setTasks(response);
+    } catch {
+      setLoadError(true);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadTasks();
+    }, [loadTasks])
+  );
+
+  const { pendingTasks, doneTasks } = getDashboardTasks(
+    tasks,
+    currentDate,
+  );
+
+  const displayedTasks = tab === "pending" ? pendingTasks : doneTasks;
+
+  const pendingCount = pendingTasks.length;
+  const doneCount = doneTasks.length;
+
+  const handleToggle = async (occurrence: DashboardTask) => {
+    // The ref closes the gap between two quick presses and the next render.
+    if (updatingOccurrenceIdsRef.current.has(occurrence.id)) {
+      return;
+    }
+
+    const newStatus =
+      occurrence.status === "completed" ? "pending" : "completed";
+
+    try {
+      updatingOccurrenceIdsRef.current.add(occurrence.id);
+      setUpdatingOccurrenceIds((current) => [
+        ...current,
+        occurrence.id,
+      ]);
+
+      await updateTaskOccurrenceUseCase.execute(
+        occurrence.id,
+        newStatus
+      );
+
+      setTasks((current) =>
+        current.map((task) => {
+          if (task.id !== occurrence.taskId) {
+            return task;
+          }
+
+          return {
+            ...task,
+            occurrences: task.occurrences.map((item) =>
+              item.id === occurrence.id
+                ? {
+                  ...item,
+                  status: newStatus,
+                  completedAt:
+                    newStatus === "completed"
+                      ? new Date().toISOString()
+                      : null,
+                  updatedAt: new Date().toISOString(),
+                }
+                : item
+            ),
+          };
+        })
+      );
+    } catch {
+      Alert.alert(
+        "Erro",
+        "Não foi possível atualizar o status da tarefa."
+      );
+    } finally {
+      updatingOccurrenceIdsRef.current.delete(occurrence.id);
+      setUpdatingOccurrenceIds((current) =>
+        current.filter((id) => id !== occurrence.id)
+      );
+    }
+  };
+
+  const executeDelete = async (occurrence: DashboardTask) => {
+    if (deletingTaskIds.includes(occurrence.taskId)) {
+      return;
+    }
+
+    try {
+      setDeletingTaskIds((current) => [
+        ...current,
+        occurrence.taskId,
+      ]);
+
+      await deleteTaskUseCase.execute(occurrence.taskId);
+
+      setTasks((current) =>
+        current.filter((task) => task.id !== occurrence.taskId),
+      );
+    } catch {
+      Alert.alert(
+        "Erro",
+        "Não foi possível excluir a tarefa. Tente novamente.",
+      );
+    } finally {
+      setDeletingTaskIds((current) =>
+        current.filter((id) => id !== occurrence.taskId),
+      );
+    }
+  };
+
+  const handleDelete = (occurrence: DashboardTask) => {
+    if (occurrence.isRecurring) {
+      Alert.alert(
+        "Excluir tarefa recorrente",
+        "A tarefa e toda a recorrência serão excluídas.",
+        [
+          {
+            text: "Cancelar",
+            style: "cancel",
+          },
+          {
+            text: "Excluir",
+            style: "destructive",
+            onPress: () => executeDelete(occurrence),
+          },
+        ],
+      );
+
+      return;
+    }
+
+    Alert.alert(
+      "Excluir tarefa",
+      "Esta tarefa será excluída.",
+      [
+        {
+          text: "Cancelar",
+          style: "cancel",
+        },
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: () => executeDelete(occurrence),
+        },
+      ],
+    );
+  };
+
+  const renderSectionTitle = () => {
+    if (tab === "done") return "CONCLUÍDAS";
+
+    return "TAREFAS PENDENTES";
+  };
+
+  const monthName = currentDate
+    .toLocaleDateString("pt-BR", { month: "long" })
+    .replace(/^./, (letter) => letter.toUpperCase());
+
   return (
     <Container>
-      <HeaderContainer>
-        <HeaderTextContainer>
-          <Title>Olá, Pedro!</Title>
-          <Subtitle>Vamos organizar a casa?</Subtitle>
-        </HeaderTextContainer>
+      <ScrollContainer>
+        <MonthButton>
+          <MonthText>
+            {monthName} {currentDate.getFullYear()}
+          </MonthText>
+          <Ionicons name="calendar-outline" size={18} />
+        </MonthButton>
 
-        <UserImage
-          source={{
-            uri: "https://i.pravatar.cc/150?img=12",
-          }}
-        />
-      </HeaderContainer>
+        <WeekCalendar />
 
+        <Tabs>
+          <TabButton
+            isActive={tab === "pending"}
+            onPress={() => setTab("pending")}
+          >
+            <TabText isActive={tab === "pending"}>Pendentes</TabText>
+            <TabCount isActive={tab === "pending"}>
+              {pendingCount}
+            </TabCount>
+          </TabButton>
 
-      <ProgressCard tasks={tasks} />
-      <ContainerText>
-        <TitleSection>
-          Próximas tarefas
-        </TitleSection>
+          <TabButton
+            isActive={tab === "done"}
+            onPress={() => setTab("done")}
+          >
+            <TabText isActive={tab === "done"}>Concluídas</TabText>
+            <TabCount isActive={tab === "done"}>
+              {doneCount}
+            </TabCount>
+          </TabButton>
+        </Tabs>
 
-        <ScrollContainer>
-          <ContainerInfo>
-            {tasks.map((task) => (
+        {isLoading ? (
+          <ActivityIndicator
+            size="large"
+            color={theme.colors.primary}
+          />
+        ) : loadError ? (
+          <EmptyText>
+            Não foi possível carregar as tarefas. Tente novamente ao abrir a tela.
+          </EmptyText>
+        ) : displayedTasks.length > 0 ? (
+          <>
+            <SectionHeader>
+              <SectionLabel>{renderSectionTitle()}</SectionLabel>
+            </SectionHeader>
+
+            {displayedTasks.map((task) => (
               <TaskItem
                 key={task.id}
-                task={task}
+                task={toTaskItemData(task)}
+                onToggle={() => handleToggle(task)}
+                isUpdating={updatingOccurrenceIds.includes(task.id)}
+                onEdit={tab !== "done" ? () => {
+                  Alert.alert(
+                    "Editar tarefa",
+                    "A edição será implementada na próxima etapa."
+                  );
+                } : undefined}
+                onDelete={tab !== "done" ? () => handleDelete(task) : undefined}
+                readOnly={tab === "done"}
               />
             ))}
-          </ContainerInfo>
-        </ScrollContainer>
-      </ContainerText>
+          </>
+        ) : (
+          <EmptyText>
+            {tab === "pending"
+              ? "Nenhuma tarefa pendente na semana atual."
+              : "Nenhuma tarefa concluída na semana atual."}
+          </EmptyText>
+        )}
+      </ScrollContainer>
 
       <BottomMenu
         activeItem="inicio"
@@ -64,15 +306,12 @@ export const DashboardPresenterScreen = () => {
             case "inicio":
               navigation.navigate("Dashboard");
               break;
-
             case "historico":
               navigation.navigate("History");
               break;
-
             case "notificacoes":
               navigation.navigate("Notifications");
               break;
-
             case "perfil":
               navigation.navigate("Profile");
               break;

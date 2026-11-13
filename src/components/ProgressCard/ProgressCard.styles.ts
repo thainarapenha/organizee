@@ -1,71 +1,64 @@
 import styled from "styled-components/native";
 
+
 export const Container = styled.View`
-  position: absolute;
   z-index: 2;
 
   width: 90%;
-
-  top: 20%;
-
-  min-height: 138px;
-
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-
   padding: 20px;
+  margin-top: 2%;
 
   border-radius: 20px;
+  background-color: ${({ theme }) => theme.colors.primary};
 
-  background-color: ${({ theme }) => theme.colors.white_50};
+  elevation: 5;
 
-  elevation: 8;
-
-  shadow-color: ${({ theme }) => theme.colors.gray_900};
-  shadow-offset: 0px 4px;
-  shadow-opacity: 0.12;
-  shadow-radius: 12px;
+  shadow-color: ${({ theme }) => theme.colors.black};
+  shadow-offset: 0px 3px;
+  shadow-opacity: 0.1;
+  shadow-radius: 8px;
 `;
 
-export const Content = styled.View`
-  flex: 1;
-  padding-right: 16px;
-`;
-
-export const Title = styled.Text`
-  color: ${({ theme }) => theme.colors.gray_900};
+export const HeaderTitle = styled.Text`
+  color: ${({ theme }) => theme.colors.black};
 
   font-size: ${({ theme }) => theme.font_size.lg}px;
   font-family: ${({ theme }) => theme.font_family.bold};
-
-  line-height: 24px;
 `;
 
-export const Subtitle = styled.Text`
-  margin-top: 8px;
+export const ProgressSubtitle = styled.Text`
+  margin-top: 6px;
 
-  color: ${({ theme }) => theme.colors.gray_500};
+  color: ${({ theme }) => theme.colors.black};
 
   font-size: ${({ theme }) => theme.font_size.sm}px;
   font-family: ${({ theme }) => theme.font_family.regular};
-
-  line-height: 18px;
-`;
-
-export const ProgressContainer = styled.View`
-  width: 96px;
-  height: 96px;
-
-  align-items: center;
-  justify-content: center;
 `;
 
 export const ProgressValue = styled.Text`
   position: absolute;
 
-  color: ${({ theme }) => theme.colors.primary_500};
+  color: ${({ theme }) => theme.colors.black};
 
-  font-size: ${({ theme }) => theme.font_size.xl}px;
+  font-size: ${({ theme }) => theme.font_size.md}px;
   font-family: ${({ theme }) => theme.font_family.bold};
+`;
+
+export const Header = styled.View`
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+`;
+
+export const HeaderContainer = styled.View`
+  flex: 1;
+`;
+
+export const ProgressContainer = styled.View`
+  width: 76px;
+  height: 76px;
+
+  align-items: center;
+  justify-content: center;
 `;

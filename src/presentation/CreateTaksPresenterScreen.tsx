@@ -1,33 +1,97 @@
 import React, { useState } from "react";
+import { Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
 
-import { Container, ContainerForm, SelectionGrid, SelectionSection, Label, ButtonContainer, FormScroll } from "./CreateTaksPresenterScreen.styles";
 import { HeaderComponent } from "@/components/Header/Header";
 import { Dropdown } from "@/components/Dropdown/Dropdown";
-import { taskOptions } from "@/data/tasks/taskOptions";
 import { DateRangePicker } from "@/components/DateRangeDropdown/DateRangeDropdown";
-import { RadioButton } from "@/components/RadioButton/RadioButton";
 import { SelectionCard } from "@/components/SelectionCard/SelectionCard";
-
-import { Ionicons } from "@expo/vector-icons";
-import theme from "@/theme/lightTheme";
 import { Button } from "@/components/Button/Button";
-import { peopleOptions } from "@/data/mocks/peopleOptions";
+
+import { taskOptions } from "@/constants/taskOptions";
+import { recurrenceOptions } from "@/constants/recurrenceOptions";
+import { createTaskUseCase } from "@/infrastructure/factories/taskFactory";
+import type { TaskRoom } from "@/domain/entities/Task";
+import theme from "@/theme/lightTheme";
+
+import {
+  Container,
+  ContainerForm,
+  SelectionGrid,
+  Label,
+  ButtonContainer,
+  FormScroll,
+} from "./CreateTaksPresenterScreen.styles";
 
 export const CreateTaskPresenterScreen = () => {
   const navigation = useNavigation();
+
   const [task, setTask] = useState("");
-  const [selectedRoom, setSelectedRoom] = useState("");
-  const [responsible, setResponsible] = useState("");
+  const [selectedRoom, setSelectedRoom] = useState<TaskRoom | "">("");
+  const [recurrenceIntervalWeeks, setRecurrenceIntervalWeeks] = useState("");
 
   const [period, setPeriod] = useState({
     startDate: "",
     endDate: "",
   });
 
-  const [taskType, setTaskType] = useState<
-    "single" | "weekly" | ""
-  >("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleRoomChange = (room: TaskRoom) => {
+    setSelectedRoom(room);
+    setTask("");
+  };
+
+  const isFormValid =
+    selectedRoom !== "" &&
+    task !== "" &&
+    period.startDate !== "" &&
+    recurrenceIntervalWeeks !== "";
+
+  const handleSubmit = async () => {
+    if (!isFormValid || isSubmitting) return;
+
+    const recurrenceValue =
+      recurrenceIntervalWeeks === "none"
+        ? null
+        : (Number(recurrenceIntervalWeeks) as 1 | 2 | 3 | 4);
+
+    const payload = {
+      room: selectedRoom,
+      description: task,
+      scheduledDate: period.startDate,
+      recurrenceIntervalWeeks: recurrenceValue,
+    };
+
+    try {
+      setIsSubmitting(true);
+
+      console.log("Enviando criação de tarefa:", payload);
+
+      await createTaskUseCase.execute(payload);
+
+      Alert.alert(
+        "Sucesso",
+        "Tarefa cadastrada com sucesso.",
+        [
+          {
+            text: "OK",
+            onPress: () => navigation.goBack(),
+          },
+        ],
+      );
+    } catch (error) {
+      Alert.alert(
+        "Erro",
+        error instanceof Error
+          ? error.message
+          : "Não foi possível cadastrar a tarefa.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <Container>
@@ -38,7 +102,7 @@ export const CreateTaskPresenterScreen = () => {
 
       <FormScroll showsVerticalScrollIndicator={false}>
         <ContainerForm>
-          <Label>Selecione um cômodo</Label>
+          <Label>1. Onde será feito?</Label>
 
           <SelectionGrid>
             <SelectionCard
@@ -47,15 +111,11 @@ export const CreateTaskPresenterScreen = () => {
                 <Ionicons
                   name="tv-outline"
                   size={24}
-                  color={
-                    selectedRoom === "living_room"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
-                  }
+                  color={theme.colors.black}
                 />
               }
               selected={selectedRoom === "living_room"}
-              onPress={() => setSelectedRoom("living_room")}
+              onPress={() => handleRoomChange("living_room")}
             />
 
             <SelectionCard
@@ -64,15 +124,11 @@ export const CreateTaskPresenterScreen = () => {
                 <Ionicons
                   name="restaurant-outline"
                   size={24}
-                  color={
-                    selectedRoom === "kitchen"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
-                  }
+                  color={theme.colors.black}
                 />
               }
               selected={selectedRoom === "kitchen"}
-              onPress={() => setSelectedRoom("kitchen")}
+              onPress={() => handleRoomChange("kitchen")}
             />
 
             <SelectionCard
@@ -81,15 +137,11 @@ export const CreateTaskPresenterScreen = () => {
                 <Ionicons
                   name="bed-outline"
                   size={24}
-                  color={
-                    selectedRoom === "bedroom"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
-                  }
+                  color={theme.colors.black}
                 />
               }
               selected={selectedRoom === "bedroom"}
-              onPress={() => setSelectedRoom("bedroom")}
+              onPress={() => handleRoomChange("bedroom")}
             />
 
             <SelectionCard
@@ -98,66 +150,48 @@ export const CreateTaskPresenterScreen = () => {
                 <Ionicons
                   name="water-outline"
                   size={24}
-                  color={
-                    selectedRoom === "bathroom"
-                      ? theme.colors.primary_600
-                      : theme.colors.gray_900
-                  }
+                  color={theme.colors.black}
                 />
               }
               selected={selectedRoom === "bathroom"}
-              onPress={() => setSelectedRoom("bathroom")}
+              onPress={() => handleRoomChange("bathroom")}
             />
           </SelectionGrid>
 
           <Dropdown
-            label="Qual tarefa deve ser feita?"
-            placeholder="Selecione"
-            options={taskOptions}
+            label="2. Qual tarefa?"
+            placeholder="Selecione a tarefa"
+            options={taskOptions[selectedRoom] ?? []}
             value={task}
             onChange={setTask}
+            disabled={!selectedRoom}
           />
 
           <DateRangePicker
-            label="Defina uma data"
-            placeholder="Selecione um dia ou período"
+            label="3. Quando?"
+            placeholder="Selecione um dia"
             value={period}
             onChange={setPeriod}
           />
 
-          <RadioButton
-            title="Tarefa única"
-            subtitle="A tarefa será realizada uma única vez."
-            selected={taskType === "single"}
-            disabled={!period.startDate || !period.endDate}
-            onPress={() => setTaskType("single")}
-          />
-
-          <RadioButton
-            title="Repetir semanalmente"
-            subtitle="A tarefa será repetida semanalmente durante o período selecionado."
-            selected={taskType === "weekly"}
-            disabled={!period.startDate || !period.endDate}
-            onPress={() => setTaskType("weekly")}
-          />
-
           <Dropdown
-            label="Quem fica responsável?"
-            placeholder="Selecione o morador"
-            options={peopleOptions}
-            value={responsible}
-            onChange={setResponsible}
+            label="4. Com que frequência?"
+            placeholder="Selecione a frequência"
+            options={recurrenceOptions}
+            value={recurrenceIntervalWeeks}
+            onChange={setRecurrenceIntervalWeeks}
           />
         </ContainerForm>
       </FormScroll>
 
       <ButtonContainer>
         <Button
-          title="Cadastrar tarefa"
+          title={isSubmitting ? "Cadastrando..." : "Cadastrar tarefa"}
           variant="filled"
-          onPress={() => {}}
+          onPress={handleSubmit}
+          disabled={!isFormValid || isSubmitting}
         />
       </ButtonContainer>
     </Container>
   );
-}
+};
