@@ -25,6 +25,10 @@ interface JoinApartmentResponse {
   };
 }
 
+interface GenerateInviteCodeResponse {
+  inviteCode: string;
+}
+
 interface GetMyApartmentResponse {
   apartment: Apartment | null;
 }
@@ -46,6 +50,14 @@ export class ApartmentRepositoryImpl implements ApartmentRepository {
       "/apartments/join",
       { inviteCode },
     );
+  }
+
+  async generateInviteCode(): Promise<string> {
+    const response = await api.post<GenerateInviteCodeResponse>(
+      "/apartments/invite-code",
+    );
+
+    return response.inviteCode;
   }
 
   async getMyApartment(): Promise<Apartment | null> {

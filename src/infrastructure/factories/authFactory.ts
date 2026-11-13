@@ -6,6 +6,7 @@ import { CreateApartmentUseCase } from "@/application/use-cases/apartments/Creat
 import { JoinApartmentUseCase } from "@/application/use-cases/apartments/JoinApartmentUseCase";
 import { GetMyApartmentUseCase } from "@/application/use-cases/apartments/GetMyApartmentUseCase";
 import { GetApartmentMembersUseCase } from "@/application/use-cases/apartments/GetApartmentMembersUseCase";
+import { GenerateInviteCodeUseCase } from "@/application/use-cases/apartments/GenerateInviteCodeUseCase";
 import { GetCurrentUserUseCase } from "@/application/use-cases/users/GetCurrentUserUseCase";
 
 import { AuthRepositoryImpl } from "@/infrastructure/repositories/AuthRepositoryImpl";
@@ -48,6 +49,10 @@ export const getMyApartmentUseCase = new GetMyApartmentUseCase(
 );
 
 export const getApartmentMembersUseCase = new GetApartmentMembersUseCase(
+  apartmentRepository,
+);
+
+export const generateInviteCodeUseCase = new GenerateInviteCodeUseCase(
   apartmentRepository,
 );
 

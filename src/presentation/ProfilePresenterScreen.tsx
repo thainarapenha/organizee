@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Alert } from "react-native";
+import { ActivityIndicator, Alert, Modal } from "react-native";
+import * as Clipboard from "expo-clipboard";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -9,6 +10,7 @@ import type { User } from "@/domain/entities/User";
 import {
   getApartmentMembersUseCase,
   getCurrentUserUseCase,
+  generateInviteCodeUseCase,
   getMyApartmentUseCase,
   logoutUseCase,
 } from "@/infrastructure/factories/authFactory";
@@ -23,6 +25,15 @@ import {
   Section,
   SectionTitle,
   ApartmentName,
+  InviteCode,
+  InviteButton,
+  InviteButtonText,
+  InviteModalOverlay,
+  InviteModalContent,
+  InviteModalHeader,
+  InviteModalTitle,
+  InviteModalCloseButton,
+  InviteModalDescription,
   UserCard,
   Avatar,
   AvatarText,
@@ -60,6 +71,9 @@ export const ProfilePresenterScreen = () => {
   const [members, setMembers] = useState<ApartmentMember[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [hasLoadError, setHasLoadError] = useState(false);
+  const [isInviteModalVisible, setIsInviteModalVisible] = useState(false);
+  const [isGeneratingInvite, setIsGeneratingInvite] = useState(false);
+  const [inviteCode, setInviteCode] = useState<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -101,6 +115,45 @@ export const ProfilePresenterScreen = () => {
   }, []);
 
   const isAdmin = apartment?.role === "admin";
+
+  const handleGenerateInviteCode = async () => {
+    if (!isAdmin || isGeneratingInvite) {
+      return;
+    }
+
+    setIsGeneratingInvite(true);
+
+    try {
+      const generatedCode = (await generateInviteCodeUseCase.execute()).trim();
+
+      if (!generatedCode) {
+        throw new Error("Código de convite vazio.");
+      }
+
+      setInviteCode(generatedCode);
+      setIsInviteModalVisible(true);
+    } catch {
+      Alert.alert(
+        "Erro",
+        "Não foi possível gerar o código de convite. Tente novamente.",
+      );
+    } finally {
+      setIsGeneratingInvite(false);
+    }
+  };
+
+  const handleCopyInviteCode = async () => {
+    if (!inviteCode) {
+      return;
+    }
+
+    try {
+      await Clipboard.setStringAsync(inviteCode);
+      Alert.alert("Código copiado", "O código foi copiado para a área de transferência.");
+    } catch {
+      Alert.alert("Erro", "Não foi possível copiar o código.");
+    }
+  };
 
   const handleLogout = () => {
     Alert.alert(
@@ -221,6 +274,40 @@ export const ProfilePresenterScreen = () => {
                     </OptionRight>
                   </OptionButton>
 
+                  {isAdmin && (
+                    <OptionButton
+                      onPress={handleGenerateInviteCode}
+                      disabled={isGeneratingInvite}
+                    >
+                      <OptionIcon>
+                        <Ionicons
+                          name="person-add-outline"
+                          size={22}
+                          color={theme.colors.secondary}
+                        />
+                      </OptionIcon>
+
+                      <OptionContent>
+                        <OptionTitle>Convidar pessoas</OptionTitle>
+                        <OptionDescription>
+                          Gere um código para novos integrantes.
+                        </OptionDescription>
+                      </OptionContent>
+
+                      <OptionRight>
+                        {isGeneratingInvite ? (
+                          <ActivityIndicator color={theme.colors.primary} />
+                        ) : (
+                          <Ionicons
+                            name="chevron-forward"
+                            size={20}
+                            color={theme.colors.muted}
+                          />
+                        )}
+                      </OptionRight>
+                    </OptionButton>
+                  )}
+
                   {showMembers && (
                     <MembersContainer>
                       {members.length === 0 ? (
@@ -277,6 +364,49 @@ export const ProfilePresenterScreen = () => {
           </LogoutButton>
         </Section>
       </ScrollContainer>
+
+      <Modal
+        visible={isInviteModalVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setIsInviteModalVisible(false)}
+      >
+        <InviteModalOverlay
+          onPress={() => setIsInviteModalVisible(false)}
+        >
+          <InviteModalContent onPress={(event) => event.stopPropagation()}>
+            <InviteModalHeader>
+              <InviteModalTitle>Código de convite</InviteModalTitle>
+
+              <InviteModalCloseButton
+                onPress={() => setIsInviteModalVisible(false)}
+                accessibilityLabel="Fechar modal de convite"
+              >
+                <Ionicons
+                  name="close"
+                  size={24}
+                  color={theme.colors.muted}
+                />
+              </InviteModalCloseButton>
+            </InviteModalHeader>
+
+            <InviteModalDescription>
+              Compartilhe este código com quem deseja convidar para o apartamento.
+            </InviteModalDescription>
+
+            {inviteCode && <InviteCode>{inviteCode}</InviteCode>}
+
+            <InviteButton onPress={handleCopyInviteCode}>
+              <Ionicons
+                name="copy-outline"
+                size={18}
+                color={theme.colors.black}
+              />
+              <InviteButtonText>Copiar código</InviteButtonText>
+            </InviteButton>
+          </InviteModalContent>
+        </InviteModalOverlay>
+      </Modal>
 
       <BottomMenu
         activeItem="perfil"
