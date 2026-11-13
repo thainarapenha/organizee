@@ -25,6 +25,7 @@ interface TaskItemProps {
   onEdit?: () => void;
   onDelete?: () => void;
   readOnly?: boolean;
+  isUpdating?: boolean;
 }
 
 export const TaskItem = ({
@@ -33,6 +34,7 @@ export const TaskItem = ({
   onEdit,
   onDelete,
   readOnly = false,
+  isUpdating = false,
 }: TaskItemProps) => {
   const isReadOnly = readOnly || task.status === "concluido";
   const hasActions = !isReadOnly && Boolean(onEdit || onDelete);
@@ -45,6 +47,10 @@ export const TaskItem = ({
     : localCompleted;
 
   const handleToggle = () => {
+    if (isUpdating) {
+      return;
+    }
+
     if (!onToggle && isReadOnly) {
       return;
     }
@@ -126,7 +132,7 @@ export const TaskItem = ({
         <Checkbox
           selected={completed}
           onPress={handleToggle}
-          disabled={!onToggle && isReadOnly}
+          disabled={isUpdating || (!onToggle && isReadOnly)}
         >
           {completed && (
             <Ionicons

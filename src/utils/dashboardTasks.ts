@@ -9,10 +9,15 @@ interface DashboardTasksResult {
 
 const getTaskOccurrences = (
   tasks: Task[],
+  today: Date,
 ): DashboardTask[] => {
   return tasks
     .flatMap((task) =>
       task.occurrences.map((occurrence) => {
+        const isOverdue =
+          occurrence.status === "pending" &&
+          startOfDay(parseTaskDate(occurrence.scheduledDate)) < today;
+
         return {
           id: occurrence.id,
           taskId: task.id,
@@ -20,7 +25,9 @@ const getTaskOccurrences = (
           room: task.room,
           scheduledDate: occurrence.scheduledDate,
           completedAt: occurrence.completedAt,
-          status: occurrence.status,
+          // `overdue` is a presentation status only. The API continues to
+          // persist this occurrence as `pending`.
+          status: isOverdue ? "overdue" : occurrence.status,
           isRecurring: task.recurrenceIntervalWeeks !== null,
         };
       }),
@@ -72,11 +79,11 @@ export const getDashboardTasks = (
   const weekEnd = new Date(weekStart);
   weekEnd.setDate(weekEnd.getDate() + 6);
 
-  const occurrences = getTaskOccurrences(tasks);
+  const occurrences = getTaskOccurrences(tasks, today);
 
   const pendingTasks = occurrences.filter(
     (task) =>
-      task.status === "pending" &&
+      task.status !== "completed" &&
       (startOfDay(parseTaskDate(task.scheduledDate)) < today ||
         isWithinWindow(task.scheduledDate, weekStart, weekEnd)),
   );

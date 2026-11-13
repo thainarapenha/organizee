@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert } from "react-native";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
@@ -49,6 +49,7 @@ export const DashboardPresenterScreen = () => {
   const [updatingOccurrenceIds, setUpdatingOccurrenceIds] = useState<string[]>([]);
   const [deletingTaskIds, setDeletingTaskIds] = useState<string[]>([]);
   const [loadError, setLoadError] = useState(false);
+  const updatingOccurrenceIdsRef = useRef(new Set<string>());
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -90,7 +91,8 @@ export const DashboardPresenterScreen = () => {
   const doneCount = doneTasks.length;
 
   const handleToggle = async (occurrence: DashboardTask) => {
-    if (updatingOccurrenceIds.includes(occurrence.id)) {
+    // The ref closes the gap between two quick presses and the next render.
+    if (updatingOccurrenceIdsRef.current.has(occurrence.id)) {
       return;
     }
 
@@ -98,6 +100,7 @@ export const DashboardPresenterScreen = () => {
       occurrence.status === "completed" ? "pending" : "completed";
 
     try {
+      updatingOccurrenceIdsRef.current.add(occurrence.id);
       setUpdatingOccurrenceIds((current) => [
         ...current,
         occurrence.id,
@@ -138,6 +141,7 @@ export const DashboardPresenterScreen = () => {
         "Não foi possível atualizar o status da tarefa."
       );
     } finally {
+      updatingOccurrenceIdsRef.current.delete(occurrence.id);
       setUpdatingOccurrenceIds((current) =>
         current.filter((id) => id !== occurrence.id)
       );
@@ -274,6 +278,7 @@ export const DashboardPresenterScreen = () => {
                 key={task.id}
                 task={toTaskItemData(task)}
                 onToggle={() => handleToggle(task)}
+                isUpdating={updatingOccurrenceIds.includes(task.id)}
                 onEdit={tab !== "done" ? () => {
                   Alert.alert(
                     "Editar tarefa",

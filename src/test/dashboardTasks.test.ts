@@ -68,7 +68,7 @@ export const runDashboardTasksTests = (): void => {
     ["completed-scheduled-this-week", "completed-without-date"],
   );
   assert.equal(result.doneTasks[0]?.status, "completed");
-  assert.equal(result.pendingTasks[0]?.status, "pending");
+  assert.equal(result.pendingTasks[0]?.status, "overdue");
   assert.equal(
     result.pendingTasks.some((task) => task.taskId === "pending-outside-window"),
     false,
@@ -114,6 +114,7 @@ export const runDashboardTasksTests = (): void => {
     reopenedResult.pendingTasks.map((task) => task.taskId),
     ["reopened"],
   );
+  assert.equal(reopenedResult.pendingTasks[0]?.status, "overdue");
   assert.equal(reopenedResult.doneTasks.length, 0);
 
   const completedResult = getDashboardTasks(
