@@ -50,6 +50,7 @@ export const DashboardPresenterScreen = () => {
   const [deletingTaskIds, setDeletingTaskIds] = useState<string[]>([]);
   const [loadError, setLoadError] = useState(false);
   const updatingOccurrenceIdsRef = useRef(new Set<string>());
+  const tasksRequestIdRef = useRef(0);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -60,23 +61,38 @@ export const DashboardPresenterScreen = () => {
   }, []);
 
   const loadTasks = useCallback(async () => {
+    const requestId = tasksRequestIdRef.current + 1;
+    tasksRequestIdRef.current = requestId;
+
     try {
       setIsLoading(true);
       setLoadError(false);
 
       const response = await getTasksUseCase.execute();
 
+      if (requestId !== tasksRequestIdRef.current) {
+        return;
+      }
+
       setTasks(response);
     } catch {
-      setLoadError(true);
+      if (requestId === tasksRequestIdRef.current) {
+        setLoadError(true);
+      }
     } finally {
-      setIsLoading(false);
+      if (requestId === tasksRequestIdRef.current) {
+        setIsLoading(false);
+      }
     }
   }, []);
 
   useFocusEffect(
     useCallback(() => {
       loadTasks();
+
+      return () => {
+        tasksRequestIdRef.current += 1;
+      };
     }, [loadTasks])
   );
 

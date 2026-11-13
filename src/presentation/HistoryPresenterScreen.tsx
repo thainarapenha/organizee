@@ -4,7 +4,9 @@ import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
 import type { TaskHistoryItem } from "@/domain/entities/TaskHistory";
+import type { ApartmentMember } from "@/domain/entities/Apartment";
 import type { DropdownOption } from "@/components/Dropdown/Dropdown";
+import { getApartmentMembersUseCase } from "@/infrastructure/factories/authFactory";
 import { getTaskHistoryUseCase } from "@/infrastructure/factories/taskHistoryFactory";
 import { parseTaskDate, startOfDay, startOfWeek } from "@/utils/date";
 
@@ -57,6 +59,7 @@ export const HistoryPresenterScreen = () => {
   const [filterVisible, setFilterVisible] = useState(false);
   const [filterValues, setFilterValues] = useState(emptyFilters);
   const [appliedFilters, setAppliedFilters] = useState(emptyFilters);
+  const [members, setMembers] = useState<ApartmentMember[]>([]);
   const [historyItems, setHistoryItems] = useState<TaskHistoryItem[]>([]);
   const [pagination, setPagination] = useState<{
     page: number;
@@ -127,19 +130,42 @@ export const HistoryPresenterScreen = () => {
 
   useEffect(() => {
     loadHistory(1, false);
+
+    return () => {
+      requestIdRef.current += 1;
+    };
   }, [loadHistory]);
 
-  const responsibleOptions = useMemo<DropdownOption[]>(() => {
-    const options = new Map<string, string>();
+  useEffect(() => {
+    let isMounted = true;
 
-    historyItems.forEach((item) => {
-      if (item.responsible.memberId && item.responsible.name) {
-        options.set(item.responsible.memberId, item.responsible.name);
+    const loadMembers = async () => {
+      try {
+        const response = await getApartmentMembersUseCase.execute();
+
+        if (isMounted) {
+          setMembers(response);
+        }
+      } catch {
+        if (isMounted) {
+          setMembers([]);
+        }
       }
-    });
+    };
 
-    return Array.from(options, ([value, label]) => ({ label, value }));
-  }, [historyItems]);
+    loadMembers();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const responsibleOptions = useMemo<DropdownOption[]>(() => {
+    return members.map((member) => ({
+      value: member.id,
+      label: member.name,
+    }));
+  }, [members]);
 
   const today = startOfDay(new Date());
   const weekStart = startOfWeek(today);
