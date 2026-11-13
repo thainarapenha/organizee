@@ -50,6 +50,13 @@ export const SectionTitle = styled.Text`
   font-family: ${({ theme }) => theme.font_family.bold};
 `;
 
+export const ApartmentName = styled.Text`
+  margin: -4px 0 14px;
+  color: ${({ theme }) => theme.colors.text};
+  font-size: ${({ theme }) => theme.font_size.md}px;
+  font-family: ${({ theme }) => theme.font_family.semibold};
+`;
+
 export const UserCard = styled.View`
   flex-direction: row;
   align-items: center;
@@ -153,6 +160,19 @@ export const MembersContainer = styled.View`
   margin-bottom: 12px;
   border-radius: 14px;
   background-color: ${({ theme }) => theme.colors.surface};
+`;
+
+export const StateContainer = styled.View`
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+`;
+
+export const StateText = styled.Text`
+  color: ${({ theme }) => theme.colors.muted};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.regular};
+  text-align: center;
 `;
 
 export const MemberItem = styled.View`

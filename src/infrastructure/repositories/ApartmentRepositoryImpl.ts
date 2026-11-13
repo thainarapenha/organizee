@@ -1,5 +1,8 @@
 import { api } from "@/infrastructure/api/api";
-import type { Apartment } from "@/domain/entities/Apartment";
+import type {
+  Apartment,
+  ApartmentMember,
+} from "@/domain/entities/Apartment";
 import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository";
 
 interface CreateApartmentResponse {
@@ -26,6 +29,10 @@ interface GetMyApartmentResponse {
   apartment: Apartment | null;
 }
 
+interface GetApartmentMembersResponse {
+  members: ApartmentMember[];
+}
+
 export class ApartmentRepositoryImpl implements ApartmentRepository {
   async create(name: string): Promise<void> {
     await api.post<CreateApartmentResponse>(
@@ -47,5 +54,13 @@ export class ApartmentRepositoryImpl implements ApartmentRepository {
     );
 
     return response.apartment;
+  }
+
+  async getMembers(): Promise<ApartmentMember[]> {
+    const response = await api.get<GetApartmentMembersResponse>(
+      "/apartments/members",
+    );
+
+    return response.members;
   }
 }

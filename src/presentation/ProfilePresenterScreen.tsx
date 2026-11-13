@@ -1,10 +1,17 @@
-import { useState } from "react";
-import { Alert } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
-import { logoutUseCase } from "@/infrastructure/factories/authFactory";
+import type { Apartment, ApartmentMember } from "@/domain/entities/Apartment";
+import type { User } from "@/domain/entities/User";
+import {
+  getApartmentMembersUseCase,
+  getCurrentUserUseCase,
+  getMyApartmentUseCase,
+  logoutUseCase,
+} from "@/infrastructure/factories/authFactory";
 import theme from "@/theme/lightTheme";
 
 import {
@@ -15,6 +22,7 @@ import {
   Subtitle,
   Section,
   SectionTitle,
+  ApartmentName,
   UserCard,
   Avatar,
   AvatarText,
@@ -37,61 +45,62 @@ import {
   MemberName,
   MemberEmail,
   MemberRole,
-  InviteContainer,
-  InviteCode,
-  InviteButton,
-  InviteButtonText,
   LogoutButton,
   LogoutText,
+  StateContainer,
+  StateText,
 } from "./ProfilePresenterScreen.styles";
-
-const userMock = {
-  name: "Thainara Penha",
-  email: "thainara@email.com",
-  role: "admin" as "admin" | "member",
-};
-
-const apartmentMock = {
-  name: "República Organizamuus",
-  membersCount: 4,
-};
-
-const membersMock = [
-  {
-    id: "1",
-    name: "Thainara Penha",
-    email: "thainara@email.com",
-    role: "admin",
-  },
-  {
-    id: "2",
-    name: "Ana Oliveira",
-    email: "ana@email.com",
-    role: "member",
-  },
-  {
-    id: "3",
-    name: "Lucas Santos",
-    email: "lucas@email.com",
-    role: "member",
-  },
-  {
-    id: "4",
-    name: "Mariana Costa",
-    email: "mariana@email.com",
-    role: "member",
-  },
-];
-
-const inviteCodeMock = "ORG8X2AB";
 
 export const ProfilePresenterScreen = () => {
   const navigation = useNavigation<any>();
 
   const [showMembers, setShowMembers] = useState(false);
-  const [showInvite, setShowInvite] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [apartment, setApartment] = useState<Apartment | null>(null);
+  const [members, setMembers] = useState<ApartmentMember[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasLoadError, setHasLoadError] = useState(false);
 
-  const isAdmin = userMock.role === "admin";
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadProfile = async () => {
+      try {
+        const [currentUser, currentApartment] = await Promise.all([
+          getCurrentUserUseCase.execute(),
+          getMyApartmentUseCase.execute(),
+        ]);
+        const currentMembers = currentApartment
+          ? await getApartmentMembersUseCase.execute()
+          : [];
+
+        if (!isMounted) {
+          return;
+        }
+
+        setUser(currentUser);
+        setApartment(currentApartment);
+        setMembers(currentMembers);
+        setHasLoadError(false);
+      } catch {
+        if (isMounted) {
+          setHasLoadError(true);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    };
+
+    loadProfile();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const isAdmin = apartment?.role === "admin";
 
   const handleLogout = () => {
     Alert.alert(
@@ -125,10 +134,6 @@ export const ProfilePresenterScreen = () => {
     );
   };
 
-  const handleShowInvite = () => {
-    setShowInvite((current) => !current);
-  };
-
   return (
     <Container>
       <ScrollContainer>
@@ -139,162 +144,125 @@ export const ProfilePresenterScreen = () => {
           </Subtitle>
         </Header>
 
-        <Section>
-          <SectionTitle>MINHA CONTA</SectionTitle>
+        {isLoading ? (
+          <StateContainer>
+            <ActivityIndicator color={theme.colors.primary} />
+            <StateText>Carregando dados do perfil...</StateText>
+          </StateContainer>
+        ) : hasLoadError || !user ? (
+          <StateContainer>
+            <StateText>
+              Não foi possível carregar os dados do perfil.
+            </StateText>
+          </StateContainer>
+        ) : (
+          <>
+            <Section>
+              <SectionTitle>MINHA CONTA</SectionTitle>
 
-          <UserCard>
-            <Avatar>
-              <AvatarText>
-                {userMock.name
-                  .split(" ")
-                  .map((name) => name[0])
-                  .slice(0, 2)
-                  .join("")
-                  .toUpperCase()}
-              </AvatarText>
-            </Avatar>
+              <UserCard>
+                <Avatar>
+                  <AvatarText>
+                    {user.name
+                      .split(" ")
+                      .map((name) => name[0])
+                      .slice(0, 2)
+                      .join("")
+                      .toUpperCase()}
+                  </AvatarText>
+                </Avatar>
 
-            <UserInfo>
-              <UserName>{userMock.name}</UserName>
-              <UserEmail>{userMock.email}</UserEmail>
+                <UserInfo>
+                  <UserName>{user.name}</UserName>
+                  <UserEmail>{user.email}</UserEmail>
 
-              <RoleBadge isAdmin={isAdmin}>
-                <RoleText isAdmin={isAdmin}>
-                  {isAdmin ? "Administrador" : "Membro"}
-                </RoleText>
-              </RoleBadge>
-            </UserInfo>
-          </UserCard>
-        </Section>
+                  {apartment && (
+                    <RoleBadge isAdmin={isAdmin}>
+                      <RoleText isAdmin={isAdmin}>
+                        {isAdmin ? "Administrador" : "Membro"}
+                      </RoleText>
+                    </RoleBadge>
+                  )}
+                </UserInfo>
+              </UserCard>
+            </Section>
 
-        <Section>
-          <SectionTitle>MEU APARTAMENTO</SectionTitle>
+            <Section>
+              <SectionTitle>MEU APARTAMENTO</SectionTitle>
 
-          <OptionButton
-            onPress={() => setShowMembers((current) => !current)}
-          >
-            <OptionIcon>
-              <Ionicons
-                name="people-outline"
-                size={22}
-                color={theme.colors.secondary}
-              />
-            </OptionIcon>
+              {apartment ? (
+                <>
+                  <ApartmentName>{apartment.name}</ApartmentName>
 
-            <OptionContent>
-              <OptionTitle>Membros do apartamento</OptionTitle>
-              <OptionDescription>
-                Visualize quem faz parte da sua república.
-              </OptionDescription>
-            </OptionContent>
-
-            <OptionRight>
-              <Ionicons
-                name={
-                  showMembers
-                    ? "chevron-up"
-                    : "chevron-down"
-                }
-                size={20}
-                color={theme.colors.muted}
-              />
-            </OptionRight>
-          </OptionButton>
-
-          {showMembers && (
-            <MembersContainer>
-              {membersMock.map((member) => {
-                const memberIsAdmin = member.role === "admin";
-
-                return (
-                  <MemberItem key={member.id}>
-                    <MemberAvatar>
-                      <MemberAvatarText>
-                        {member.name
-                          .split(" ")
-                          .map((name) => name[0])
-                          .slice(0, 2)
-                          .join("")
-                          .toUpperCase()}
-                      </MemberAvatarText>
-                    </MemberAvatar>
-
-                    <MemberInfo>
-                      <MemberName>{member.name}</MemberName>
-                      <MemberEmail>{member.email}</MemberEmail>
-                    </MemberInfo>
-
-                    <MemberRole isAdmin={memberIsAdmin}>
-                      {memberIsAdmin ? "Admin" : "Membro"}
-                    </MemberRole>
-                  </MemberItem>
-                );
-              })}
-            </MembersContainer>
-          )}
-
-          {isAdmin && (
-            <>
-              <OptionButton onPress={handleShowInvite}>
-                <OptionIcon>
-                  <Ionicons
-                    name="person-add-outline"
-                    size={22}
-                    color={theme.colors.secondary}
-                  />
-                </OptionIcon>
-
-                <OptionContent>
-                  <OptionTitle>Convidar pessoas</OptionTitle>
-                  <OptionDescription>
-                    Gere um código para novos integrantes.
-                  </OptionDescription>
-                </OptionContent>
-
-                <OptionRight>
-                  <Ionicons
-                    name={
-                      showInvite
-                        ? "chevron-up"
-                        : "chevron-down"
-                    }
-                    size={20}
-                    color={theme.colors.muted}
-                  />
-                </OptionRight>
-              </OptionButton>
-
-              {showInvite && (
-                <InviteContainer>
-                  <OptionDescription>
-                    Compartilhe este código com quem deseja
-                    convidar para o apartamento.
-                  </OptionDescription>
-
-                  <InviteCode>{inviteCodeMock}</InviteCode>
-
-                  <InviteButton
-                    onPress={() =>
-                      Alert.alert(
-                        "Convite",
-                        "A integração para compartilhar o código será implementada posteriormente.",
-                      )
-                    }
+                  <OptionButton
+                    onPress={() => setShowMembers((current) => !current)}
                   >
-                    <Ionicons
-                      name="share-social-outline"
-                      size={18}
-                      color={theme.colors.black}
-                    />
-                    <InviteButtonText>
-                      Compartilhar convite
-                    </InviteButtonText>
-                  </InviteButton>
-                </InviteContainer>
+                    <OptionIcon>
+                      <Ionicons
+                        name="people-outline"
+                        size={22}
+                        color={theme.colors.secondary}
+                      />
+                    </OptionIcon>
+
+                    <OptionContent>
+                      <OptionTitle>Membros do apartamento</OptionTitle>
+                      <OptionDescription>
+                        Visualize quem faz parte da sua república.
+                      </OptionDescription>
+                    </OptionContent>
+
+                    <OptionRight>
+                      <Ionicons
+                        name={showMembers ? "chevron-up" : "chevron-down"}
+                        size={20}
+                        color={theme.colors.muted}
+                      />
+                    </OptionRight>
+                  </OptionButton>
+
+                  {showMembers && (
+                    <MembersContainer>
+                      {members.length === 0 ? (
+                        <StateText>Nenhum membro encontrado.</StateText>
+                      ) : (
+                        members.map((member) => {
+                          const memberIsAdmin = member.role === "admin";
+
+                          return (
+                            <MemberItem key={member.id}>
+                              <MemberAvatar>
+                                <MemberAvatarText>
+                                  {member.name
+                                    .split(" ")
+                                    .map((name) => name[0])
+                                    .slice(0, 2)
+                                    .join("")
+                                    .toUpperCase()}
+                                </MemberAvatarText>
+                              </MemberAvatar>
+
+                              <MemberInfo>
+                                <MemberName>{member.name}</MemberName>
+                                <MemberEmail>{member.email}</MemberEmail>
+                              </MemberInfo>
+
+                              <MemberRole isAdmin={memberIsAdmin}>
+                                {memberIsAdmin ? "Admin" : "Membro"}
+                              </MemberRole>
+                            </MemberItem>
+                          );
+                        })
+                      )}
+                    </MembersContainer>
+                  )}
+                </>
+              ) : (
+                <StateText>Você ainda não participa de um apartamento.</StateText>
               )}
-            </>
-          )}
-        </Section>
+            </Section>
+          </>
+        )}
 
         <Section>
           <SectionTitle>CONFIGURAÇÕES</SectionTitle>
