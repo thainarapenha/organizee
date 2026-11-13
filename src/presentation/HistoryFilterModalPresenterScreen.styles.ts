@@ -30,15 +30,6 @@ export const Title = styled.Text`
   color: ${({ theme }) => theme.colors.black};
 `;
 
-export const StatusRow = styled.View`
-  width: 100%;
-
-  flex-direction: row;
-  align-items: center;
-
-  gap: 8px;
-`;
-
 export const Form = styled.View`
   gap: 16px;
 `;

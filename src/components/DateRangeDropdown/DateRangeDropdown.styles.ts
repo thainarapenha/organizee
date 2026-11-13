@@ -5,9 +5,10 @@ export const Container = styled.View`
 `;
 
 export const Label = styled.Text`
-  font-size: ${({ theme }) => theme.font_size.md}px;
-  color: ${({ theme }) => theme.colors.black};
   margin-bottom: 8px;
+  font-size: ${({ theme }) => theme.font_size.md}px;
+  font-weight: ${({ theme }) => theme.font_weight.medium};
+  color: ${({ theme }) => theme.colors.black};
 `;
 
 export const DropdownButton = styled.TouchableOpacity`

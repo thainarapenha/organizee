@@ -12,6 +12,19 @@ declare module "styled-components/native" {
       black: string;
       white: string;
       gray_50: string;
+      gray_100: string;
+      gray_300: string;
+      gray_500: string;
+
+      background: string;
+      surface: string
+      text: string;
+      muted: string;
+      track: string;
+      primarySoft: string;
+      primaryBorder: string;
+      primaryText: string;
+      dangerSoft: string;
     };
 
     font_family: {

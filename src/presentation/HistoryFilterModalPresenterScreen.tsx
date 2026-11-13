@@ -1,9 +1,8 @@
 import { Modal, Pressable } from "react-native";
 
-import { DateRangePicker } from "@/components/DateRangeDropdown/DateRangeDropdown";
-import { Dropdown } from "@/components/Dropdown/Dropdown";
+import { HistoryDateRangePicker } from "@/components/HistoryDateRangePicker/HistoryDateRangePicker";
+import { Dropdown, type DropdownOption } from "@/components/Dropdown/Dropdown";
 import { Button } from "@/components/Button/Button";
-import { peopleOptions } from "@/data/mocks/peopleOptions";
 
 import {
   ModalOverlay,
@@ -12,12 +11,7 @@ import {
   Title,
   Form,
   ButtonsContainer,
-  StatusRow,
 } from "./HistoryFilterModalPresenterScreen.styles";
-import { useState } from "react";
-import { StatusCard } from "@/components/StatusCard/StatusCard";
-import { Ionicons } from "@expo/vector-icons";
-import theme from "@/theme/lightTheme";
 
 interface HistoryFilterModalProps {
   visible: boolean;
@@ -26,6 +20,7 @@ interface HistoryFilterModalProps {
     endDate: string;
   };
   responsible: string;
+  responsibleOptions: DropdownOption[];
   onPeriodChange: (period: {
     startDate: string;
     endDate: string;
@@ -40,14 +35,13 @@ export const HistoryFilterModalPresenterScreen = ({
   visible,
   period,
   responsible,
+  responsibleOptions,
   onPeriodChange,
   onResponsibleChange,
   onApply,
   onClear,
   onClose,
 }: HistoryFilterModalProps) => {
-  const [selectedStatus, setSelectedStatus] = useState("");
-  
   return (
     <Modal
       visible={visible}
@@ -68,61 +62,8 @@ export const HistoryFilterModalPresenterScreen = ({
           </Header>
 
           <Form>
-            <StatusRow>
-              <StatusCard
-                label="Atrasada"
-                selected={selectedStatus === "atrasado"}
-                onPress={() => setSelectedStatus("atrasado")}
-                icon={
-                  <Ionicons
-                    name="alert-circle-outline"
-                    size={22}
-                    color={
-                      selectedStatus === "atrasado"
-                      ? theme.colors.secondary
-                      : theme.colors.black
-                    }
-                  />
-                }
-              />
-
-              <StatusCard
-                label="Pendente"
-                selected={selectedStatus === "pendente"}
-                onPress={() => setSelectedStatus("pendente")}
-                icon={
-                  <Ionicons
-                    name="time-outline"
-                    size={22}
-                    color={
-                      selectedStatus === "pendente"
-                      ? theme.colors.secondary
-                      : theme.colors.black
-                    }
-                  />
-                }
-              />
-
-              <StatusCard
-                label="Concluída"
-                selected={selectedStatus === "concluido"}
-                onPress={() => setSelectedStatus("concluido")}
-                icon={
-                  <Ionicons
-                    name="checkmark-circle-outline"
-                    size={22}
-                    color={
-                      selectedStatus === "concluido"
-                      ? theme.colors.secondary
-                      : theme.colors.black
-                    }
-                  />
-                }
-              />
-            </StatusRow>
-
-            <DateRangePicker
-              label="Data"
+            <HistoryDateRangePicker
+              label="Data de conclusão"
               placeholder="Selecione um dia ou período"
               value={period}
               onChange={onPeriodChange}
@@ -131,7 +72,7 @@ export const HistoryFilterModalPresenterScreen = ({
             <Dropdown
               label="Responsável"
               placeholder="Escolha um membro do apê"
-              options={peopleOptions}
+              options={responsibleOptions}
               value={responsible}
               onChange={onResponsibleChange}
             />

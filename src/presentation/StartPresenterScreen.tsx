@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 
 import { Button } from "@/components/Button/Button";
@@ -11,11 +10,9 @@ import {
   Subtitle,
   ButtonsContainer,
 } from "./StartPresenterScreen.styles";
-import { LoginModalPresenterScreen } from "./LoginModalPresenterScreen";
 
 export const StartPresenterScreen = () => {
   const navigation = useNavigation();
-  const [loginVisible, setLoginVisible] = useState(false);
 
   return (
     <Container>
@@ -43,15 +40,10 @@ export const StartPresenterScreen = () => {
           <Button
             title="Já tem uma conta? Entre"
             variant="outline"
-            onPress={() => setLoginVisible(true)}
+            onPress={() => navigation.navigate("Login")}
           />
         </ButtonsContainer>
       </Content>
-
-      <LoginModalPresenterScreen
-        visible={loginVisible}
-        onClose={() => setLoginVisible(false)}
-      />
     </Container>
   );
 }

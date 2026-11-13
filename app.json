@@ -27,7 +27,14 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-font"
-    ]
+      "expo-font",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2509bae9-d2e0-4a4c-b4a8-4226347d64cd"
+      }
+    },
+    "owner": "thainarapenha"
   }
 }
