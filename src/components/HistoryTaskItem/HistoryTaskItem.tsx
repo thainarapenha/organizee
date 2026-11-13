@@ -1,8 +1,7 @@
 import { Ionicons } from "@expo/vector-icons";
 
-import type { Task } from "@/data/mocks/tasks";
-import { peopleOptions } from "@/data/mocks/peopleOptions";
-import { parseTaskDate, startOfDay, isSameDay } from "@/utils/date";
+import type { TaskHistoryItem } from "@/domain/entities/TaskHistory";
+import { formatDate as formatDateOnly } from "@/utils/formatDate";
 import { ROOM_ICONS } from "@/utils/taskPresentation";
 import theme from "@/theme/lightTheme";
 
@@ -19,39 +18,16 @@ import {
 } from "./HistoryTaskItem.styles";
 
 interface HistoryTaskItemProps {
-  task: Task;
+  task: TaskHistoryItem;
 }
 
-const formatDate = (value: string) =>
-  parseTaskDate(value).toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
-
-const getTaskStatus = (task: Task) => {
-  if (task.status === "completed") {
-    return "Concluída";
-  }
-
-  const today = startOfDay(new Date());
-  const endDate = startOfDay(parseTaskDate(task.endDate));
-
-  return endDate < today ? "Atrasada" : "Pendente";
-};
+const formatScheduledDate = (value: string | null) =>
+  value
+    ? formatDateOnly(/^\d{4}-\d{2}-\d{2}/.exec(value)?.[0] ?? value)
+    : "Data não informada";
 
 export const HistoryTaskItem = ({ task }: HistoryTaskItemProps) => {
-  const responsibleName =
-    peopleOptions.find(
-      (person) => person.value === task.responsibleMemberId
-    )?.label ?? "Não informado";
-
-  const taskStatus = getTaskStatus(task);
-
-  const startDate = parseTaskDate(task.startDate);
-  const endDate = parseTaskDate(task.endDate);
-
-  const hasDifferentEndDate = !isSameDay(startDate, endDate);
+  const responsibleName = task.responsible.name ?? "Não informado";
 
   return (
     <Container>
@@ -67,14 +43,11 @@ export const HistoryTaskItem = ({ task }: HistoryTaskItemProps) => {
         <TaskInfo>
           <Title>{task.description}</Title>
 
-          <TaskDate>
-            {formatDate(task.startDate)}
-            {hasDifferentEndDate && ` - ${formatDate(task.endDate)}`}
-          </TaskDate>
+          <TaskDate>{formatScheduledDate(task.scheduledDate)}</TaskDate>
         </TaskInfo>
 
         <StatusContainer>
-          <Status status={taskStatus}>{taskStatus}</Status>
+          <Status status="concluido">Concluída</Status>
           <Responsible>{responsibleName}</Responsible>
         </StatusContainer>
       </Content>

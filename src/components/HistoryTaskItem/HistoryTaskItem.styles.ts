@@ -1,5 +1,12 @@
 import styled from "styled-components/native";
-import type { TaskStatus } from "@/data/mocks/tasks";
+
+type HistoryStatus =
+  | "concluido"
+  | "atrasado"
+  | "pendente"
+  | "Concluída"
+  | "Atrasada"
+  | "Pendente";
 
 export const Container = styled.View`
   width: 100%;
@@ -61,7 +68,7 @@ export const StatusContainer = styled.View`
   margin-left: 12px;
 `;
 
-export const Status = styled.Text<{ status: TaskStatus }>`
+export const Status = styled.Text<{ status: HistoryStatus }>`
   font-size: ${({ theme }) => theme.font_size.ssm}px;
   font-weight: 600;
 

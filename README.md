@@ -7,10 +7,10 @@
 - [x] Tela de Dashboard
 - [x] Tela de Criar tarefa
 - [x] Tela de Histórico de tarefas
+- [x] Tela de Escolha (criar ou entrar em apto)
 
 ##  O que falta:
 - [ ] Tela de Inicialização do App
-- [ ] Tela de Escolha (criar ou entrar em apto)
 - [ ] Tela de Notificações
 - [ ] Tela de Configuração
 - [ ] Tela de Gerar código de convite
