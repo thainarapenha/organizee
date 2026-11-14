@@ -6,4 +6,14 @@ export class UserRepositoryImpl implements UserRepository {
   async getCurrentUser(): Promise<User> {
     return api.get<User>("/users/me");
   }
+
+  async changePassword(
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<void> {
+    await api.patch<void>(
+      "/users/me/password",
+      { currentPassword, newPassword },
+    );
+  }
 }

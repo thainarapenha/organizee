@@ -4,6 +4,10 @@ interface RoleProps {
   isAdmin: boolean;
 }
 
+interface ActionProps {
+  destructive?: boolean;
+}
+
 export const Container = styled.View`
   flex: 1;
   background-color: ${({ theme }) => theme.colors.background};
@@ -223,6 +227,23 @@ export const MemberRole = styled.Text<RoleProps>`
   font-family: ${({ theme }) => theme.font_family.semibold};
 `;
 
+export const MemberActions = styled.View`
+  align-items: flex-end;
+  margin-left: 8px;
+  gap: 6px;
+`;
+
+export const MemberActionButton = styled.Pressable`
+  padding: 4px 0;
+`;
+
+export const MemberActionText = styled.Text<ActionProps>`
+  color: ${({ theme, destructive }) =>
+    destructive ? theme.colors.danger : theme.colors.primaryText};
+  font-size: ${({ theme }) => theme.font_size.ssm}px;
+  font-family: ${({ theme }) => theme.font_family.semibold};
+`;
+
 export const InviteContainer = styled.View`
   padding: 16px;
   margin-bottom: 12px;
@@ -270,6 +291,66 @@ export const InviteModalDescription = styled.Text`
   font-family: ${({ theme }) => theme.font_family.regular};
 `;
 
+export const PasswordForm = styled.View`
+  gap: 14px;
+  margin-top: 18px;
+`;
+
+export const PasswordField = styled.View``;
+
+export const PasswordLabel = styled.Text`
+  margin-bottom: 6px;
+  color: ${({ theme }) => theme.colors.text};
+  font-size: ${({ theme }) => theme.font_size.ssm}px;
+  font-family: ${({ theme }) => theme.font_family.semibold};
+`;
+
+export const PasswordInputContainer = styled.View`
+  flex-direction: row;
+  align-items: center;
+  min-height: 52px;
+  padding-right: 12px;
+  border-width: 1px;
+  border-color: ${({ theme }) => theme.colors.track};
+  border-radius: 10px;
+  background-color: ${({ theme }) => theme.colors.background};
+`;
+
+export const PasswordInput = styled.TextInput`
+  flex: 1;
+  min-height: 50px;
+  padding: 0 12px;
+  color: ${({ theme }) => theme.colors.text};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.regular};
+`;
+
+export const PasswordToggleButton = styled.Pressable`
+  padding: 8px 0 8px 8px;
+`;
+
+export const PasswordErrorText = styled.Text`
+  margin-top: 5px;
+  color: ${({ theme }) => theme.colors.danger};
+  font-size: ${({ theme }) => theme.font_size.ssm}px;
+  font-family: ${({ theme }) => theme.font_family.regular};
+`;
+
+export const PasswordSubmitButton = styled.Pressable`
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 18px;
+  border-radius: 10px;
+  background-color: ${({ theme }) => theme.colors.primary};
+`;
+
+export const PasswordSubmitText = styled.Text`
+  color: ${({ theme }) => theme.colors.black};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.bold};
+`;
+
 export const InviteCode = styled.Text`
   margin: 16px 0;
   padding: 14px;
@@ -310,6 +391,23 @@ export const LogoutButton = styled.Pressable`
 `;
 
 export const LogoutText = styled.Text`
+  color: ${({ theme }) => theme.colors.danger};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.bold};
+`;
+
+export const LeaveButton = styled.Pressable`
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background-color: ${({ theme }) => theme.colors.surface};
+`;
+
+export const LeaveText = styled.Text`
+  flex: 1;
   color: ${({ theme }) => theme.colors.danger};
   font-size: ${({ theme }) => theme.font_size.sm}px;
   font-family: ${({ theme }) => theme.font_family.bold};

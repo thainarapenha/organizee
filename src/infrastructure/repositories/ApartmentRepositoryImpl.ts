@@ -75,4 +75,19 @@ export class ApartmentRepositoryImpl implements ApartmentRepository {
 
     return response.members;
   }
+
+  async removeMember(memberId: string): Promise<void> {
+    await api.delete<void>(`/apartments/members/${memberId}`);
+  }
+
+  async transferAdmin(newAdminId: string): Promise<void> {
+    await api.patch<void>(
+      "/apartments/admin",
+      { newAdminId },
+    );
+  }
+
+  async leaveApartment(): Promise<void> {
+    await api.delete<void>("/apartments/membership");
+  }
 }

@@ -7,6 +7,10 @@ import { JoinApartmentUseCase } from "@/application/use-cases/apartments/JoinApa
 import { GetMyApartmentUseCase } from "@/application/use-cases/apartments/GetMyApartmentUseCase";
 import { GetApartmentMembersUseCase } from "@/application/use-cases/apartments/GetApartmentMembersUseCase";
 import { GenerateInviteCodeUseCase } from "@/application/use-cases/apartments/GenerateInviteCodeUseCase";
+import { RemoveApartmentMemberUseCase } from "@/application/use-cases/apartments/RemoveApartmentMemberUseCase";
+import { TransferApartmentAdminUseCase } from "@/application/use-cases/apartments/TransferApartmentAdminUseCase";
+import { LeaveApartmentUseCase } from "@/application/use-cases/apartments/LeaveApartmentUseCase";
+import { ChangePasswordUseCase } from "@/application/use-cases/users/ChangePasswordUseCase";
 import { GetCurrentUserUseCase } from "@/application/use-cases/users/GetCurrentUserUseCase";
 
 import { AuthRepositoryImpl } from "@/infrastructure/repositories/AuthRepositoryImpl";
@@ -54,6 +58,22 @@ export const getApartmentMembersUseCase = new GetApartmentMembersUseCase(
 
 export const generateInviteCodeUseCase = new GenerateInviteCodeUseCase(
   apartmentRepository,
+);
+
+export const removeApartmentMemberUseCase = new RemoveApartmentMemberUseCase(
+  apartmentRepository,
+);
+
+export const transferApartmentAdminUseCase = new TransferApartmentAdminUseCase(
+  apartmentRepository,
+);
+
+export const leaveApartmentUseCase = new LeaveApartmentUseCase(
+  apartmentRepository,
+);
+
+export const changePasswordUseCase = new ChangePasswordUseCase(
+  userRepository,
 );
 
 export const getCurrentUserUseCase = new GetCurrentUserUseCase(

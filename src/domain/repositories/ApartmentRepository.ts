@@ -9,4 +9,7 @@ export interface ApartmentRepository {
   generateInviteCode(): Promise<string>;
   getMyApartment(): Promise<Apartment | null>;
   getMembers(): Promise<ApartmentMember[]>;
+  removeMember(memberId: string): Promise<void>;
+  transferAdmin(newAdminId: string): Promise<void>;
+  leaveApartment(): Promise<void>;
 }
