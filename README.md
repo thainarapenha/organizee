@@ -11,6 +11,8 @@
 - [x] Tela de Histórico de tarefas
 - [x] Tela de configuração inicial do apartamento (criar ou entrar)
 - [x] Tela de Perfil
+- [x] Tela/Modal de Alteração de senha
+- [x] Tela de Inicialização do App
 
 ### Integração da API para Autenticação
 - [x] Login
@@ -39,14 +41,16 @@
 - [x] Transferência de administração
 - [x] Saída voluntária do apartamento
 
+### Outros
+- [x] Code Review
+- [x] i18n de tradução
+
 ##  O que falta:
-- [ ] Tela de Inicialização do App
-- [ ] Tela de Notificações
 - [ ] Tela de Recuperação de senha
-- [ ] Tela de Alteração de senha
 - [ ] Tela/Modal de Termos e Privacidade
-- [ ] Tela de Login com Google
 - [ ] Animações e feedback visual
-- [ ] i18n de tradução
-- [ ] Code Review
 - [ ] Documentação
+
+## Fila de backlog
+- [ ] Tela de Notificações
+- [ ] Tela de Login com Google
