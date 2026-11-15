@@ -1,4 +1,4 @@
-import type { CreateTaskData, TaskRepository } from "@/domain/repositories/TaskRepository";
+import type { CreateTaskData, TaskRepository } from "@/domain/repositories/TaskRepository"
 
 export class CreateTaskUseCase {
   constructor(
@@ -6,6 +6,6 @@ export class CreateTaskUseCase {
   ) { }
 
   async execute(data: CreateTaskData): Promise<void> {
-    return this.taskRepository.create(data);
+    return this.taskRepository.create(data)
   }
 }

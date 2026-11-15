@@ -1,41 +1,23 @@
-import { Ionicons } from "@expo/vector-icons";
-import theme from "@/theme/lightTheme";
+import { Ionicons } from "@expo/vector-icons"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
   MenuItem,
   MenuLabel,
-  AddButton,
-  AddIcon,
-} from "./BottomMenu.styles";
+} from "./BottomMenu.styles"
 
 interface BottomMenuProps {
-  activeItem?: "inicio" | "historico" | "notificacoes" | "perfil";
+  activeItem?: "historico" | "criarTarefa" | "perfil"
   onNavigate?: (
-    screen: "inicio" | "historico" | "notificacoes" | "perfil"
-  ) => void;
-  onAddPress?: () => void;
+    screen: "historico" | "criarTarefa" | "perfil"
+  ) => void
+  onAddPress?: () => void
 }
 
-export const BottomMenu = ({
-  activeItem = "inicio",
-  onNavigate,
-  onAddPress,
-}: BottomMenuProps) => {
+export const BottomMenu = ({ activeItem, onNavigate }: BottomMenuProps) => {
   return (
     <Container>
-      <MenuItem onPress={() => onNavigate?.("inicio")}>
-        <Ionicons
-          name="home-outline"
-          size={23}
-          color={activeItem === "inicio" ? theme.colors.primary : theme.colors.black}
-        />
-
-        <MenuLabel active={activeItem === "inicio"}>
-          Início
-        </MenuLabel>
-      </MenuItem>
-
       <MenuItem onPress={() => onNavigate?.("historico")}>
         <Ionicons
           name="calendar-outline"
@@ -52,23 +34,19 @@ export const BottomMenu = ({
         </MenuLabel>
       </MenuItem>
 
-      <AddButton onPress={onAddPress}>
-        <AddIcon>+</AddIcon>
-      </AddButton>
-
-      <MenuItem onPress={() => onNavigate?.("notificacoes")}>
+      <MenuItem onPress={() => onNavigate?.("criarTarefa")}>
         <Ionicons
-          name="notifications-outline"
+          name="create-outline"
           size={23}
           color={
-            activeItem === "notificacoes"
+            activeItem === "criarTarefa"
               ? theme.colors.primary
               : theme.colors.black
           }
         />
 
-        <MenuLabel active={activeItem === "notificacoes"}>
-          Notificações
+        <MenuLabel active={activeItem === "criarTarefa"}>
+          Criar Tarefas
         </MenuLabel>
       </MenuItem>
 
@@ -88,5 +66,5 @@ export const BottomMenu = ({
         </MenuLabel>
       </MenuItem>
     </Container>
-  );
-};
+  )
+}

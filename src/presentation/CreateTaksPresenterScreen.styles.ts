@@ -28,7 +28,7 @@ export const ButtonContainer = styled.View`
 export const HeaderButton = styled.TouchableOpacity`
   width: 46px;
   height: 46px;
-  border-radius: 24px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
   align-items: center;
   justify-content: center;
   background-color: ${({ theme }) => theme.colors.black};

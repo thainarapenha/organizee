@@ -50,5 +50,9 @@ declare module "styled-components/native" {
       semibold: string;
       bold: string;
     };
+
+    radii: {
+      button: number;
+    };
   }
 }

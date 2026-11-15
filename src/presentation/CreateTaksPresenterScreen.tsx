@@ -1,19 +1,19 @@
-import React, { useState } from "react";
-import { Alert } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
+import React, { useState } from "react"
+import { Alert } from "react-native"
+import { useNavigation } from "@react-navigation/native"
+import { Ionicons } from "@expo/vector-icons"
 
-import { HeaderComponent } from "@/components/Header/Header";
-import { Dropdown } from "@/components/Dropdown/Dropdown";
-import { DateRangePicker } from "@/components/DateRangeDropdown/DateRangeDropdown";
-import { SelectionCard } from "@/components/SelectionCard/SelectionCard";
-import { Button } from "@/components/Button/Button";
+import { Dropdown } from "@/components/Dropdown/Dropdown"
+import { DateRangePicker } from "@/components/DateRangeDropdown/DateRangeDropdown"
+import { SelectionCard } from "@/components/SelectionCard/SelectionCard"
+import { Button } from "@/components/Button/Button"
+import { Toast } from "@/components/Toast/Toast"
 
-import { taskOptions } from "@/constants/taskOptions";
-import { recurrenceOptions } from "@/constants/recurrenceOptions";
-import { createTaskUseCase } from "@/infrastructure/factories/taskFactory";
-import type { TaskRoom } from "@/domain/entities/Task";
-import theme from "@/theme/lightTheme";
+import { taskOptions } from "@/constants/taskOptions"
+import { recurrenceOptions } from "@/constants/recurrenceOptions"
+import { createTaskUseCase } from "@/infrastructure/factories/taskFactory"
+import type { TaskRoom } from "@/domain/entities/Task"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -22,84 +22,68 @@ import {
   Label,
   ButtonContainer,
   FormScroll,
-} from "./CreateTaksPresenterScreen.styles";
+} from "./CreateTaksPresenterScreen.styles"
 
 export const CreateTaskPresenterScreen = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation()
 
-  const [task, setTask] = useState("");
-  const [selectedRoom, setSelectedRoom] = useState<TaskRoom | "">("");
-  const [recurrenceIntervalWeeks, setRecurrenceIntervalWeeks] = useState("");
+  const [task, setTask] = useState("")
+  const [selectedRoom, setSelectedRoom] = useState<TaskRoom | "">("")
+  const [recurrenceIntervalWeeks, setRecurrenceIntervalWeeks] = useState("")
 
   const [period, setPeriod] = useState({
     startDate: "",
     endDate: "",
-  });
+  })
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccessToastVisible, setIsSuccessToastVisible] = useState(false)
 
   const handleRoomChange = (room: TaskRoom) => {
-    setSelectedRoom(room);
-    setTask("");
-  };
+    setSelectedRoom(room)
+    setTask("")
+  }
 
   const isFormValid =
     selectedRoom !== "" &&
     task !== "" &&
     period.startDate !== "" &&
-    recurrenceIntervalWeeks !== "";
+    recurrenceIntervalWeeks !== ""
 
   const handleSubmit = async () => {
-    if (!isFormValid || isSubmitting) return;
+    if (!isFormValid || isSubmitting || isSuccessToastVisible) return
 
     const recurrenceValue =
       recurrenceIntervalWeeks === "none"
         ? null
-        : (Number(recurrenceIntervalWeeks) as 1 | 2 | 3 | 4);
+        : (Number(recurrenceIntervalWeeks) as 1 | 2 | 3 | 4)
 
     const payload = {
       room: selectedRoom,
       description: task,
       scheduledDate: period.startDate,
       recurrenceIntervalWeeks: recurrenceValue,
-    };
+    }
 
     try {
-      setIsSubmitting(true);
+      setIsSubmitting(true)
 
-      console.log("Enviando criação de tarefa:", payload);
-
-      await createTaskUseCase.execute(payload);
-
-      Alert.alert(
-        "Sucesso",
-        "Tarefa cadastrada com sucesso.",
-        [
-          {
-            text: "OK",
-            onPress: () => navigation.goBack(),
-          },
-        ],
-      );
+      await createTaskUseCase.execute(payload)
+      setIsSuccessToastVisible(true)
     } catch (error) {
       Alert.alert(
         "Erro",
         error instanceof Error
           ? error.message
           : "Não foi possível cadastrar a tarefa.",
-      );
+      )
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title="Criar tarefa"
-      />
-
       <FormScroll showsVerticalScrollIndicator={false}>
         <ContainerForm>
           <Label>1. Onde será feito?</Label>
@@ -189,9 +173,18 @@ export const CreateTaskPresenterScreen = () => {
           title={isSubmitting ? "Cadastrando..." : "Cadastrar tarefa"}
           variant="filled"
           onPress={handleSubmit}
-          disabled={!isFormValid || isSubmitting}
+          disabled={!isFormValid || isSubmitting || isSuccessToastVisible}
         />
       </ButtonContainer>
+
+      <Toast
+        visible={isSuccessToastVisible}
+        message="Tarefa criada com sucesso."
+        onHide={() => {
+          setIsSuccessToastVisible(false)
+          navigation.goBack()
+        }}
+      />
     </Container>
-  );
-};
+  )
+}

@@ -12,7 +12,7 @@ export const Container = styled.TouchableOpacity<ButtonStyleProps>`
   width: 100%;
   height: 48px;
 
-  border-radius: 99px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
 
   align-items: center;
   justify-content: center;

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Modal, Pressable, ScrollView } from "react-native";
+import { useState } from "react"
+import { Modal, Pressable, ScrollView } from "react-native"
 
 import {
   Container,
@@ -10,21 +10,21 @@ import {
   OptionsContainer,
   Option,
   OptionText,
-} from "./Dropdown.styles";
+} from "./Dropdown.styles"
 
 export type DropdownOption = {
-  label: string;
-  value: string;
-};
+  label: string
+  value: string
+}
 
 type DropdownProps = {
-  label: string;
-  placeholder?: string;
-  options: DropdownOption[];
-  value?: string;
-  onChange?: (value: string) => void;
-  disabled?: boolean;
-};
+  label: string
+  placeholder?: string
+  options: DropdownOption[]
+  value?: string
+  onChange?: (value: string) => void
+  disabled?: boolean
+}
 
 export const Dropdown = ({
   label,
@@ -34,15 +34,15 @@ export const Dropdown = ({
   onChange,
   disabled = false
 }: DropdownProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false)
 
   const selectedOption = options.find(
     (option) => option.value === value,
-  );
+  )
 
   function handleSelect(option: DropdownOption) {
-    onChange?.(option.value);
-    setIsOpen(false);
+    onChange?.(option.value)
+    setIsOpen(false)
   }
 
   return (
@@ -102,5 +102,5 @@ export const Dropdown = ({
         </ModalOverlay>
       </Modal>
     </Container>
-  );
-};
+  )
+}

@@ -1,5 +1,5 @@
-import { useNavigation } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native"
+import { Ionicons } from "@expo/vector-icons"
 
 import {
   Container,
@@ -15,11 +15,11 @@ import {
   OptionDescription,
   OptionFooter,
   OptionAction,
-} from "./ApartmentSetupPresenterScreen.styles";
-import theme from "@/theme/lightTheme";
+} from "./ApartmentSetupPresenterScreen.styles"
+import theme from "@/theme/lightTheme"
 
 export const ApartmentSetupPresenterScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>()
 
   return (
     <Container>
@@ -99,5 +99,5 @@ export const ApartmentSetupPresenterScreen = () => {
         </Content>
       </ScrollContainer>
     </Container>
-  );
-};
+  )
+}

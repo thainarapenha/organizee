@@ -1,11 +1,10 @@
-import { useState } from "react";
-import { Alert } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react"
+import { Alert } from "react-native"
+import { useNavigation } from "@react-navigation/native"
+import { Ionicons } from "@expo/vector-icons"
 
-import { HeaderComponent } from "@/components/Header/Header";
-import { Button } from "@/components/Button/Button";
-import { joinApartmentUseCase } from "@/infrastructure/factories/authFactory";
+import { Button } from "@/components/Button/Button"
+import { joinApartmentUseCase } from "@/infrastructure/factories/authFactory"
 
 import {
   Container,
@@ -20,57 +19,52 @@ import {
   ButtonContainer,
   InfoContainer,
   InfoText,
-} from "./JoinApartmentPresenterScreen.styles";
-import theme from "@/theme/lightTheme";
+} from "./JoinApartmentPresenterScreen.styles"
+import theme from "@/theme/lightTheme"
 
 export const JoinApartmentPresenterScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>()
 
-  const [inviteCode, setInviteCode] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [inviteCode, setInviteCode] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleJoinApartment = async () => {
-    const code = inviteCode.trim().toUpperCase();
+    const code = inviteCode.trim().toUpperCase()
 
     if (!code) {
-      Alert.alert("Atenção", "Informe o código de convite.");
-      return;
+      Alert.alert("Atenção", "Informe o código de convite.")
+      return
     }
 
     if (code.length !== 8) {
       Alert.alert(
         "Código inválido",
         "O código de convite deve possuir 8 caracteres.",
-      );
-      return;
+      )
+      return
     }
 
-    if (isSubmitting) return;
+    if (isSubmitting) return
 
     try {
-      setIsSubmitting(true);
+      setIsSubmitting(true)
 
-      await joinApartmentUseCase.execute(code);
+      await joinApartmentUseCase.execute(code)
 
-      navigation.replace("Dashboard");
+      navigation.replace("Dashboard")
     } catch (error) {
       const message = error instanceof Error
         ? error.message
-        : "Não foi possível entrar no apartamento.";
+        : "Não foi possível entrar no apartamento."
 
-      Alert.alert("Erro ao entrar", message);
+      Alert.alert("Erro ao entrar", message)
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title=""
-      />
-
       <Content>
         <Title>Entre em um apartamento</Title>
 
@@ -126,5 +120,5 @@ export const JoinApartmentPresenterScreen = () => {
         </ButtonContainer>
       </Content>
     </Container>
-  );
-};
+  )
+}

@@ -1,335 +1,170 @@
-import { useState } from "react";
-import { Alert } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react"
+import { ActivityIndicator, Alert } from "react-native"
+import { useNavigation } from "@react-navigation/native"
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack"
 
-import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
-import { logoutUseCase } from "@/infrastructure/factories/authFactory";
-import theme from "@/theme/lightTheme";
+import { InviteCodeModal } from "@/components/InviteCodeModal/InviteCodeModal"
+import { PasswordChangeModal } from "@/components/PasswordChangeModal/PasswordChangeModal"
+import { ProfileAccountSection } from "@/components/ProfileAccountSection/ProfileAccountSection"
+import { ProfileApartmentSection } from "@/components/ProfileApartmentSection/ProfileApartmentSection"
+import { ProfileExitSection } from "@/components/ProfileExitSection/ProfileExitSection"
+import { ProfileSecuritySection } from "@/components/ProfileSecuritySection/ProfileSecuritySection"
+import { logoutUseCase } from "@/infrastructure/factories/authFactory"
+import { useProfileApartmentActions } from "@/hooks/useProfileApartmentActions"
+import { useProfileData } from "@/hooks/useProfileData"
+import { useProfilePassword } from "@/hooks/useProfilePassword"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
-  ScrollContainer,
   Header,
-  Title,
+  ScrollContainer,
+  StateContainer,
+  StateText,
   Subtitle,
-  Section,
-  SectionTitle,
-  UserCard,
-  Avatar,
-  AvatarText,
-  UserInfo,
-  UserName,
-  UserEmail,
-  RoleBadge,
-  RoleText,
-  OptionButton,
-  OptionIcon,
-  OptionContent,
-  OptionTitle,
-  OptionDescription,
-  OptionRight,
-  MembersContainer,
-  MemberItem,
-  MemberAvatar,
-  MemberAvatarText,
-  MemberInfo,
-  MemberName,
-  MemberEmail,
-  MemberRole,
-  InviteContainer,
-  InviteCode,
-  InviteButton,
-  InviteButtonText,
-  LogoutButton,
-  LogoutText,
-} from "./ProfilePresenterScreen.styles";
+  Title,
+} from "./ProfilePresenterScreen.styles"
 
-const userMock = {
-  name: "Thainara Penha",
-  email: "thainara@email.com",
-  role: "admin" as "admin" | "member",
-};
-
-const apartmentMock = {
-  name: "República Organizamuus",
-  membersCount: 4,
-};
-
-const membersMock = [
-  {
-    id: "1",
-    name: "Thainara Penha",
-    email: "thainara@email.com",
-    role: "admin",
-  },
-  {
-    id: "2",
-    name: "Ana Oliveira",
-    email: "ana@email.com",
-    role: "member",
-  },
-  {
-    id: "3",
-    name: "Lucas Santos",
-    email: "lucas@email.com",
-    role: "member",
-  },
-  {
-    id: "4",
-    name: "Mariana Costa",
-    email: "mariana@email.com",
-    role: "member",
-  },
-];
-
-const inviteCodeMock = "ORG8X2AB";
+type ProfileNavigation = NativeStackNavigationProp<
+  ReactNavigation.RootParamList & Record<string, undefined>
+>
 
 export const ProfilePresenterScreen = () => {
-  const navigation = useNavigation<any>();
-
-  const [showMembers, setShowMembers] = useState(false);
-  const [showInvite, setShowInvite] = useState(false);
-
-  const isAdmin = userMock.role === "admin";
+  const navigation = useNavigation<ProfileNavigation>()
+  const [showMembers, setShowMembers] = useState(false)
+  const {
+    user,
+    apartment,
+    members,
+    isLoading,
+    hasLoadError,
+    setApartment,
+    setMembers,
+  } = useProfileData()
+  const password = useProfilePassword()
+  const apartmentActions = useProfileApartmentActions({
+    apartment,
+    navigation,
+    setApartment,
+    setMembers,
+  })
 
   const handleLogout = () => {
     Alert.alert(
       "Sair da conta",
       "Tem certeza de que deseja sair do Organizamuus?",
       [
-        {
-          text: "Cancelar",
-          style: "cancel",
-        },
+        { text: "Cancelar", style: "cancel" },
         {
           text: "Sair",
           style: "destructive",
           onPress: async () => {
             try {
-              await logoutUseCase.execute();
-
+              await logoutUseCase.execute()
               navigation.reset({
                 index: 0,
                 routes: [{ name: "Start" }],
-              });
+              })
             } catch {
-              Alert.alert(
-                "Erro",
-                "Não foi possível encerrar sua sessão.",
-              );
+              Alert.alert("Erro", "Não foi possível encerrar sua sessão.")
             }
           },
         },
       ],
-    );
-  };
+    )
+  }
 
-  const handleShowInvite = () => {
-    setShowInvite((current) => !current);
-  };
+  const renderProfileContent = () => {
+    if (isLoading) {
+      return (
+        <StateContainer>
+          <ActivityIndicator color={theme.colors.primary} />
+          <StateText>Carregando dados do perfil...</StateText>
+        </StateContainer>
+      )
+    }
+
+    if (hasLoadError || !user) {
+      return (
+        <StateContainer>
+          <StateText>Não foi possível carregar os dados do perfil.</StateText>
+        </StateContainer>
+      )
+    }
+
+    return (
+      <>
+        <ProfileAccountSection user={user} apartment={apartment} />
+        <ProfileApartmentSection
+          apartment={apartment}
+          members={members}
+          showMembers={showMembers}
+          isGeneratingInvite={apartmentActions.isGeneratingInvite}
+          memberAction={apartmentActions.memberAction}
+          isActionInProgress={apartmentActions.isActionInProgress}
+          onToggleMembers={() => setShowMembers((current) => !current)}
+          onGenerateInvite={apartmentActions.generateInviteCode}
+          onRemoveMember={apartmentActions.removeMember}
+          onTransferAdmin={apartmentActions.transferAdmin}
+        />
+      </>
+    )
+  }
 
   return (
     <Container>
       <ScrollContainer>
         <Header>
           <Title>Meu perfil</Title>
-          <Subtitle>
-            Gerencie sua conta e seu apartamento.
-          </Subtitle>
+          <Subtitle>Gerencie sua conta e seu apartamento.</Subtitle>
         </Header>
 
-        <Section>
-          <SectionTitle>MINHA CONTA</SectionTitle>
+        {renderProfileContent()}
 
-          <UserCard>
-            <Avatar>
-              <AvatarText>
-                {userMock.name
-                  .split(" ")
-                  .map((name) => name[0])
-                  .slice(0, 2)
-                  .join("")
-                  .toUpperCase()}
-              </AvatarText>
-            </Avatar>
-
-            <UserInfo>
-              <UserName>{userMock.name}</UserName>
-              <UserEmail>{userMock.email}</UserEmail>
-
-              <RoleBadge isAdmin={isAdmin}>
-                <RoleText isAdmin={isAdmin}>
-                  {isAdmin ? "Administrador" : "Membro"}
-                </RoleText>
-              </RoleBadge>
-            </UserInfo>
-          </UserCard>
-        </Section>
-
-        <Section>
-          <SectionTitle>MEU APARTAMENTO</SectionTitle>
-
-          <OptionButton
-            onPress={() => setShowMembers((current) => !current)}
-          >
-            <OptionIcon>
-              <Ionicons
-                name="people-outline"
-                size={22}
-                color={theme.colors.secondary}
-              />
-            </OptionIcon>
-
-            <OptionContent>
-              <OptionTitle>Membros do apartamento</OptionTitle>
-              <OptionDescription>
-                Visualize quem faz parte da sua república.
-              </OptionDescription>
-            </OptionContent>
-
-            <OptionRight>
-              <Ionicons
-                name={
-                  showMembers
-                    ? "chevron-up"
-                    : "chevron-down"
-                }
-                size={20}
-                color={theme.colors.muted}
-              />
-            </OptionRight>
-          </OptionButton>
-
-          {showMembers && (
-            <MembersContainer>
-              {membersMock.map((member) => {
-                const memberIsAdmin = member.role === "admin";
-
-                return (
-                  <MemberItem key={member.id}>
-                    <MemberAvatar>
-                      <MemberAvatarText>
-                        {member.name
-                          .split(" ")
-                          .map((name) => name[0])
-                          .slice(0, 2)
-                          .join("")
-                          .toUpperCase()}
-                      </MemberAvatarText>
-                    </MemberAvatar>
-
-                    <MemberInfo>
-                      <MemberName>{member.name}</MemberName>
-                      <MemberEmail>{member.email}</MemberEmail>
-                    </MemberInfo>
-
-                    <MemberRole isAdmin={memberIsAdmin}>
-                      {memberIsAdmin ? "Admin" : "Membro"}
-                    </MemberRole>
-                  </MemberItem>
-                );
-              })}
-            </MembersContainer>
-          )}
-
-          {isAdmin && (
-            <>
-              <OptionButton onPress={handleShowInvite}>
-                <OptionIcon>
-                  <Ionicons
-                    name="person-add-outline"
-                    size={22}
-                    color={theme.colors.secondary}
-                  />
-                </OptionIcon>
-
-                <OptionContent>
-                  <OptionTitle>Convidar pessoas</OptionTitle>
-                  <OptionDescription>
-                    Gere um código para novos integrantes.
-                  </OptionDescription>
-                </OptionContent>
-
-                <OptionRight>
-                  <Ionicons
-                    name={
-                      showInvite
-                        ? "chevron-up"
-                        : "chevron-down"
-                    }
-                    size={20}
-                    color={theme.colors.muted}
-                  />
-                </OptionRight>
-              </OptionButton>
-
-              {showInvite && (
-                <InviteContainer>
-                  <OptionDescription>
-                    Compartilhe este código com quem deseja
-                    convidar para o apartamento.
-                  </OptionDescription>
-
-                  <InviteCode>{inviteCodeMock}</InviteCode>
-
-                  <InviteButton
-                    onPress={() =>
-                      Alert.alert(
-                        "Convite",
-                        "A integração para compartilhar o código será implementada posteriormente.",
-                      )
-                    }
-                  >
-                    <Ionicons
-                      name="share-social-outline"
-                      size={18}
-                      color={theme.colors.black}
-                    />
-                    <InviteButtonText>
-                      Compartilhar convite
-                    </InviteButtonText>
-                  </InviteButton>
-                </InviteContainer>
-              )}
-            </>
-          )}
-        </Section>
-
-        <Section>
-          <SectionTitle>CONFIGURAÇÕES</SectionTitle>
-
-          <LogoutButton onPress={handleLogout}>
-            <Ionicons
-              name="log-out-outline"
-              size={22}
-              color={theme.colors.danger}
-            />
-            <LogoutText>Sair da conta</LogoutText>
-          </LogoutButton>
-        </Section>
+        <ProfileSecuritySection
+          disabled={password.isChangingPassword}
+          onChangePassword={password.openPasswordModal}
+        />
+        <ProfileExitSection
+          hasApartment={Boolean(apartment)}
+          isActionInProgress={apartmentActions.isActionInProgress}
+          isLeavingApartment={apartmentActions.isLeavingApartment}
+          onLeaveApartment={apartmentActions.leaveApartment}
+          onLogout={handleLogout}
+        />
       </ScrollContainer>
 
-      <BottomMenu
-        activeItem="perfil"
-        onNavigate={(screen) => {
-          switch (screen) {
-            case "inicio":
-              navigation.navigate("Dashboard");
-              break;
-            case "historico":
-              navigation.navigate("History");
-              break;
-            case "notificacoes":
-              navigation.navigate("Notifications");
-              break;
-            case "perfil":
-              navigation.navigate("Profile");
-              break;
-          }
-        }}
-        onAddPress={() => navigation.navigate("CreateTask")}
+      <InviteCodeModal
+        visible={apartmentActions.isInviteModalVisible}
+        inviteCode={apartmentActions.inviteCode}
+        onClose={() => apartmentActions.setIsInviteModalVisible(false)}
+        onCopy={apartmentActions.copyInviteCode}
+      />
+      <PasswordChangeModal
+        visible={password.isPasswordModalVisible}
+        currentPassword={password.currentPassword}
+        newPassword={password.newPassword}
+        passwordConfirmation={password.passwordConfirmation}
+        errors={password.passwordErrors}
+        isChanging={password.isChangingPassword}
+        showCurrentPassword={password.showCurrentPassword}
+        showNewPassword={password.showNewPassword}
+        showPasswordConfirmation={password.showPasswordConfirmation}
+        onCurrentPasswordChange={password.setCurrentPassword}
+        onNewPasswordChange={password.setNewPassword}
+        onPasswordConfirmationChange={password.setPasswordConfirmation}
+        onToggleCurrentPassword={() =>
+          password.setShowCurrentPassword((current) => !current)
+        }
+        onToggleNewPassword={() =>
+          password.setShowNewPassword((current) => !current)
+        }
+        onTogglePasswordConfirmation={() =>
+          password.setShowPasswordConfirmation((current) => !current)
+        }
+        onClose={password.closePasswordModal}
+        onSubmit={password.changePassword}
       />
     </Container>
-  );
-};
+  )
+}

@@ -1,13 +1,13 @@
-import { Container, Text } from "./Button.styles";
+import { Container, Text } from "./Button.styles"
 
-type ButtonVariant = "filled" | "outline";
+type ButtonVariant = "filled" | "outline"
 
 type ButtonProps = {
-  title: string;
-  variant?: ButtonVariant;
-  onPress: () => void;
-  disabled?: boolean;
-};
+  title: string
+  variant?: ButtonVariant
+  onPress: () => void
+  disabled?: boolean
+}
 
 export const Button = ({
   title,
@@ -29,5 +29,5 @@ export const Button = ({
         {title}
       </Text>
     </Container>
-  );
+  )
 }

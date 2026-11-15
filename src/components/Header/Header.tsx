@@ -1,15 +1,15 @@
-import theme from "@/theme/lightTheme";
-import { Feather } from "@expo/vector-icons";
-import { useNavigation } from "@react-navigation/native";
-import { Container, Title } from "./Header.styles";
+import theme from "@/theme/lightTheme"
+import { Feather } from "@expo/vector-icons"
+import { useNavigation } from "@react-navigation/native"
+import { Container, Title } from "./Header.styles"
 
 interface IHeaderProps {
-  title: string;
-  onPress?: () => void;
+  title: string
+  onPress?: () => void
 }
 
 export const HeaderComponent: React.FC<IHeaderProps> = ({ title, onPress }) => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>()
 
   return (
     <Container onPress={onPress}>
@@ -21,5 +21,5 @@ export const HeaderComponent: React.FC<IHeaderProps> = ({ title, onPress }) => {
       />
       <Title>{title}</Title>
     </Container>
-  );
+  )
 }

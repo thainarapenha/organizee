@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react"
 
-import { getWeekDays, isSameDay, startOfDay } from "@/utils/date";
+import { getWeekDays, isSameDay, startOfDay } from "@/utils/date"
 
 import {
   CalendarContainer,
@@ -8,30 +8,30 @@ import {
   DayLabel,
   DayNumber,
   TodayDot,
-} from "./WeekCalendar.styles";
+} from "./WeekCalendar.styles"
 
-const WEEKDAYS = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"];
+const WEEKDAYS = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"]
 
 export const WeekCalendar = () => {
-  const [today, setToday] = useState(() => startOfDay(new Date()));
+  const [today, setToday] = useState(() => startOfDay(new Date()))
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setToday(startOfDay(new Date()));
-    }, 60_000);
+      setToday(startOfDay(new Date()))
+    }, 60_000)
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearInterval(interval)
+  }, [])
 
   const days = useMemo(
     () => getWeekDays(today),
     [today]
-  );
+  )
 
   return (
     <CalendarContainer>
       {days.map((day) => {
-        const isToday = isSameDay(day, today);
+        const isToday = isSameDay(day, today)
 
         return (
           <DayButton
@@ -52,8 +52,8 @@ export const WeekCalendar = () => {
 
             {isToday && <TodayDot isSelected={isToday} />}
           </DayButton>
-        );
+        )
       })}
     </CalendarContainer>
-  );
-};
+  )
+}

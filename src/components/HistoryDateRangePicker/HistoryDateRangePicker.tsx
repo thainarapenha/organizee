@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
-import { Modal } from "react-native";
-import { Calendar } from "react-native-calendars";
+import { useEffect, useState } from "react"
+import { Modal } from "react-native"
+import { Calendar } from "react-native-calendars"
 
-import { Button } from "@/components/Button/Button";
-import { formatDate } from "@/utils/formatDate";
-import "@/utils/calendarLocale";
-import theme from "@/theme/lightTheme";
+import { Button } from "@/components/Button/Button"
+import { formatDate } from "@/utils/formatDate"
+import "@/utils/calendarLocale"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -18,70 +18,70 @@ import {
   ModalTitle,
   CloseButton,
   CloseText,
-} from "@/components/DateRangeDropdown/DateRangeDropdown.styles";
+} from "@/components/DateRangeDropdown/DateRangeDropdown.styles"
 import {
   ClearSelectionButton,
   ClearSelectionText,
   ConfirmButtonContainer,
-} from "./HistoryDateRangePicker.styles";
+} from "./HistoryDateRangePicker.styles"
 
 interface DateRangeValue {
-  startDate: string;
-  endDate: string;
+  startDate: string
+  endDate: string
 }
 
 interface HistoryDateRangePickerProps {
-  label: string;
-  placeholder?: string;
-  value: DateRangeValue;
-  onChange: (range: DateRangeValue) => void;
+  label: string
+  placeholder?: string
+  value: DateRangeValue
+  onChange: (range: DateRangeValue) => void
 }
 
 const emptyRange: DateRangeValue = {
   startDate: "",
   endDate: "",
-};
+}
 
 const formatSelectedRange = (range: DateRangeValue): string => {
   if (!range.startDate) {
-    return "";
+    return ""
   }
 
   if (!range.endDate || range.startDate === range.endDate) {
-    return formatDate(range.startDate);
+    return formatDate(range.startDate)
   }
 
-  return `${formatDate(range.startDate)} - ${formatDate(range.endDate)}`;
-};
+  return `${formatDate(range.startDate)} - ${formatDate(range.endDate)}`
+}
 
 const getDateParts = (value: string): [number, number, number] => {
-  const [year, month, day] = value.split("-").map(Number);
+  const [year, month, day] = value.split("-").map(Number)
 
-  return [year, month, day];
-};
+  return [year, month, day]
+}
 
 const formatDateKey = (date: Date): string => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, "0")
+  const day = String(date.getDate()).padStart(2, "0")
 
-  return `${year}-${month}-${day}`;
-};
+  return `${year}-${month}-${day}`
+}
 
 const getDateKeysInRange = (startDate: string, endDate: string): string[] => {
-  const [startYear, startMonth, startDay] = getDateParts(startDate);
-  const [endYear, endMonth, endDay] = getDateParts(endDate);
-  const current = new Date(startYear, startMonth - 1, startDay);
-  const end = new Date(endYear, endMonth - 1, endDay);
-  const dates: string[] = [];
+  const [startYear, startMonth, startDay] = getDateParts(startDate)
+  const [endYear, endMonth, endDay] = getDateParts(endDate)
+  const current = new Date(startYear, startMonth - 1, startDay)
+  const end = new Date(endYear, endMonth - 1, endDay)
+  const dates: string[] = []
 
   while (current <= end) {
-    dates.push(formatDateKey(current));
-    current.setDate(current.getDate() + 1);
+    dates.push(formatDateKey(current))
+    current.setDate(current.getDate() + 1)
   }
 
-  return dates;
-};
+  return dates
+}
 
 export const HistoryDateRangePicker = ({
   label,
@@ -89,59 +89,59 @@ export const HistoryDateRangePicker = ({
   value,
   onChange,
 }: HistoryDateRangePickerProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [draftRange, setDraftRange] = useState<DateRangeValue>(value);
+  const [isOpen, setIsOpen] = useState(false)
+  const [draftRange, setDraftRange] = useState<DateRangeValue>(value)
 
   useEffect(() => {
     if (!isOpen) {
-      setDraftRange(value);
+      setDraftRange(value)
     }
-  }, [isOpen, value]);
+  }, [isOpen, value])
 
   const handleDayPress = ({ dateString }: { dateString: string }) => {
     if (!draftRange.startDate || draftRange.endDate) {
-      setDraftRange({ startDate: dateString, endDate: "" });
-      return;
+      setDraftRange({ startDate: dateString, endDate: "" })
+      return
     }
 
     if (dateString < draftRange.startDate) {
       setDraftRange({
         startDate: dateString,
         endDate: draftRange.startDate,
-      });
-      return;
+      })
+      return
     }
 
     setDraftRange({
       startDate: draftRange.startDate,
       endDate: dateString,
-    });
-  };
+    })
+  }
 
   const handleConfirm = () => {
     if (!draftRange.startDate) {
-      return;
+      return
     }
 
     onChange({
       startDate: draftRange.startDate,
       endDate: draftRange.endDate || draftRange.startDate,
-    });
-    setIsOpen(false);
-  };
+    })
+    setIsOpen(false)
+  }
 
   const handleClear = () => {
-    setDraftRange(emptyRange);
-    onChange(emptyRange);
-    setIsOpen(false);
-  };
+    setDraftRange(emptyRange)
+    onChange(emptyRange)
+    setIsOpen(false)
+  }
 
-  const now = new Date();
+  const now = new Date()
   const todayKey = [
     now.getFullYear(),
     String(now.getMonth() + 1).padStart(2, "0"),
     String(now.getDate()).padStart(2, "0"),
-  ].join("-");
+  ].join("-")
 
   const markedDates: Record<string, object> = {
     [todayKey]: {
@@ -149,7 +149,7 @@ export const HistoryDateRangePicker = ({
       dotColor: theme.colors.secondary,
       textColor: theme.colors.secondary,
     },
-  };
+  }
 
   if (draftRange.startDate) {
     if (!draftRange.endDate || draftRange.startDate === draftRange.endDate) {
@@ -159,12 +159,12 @@ export const HistoryDateRangePicker = ({
         selectedTextColor: theme.colors.black,
         marked: draftRange.startDate === todayKey,
         dotColor: theme.colors.secondary,
-      };
+      }
     } else {
       const rangeDates = getDateKeysInRange(
         draftRange.startDate,
         draftRange.endDate,
-      );
+      )
 
       rangeDates.forEach((date, index) => {
         markedDates[date] = {
@@ -174,12 +174,12 @@ export const HistoryDateRangePicker = ({
           textColor: theme.colors.black,
           marked: date === todayKey,
           dotColor: theme.colors.secondary,
-        };
-      });
+        }
+      })
     }
   }
 
-  const selectedLabel = formatSelectedRange(value);
+  const selectedLabel = formatSelectedRange(value)
 
   return (
     <Container>
@@ -187,8 +187,8 @@ export const HistoryDateRangePicker = ({
 
       <DropdownButton
         onPress={() => {
-          setDraftRange(value);
-          setIsOpen(true);
+          setDraftRange(value)
+          setIsOpen(true)
         }}
       >
         <DropdownText selected={Boolean(selectedLabel)}>
@@ -238,5 +238,5 @@ export const HistoryDateRangePicker = ({
         </ModalOverlay>
       </Modal>
     </Container>
-  );
-};
+  )
+}

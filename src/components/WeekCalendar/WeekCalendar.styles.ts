@@ -9,7 +9,7 @@ export const CalendarContainer = styled.View`
   flex-direction: row;
   justify-content: space-between;
   padding: 8px;
-  border-radius: 28px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
   background-color: ${({ theme }) => theme.colors.surface};
 `;
 
@@ -19,7 +19,7 @@ export const DayButton = styled.View<SelectedProps>`
   justify-content: center;
   gap: 4px;
   padding: 10px 0;
-  border-radius: 8px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
   background-color: ${({ theme, isSelected }) =>
     isSelected ? theme.colors.primary : "transparent"};
 `;
