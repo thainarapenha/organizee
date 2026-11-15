@@ -1,8 +1,8 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons"
 
-import type { TaskRoom } from "@/domain/entities/Task";
-import type { DashboardTask, TaskItemData } from "@/types/tasks";
-import { formatTaskDate } from "@/utils/date";
+import type { TaskRoom } from "@/domain/entities/Task"
+import type { DashboardTask, TaskItemData } from "@/types/tasks"
+import { formatTaskDate } from "@/utils/date"
 
 export const ROOM_ICONS: Record<
   TaskRoom,
@@ -12,7 +12,7 @@ export const ROOM_ICONS: Record<
   kitchen: "restaurant-outline",
   bedroom: "bed-outline",
   bathroom: "water-outline",
-};
+}
 
 export const toTaskItemData = (
   task: DashboardTask,
@@ -28,5 +28,5 @@ export const toTaskItemData = (
           : "pendente",
     date: formatTaskDate(task.scheduledDate),
     icon: ROOM_ICONS[task.room],
-  };
-};
+  }
+}

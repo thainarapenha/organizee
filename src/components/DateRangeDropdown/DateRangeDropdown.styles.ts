@@ -79,7 +79,7 @@ export const ConfirmButton = styled.TouchableOpacity`
   align-items: center;
   justify-content: center;
 
-  border-radius: 8px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
 
   background-color: ${({ theme }) => theme.colors.primary};
 

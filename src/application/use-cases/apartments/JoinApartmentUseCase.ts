@@ -1,4 +1,4 @@
-import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository";
+import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository"
 
 export class JoinApartmentUseCase {
   constructor(
@@ -6,6 +6,6 @@ export class JoinApartmentUseCase {
   ) { }
 
   async execute(inviteCode: string): Promise<void> {
-    await this.apartmentRepository.join(inviteCode);
+    await this.apartmentRepository.join(inviteCode)
   }
 }

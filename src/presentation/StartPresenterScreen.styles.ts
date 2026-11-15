@@ -13,7 +13,7 @@ export const Banner = styled.Image`
 export const Content = styled.View`
   flex: 1;
 
-  padding: 18px 8%;
+  padding: 12px 6%;
 
   align-items: center;
   justify-content: center;
@@ -27,7 +27,7 @@ export const Title = styled.Text`
 `;
 
 export const Subtitle = styled.Text`
-  font-size: ${({ theme }) => theme.font_size.md}px;
+  font-size: ${({ theme }) => theme.font_size.sm}px;
   text-align: center;
   margin-top: 8px;
   color: ${({ theme }) => theme.colors.black};

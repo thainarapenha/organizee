@@ -1,8 +1,8 @@
-import { Modal, Pressable } from "react-native";
+import { Modal, Pressable } from "react-native"
 
-import { HistoryDateRangePicker } from "@/components/HistoryDateRangePicker/HistoryDateRangePicker";
-import { Dropdown, type DropdownOption } from "@/components/Dropdown/Dropdown";
-import { Button } from "@/components/Button/Button";
+import { HistoryDateRangePicker } from "@/components/HistoryDateRangePicker/HistoryDateRangePicker"
+import { Dropdown, type DropdownOption } from "@/components/Dropdown/Dropdown"
+import { Button } from "@/components/Button/Button"
 
 import {
   ModalOverlay,
@@ -11,24 +11,24 @@ import {
   Title,
   Form,
   ButtonsContainer,
-} from "./HistoryFilterModalPresenterScreen.styles";
+} from "./HistoryFilterModalPresenterScreen.styles"
 
 interface HistoryFilterModalProps {
-  visible: boolean;
+  visible: boolean
   period: {
-    startDate: string;
-    endDate: string;
-  };
-  responsible: string;
-  responsibleOptions: DropdownOption[];
+    startDate: string
+    endDate: string
+  }
+  responsible: string
+  responsibleOptions: DropdownOption[]
   onPeriodChange: (period: {
-    startDate: string;
-    endDate: string;
-  }) => void;
-  onResponsibleChange: (value: string) => void;
-  onApply: () => void;
-  onClear: () => void;
-  onClose: () => void;
+    startDate: string
+    endDate: string
+  }) => void
+  onResponsibleChange: (value: string) => void
+  onApply: () => void
+  onClear: () => void
+  onClose: () => void
 }
 
 export const HistoryFilterModalPresenterScreen = ({
@@ -55,7 +55,7 @@ export const HistoryFilterModalPresenterScreen = ({
           style={{ flex: 1 }}
           onPress={onClose}
         />
-        
+
         <ModalContainer>
           <Header>
             <Title>Filtrar tarefas</Title>
@@ -94,5 +94,5 @@ export const HistoryFilterModalPresenterScreen = ({
         </ModalContainer>
       </ModalOverlay>
     </Modal>
-  );
+  )
 }

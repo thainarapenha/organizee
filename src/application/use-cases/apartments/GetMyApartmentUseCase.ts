@@ -1,5 +1,5 @@
-import type { Apartment } from "@/domain/entities/Apartment";
-import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository";
+import type { Apartment } from "@/domain/entities/Apartment"
+import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository"
 
 export class GetMyApartmentUseCase {
   constructor(
@@ -7,6 +7,6 @@ export class GetMyApartmentUseCase {
   ) { }
 
   async execute(): Promise<Apartment | null> {
-    return this.apartmentRepository.getMyApartment();
+    return this.apartmentRepository.getMyApartment()
   }
 }

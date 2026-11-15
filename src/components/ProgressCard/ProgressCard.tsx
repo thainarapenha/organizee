@@ -1,7 +1,7 @@
-import { Circle, Svg } from "react-native-svg";
+import { Circle, Svg } from "react-native-svg"
 
-import type { Task } from "@/data/mocks/tasks";
-import theme from "@/theme/lightTheme";
+import type { Task } from "@/data/mocks/tasks"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -11,35 +11,35 @@ import {
   ProgressSubtitle,
   ProgressContainer,
   ProgressValue,
-} from "./ProgressCard.styles";
+} from "./ProgressCard.styles"
 
 interface ProgressCardProps {
-  tasks: Task[];
+  tasks: Task[]
 }
 
 export const ProgressCard = ({ tasks }: ProgressCardProps) => {
   const pendingTasks = tasks.filter(
     (task) => task.status !== "concluido"
-  ).length;
+  ).length
 
   const completedTasks = tasks.filter(
     (task) => task.status === "concluido"
-  ).length;
+  ).length
 
-  const totalTasks = tasks.length;
+  const totalTasks = tasks.length
 
   const progress =
     totalTasks > 0
       ? Math.round((completedTasks / totalTasks) * 100)
-      : 0;
+      : 0
 
-  const size = 76;
-  const strokeWidth = 7;
-  const radius = (size - strokeWidth) / 2;
-  const circumference = 2 * Math.PI * radius;
+  const size = 76
+  const strokeWidth = 7
+  const radius = (size - strokeWidth) / 2
+  const circumference = 2 * Math.PI * radius
 
   const strokeDashoffset =
-    circumference - (progress / 100) * circumference;
+    circumference - (progress / 100) * circumference
 
   return (
     <Container>
@@ -87,5 +87,5 @@ export const ProgressCard = ({ tasks }: ProgressCardProps) => {
         </ProgressContainer>
       </Header>
     </Container>
-  );
-};
+  )
+}

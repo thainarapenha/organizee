@@ -1,17 +1,17 @@
-import { useState } from "react";
-import { Alert, Pressable } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
+import { useRef, useState } from "react"
+import { Alert } from "react-native"
 
-import { HeaderComponent } from "@/components/Header/Header";
-import { Button } from "@/components/Button/Button";
+import { Button } from "@/components/Button/Button"
+import { PasswordField } from "@/components/PasswordField/PasswordField"
+import { registerUseCase, loginUseCase } from "@/infrastructure/factories/authFactory"
+import { usePostAuthNavigation } from "@/hooks/usePostAuthNavigation"
+import { getUtf8ByteLength } from "@/utils/password"
 import {
-  registerUseCase,
-  loginUseCase,
-  getMyApartmentUseCase,
-} from "@/infrastructure/factories/authFactory";
-import { ApiError } from "@/infrastructure/api/api";
-import theme from "@/theme/lightTheme";
+  getRegisterErrorMessage,
+  normalizeEmail,
+  normalizeName,
+} from "@/utils/auth"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -23,85 +23,71 @@ import {
   Label,
   Input,
   ButtonContainer,
-  PasswordInput,
-  PasswordInputContainer,
-} from "./RegisterPresenterScreen.styles";
+} from "./RegisterPresenterScreen.styles"
 
 export const RegisterPresenterScreen = () => {
-  const navigation = useNavigation<any>();
-
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const isSubmittingRef = useRef(false)
+  const { navigateAfterAuthentication } = usePostAuthNavigation()
 
   const handleRegister = async () => {
-    const normalizedName = name.trim();
-    const normalizedEmail = email.trim().toLowerCase();
+    if (isSubmittingRef.current) {
+      return
+    }
+
+    const normalizedName = normalizeName(name)
+    const normalizedEmail = normalizeEmail(email)
 
     if (!normalizedName || !normalizedEmail || !password) {
-      Alert.alert("Atenção", "Preencha todos os campos.");
-      return;
+      Alert.alert("Atenção", "Preencha todos os campos.")
+      return
     }
 
     if (password.length < 8) {
       Alert.alert(
         "Atenção",
         "A senha deve ter pelo menos 8 caracteres.",
-      );
-      return;
+      )
+      return
+    }
+
+    if (getUtf8ByteLength(password) > 72) {
+      Alert.alert(
+        "Atenção",
+        "A senha deve ter no máximo 72 bytes em UTF-8.",
+      )
+      return
     }
 
     try {
-      setIsLoading(true);
+      isSubmittingRef.current = true
+      setIsLoading(true)
 
       await registerUseCase.execute({
         name: normalizedName,
         email: normalizedEmail,
         password,
-      });
+      })
 
       await loginUseCase.execute({
         email: normalizedEmail,
         password,
-      });
+      })
 
-      const apartment = await getMyApartmentUseCase.execute();
-
-      if (apartment) {
-        navigation.replace("Dashboard");
-      } else {
-        navigation.replace("ApartmentSetup");
-      }
+      await navigateAfterAuthentication()
     } catch (error) {
-      let message = "Não foi possível realizar o cadastro. Tente novamente.";
-
-      if (error instanceof ApiError) {
-        if (error.status === 409) {
-          message = "Este e-mail já está cadastrado.";
-        } else if (error.status === 400) {
-          message = error.message;
-        } else {
-          message = error.message;
-        }
-      } else if (error instanceof Error) {
-        message = error.message;
-      }
-
-      Alert.alert("Erro ao cadastrar", message);
+      Alert.alert("Erro ao cadastrar", getRegisterErrorMessage(error))
     } finally {
-      setIsLoading(false);
+      isSubmittingRef.current = false
+      setIsLoading(false)
     }
-  };
+  }
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title=""
-      />
-
       <Content>
         <Title>Vamos começar?</Title>
         <Subtitle>Leva menos de 1 minuto.</Subtitle>
@@ -143,37 +129,15 @@ export const RegisterPresenterScreen = () => {
           <FieldContainer>
             <Label>Crie uma senha</Label>
 
-            <PasswordInputContainer>
-              <PasswordInput
-                placeholder="Digite sua senha"
-                value={password}
-                onChangeText={setPassword}
-                placeholderTextColor={`${theme.colors.black}99`}
-                secureTextEntry={!showPassword}
-                autoCapitalize="none"
-                autoCorrect={false}
-                autoComplete="new-password"
-                returnKeyType="done"
-                editable={!isLoading}
-                onSubmitEditing={handleRegister}
-              />
-
-              <Pressable
-                onPress={() => setShowPassword((current) => !current)}
-                hitSlop={10}
-                disabled={isLoading}
-                accessibilityRole="button"
-                accessibilityLabel={
-                  showPassword ? "Ocultar senha" : "Mostrar senha"
-                }
-              >
-                <Ionicons
-                  name={showPassword ? "eye-off-outline" : "eye-outline"}
-                  size={22}
-                  color={theme.colors.black}
-                />
-              </Pressable>
-            </PasswordInputContainer>
+            <PasswordField
+              placeholder="Digite sua senha"
+              value={password}
+              onChangeText={setPassword}
+              editable={!isLoading}
+              returnKeyType="done"
+              autoComplete="new-password"
+              onSubmitEditing={handleRegister}
+            />
           </FieldContainer>
         </Form>
 
@@ -187,5 +151,5 @@ export const RegisterPresenterScreen = () => {
         </ButtonContainer>
       </Content>
     </Container>
-  );
-};
+  )
+}

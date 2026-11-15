@@ -1,17 +1,17 @@
-import { ReactNode } from "react";
+import { ReactNode } from "react"
 
 import {
   Container,
   IconContainer,
   Label,
-} from "./SelectionCard.styles";
+} from "./SelectionCard.styles"
 
 type SelectionCardProps = {
-  label: string;
-  icon: ReactNode;
-  selected: boolean;
-  onPress: () => void;
-};
+  label: string
+  icon: ReactNode
+  selected: boolean
+  onPress: () => void
+}
 
 export const SelectionCard = ({
   label,
@@ -33,5 +33,5 @@ export const SelectionCard = ({
         {label}
       </Label>
     </Container>
-  );
+  )
 }

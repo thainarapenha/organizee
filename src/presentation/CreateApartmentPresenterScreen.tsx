@@ -1,10 +1,9 @@
-import { useState } from "react";
-import { Alert } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { useState } from "react"
+import { Alert } from "react-native"
+import { useNavigation } from "@react-navigation/native"
 
-import { HeaderComponent } from "@/components/Header/Header";
-import { Button } from "@/components/Button/Button";
-import { createApartmentUseCase } from "@/infrastructure/factories/authFactory";
+import { Button } from "@/components/Button/Button"
+import { createApartmentUseCase } from "@/infrastructure/factories/authFactory"
 
 import {
   Container,
@@ -17,56 +16,51 @@ import {
   Input,
   HelperText,
   ButtonContainer,
-} from "./CreateApartmentPresenterScreen.styles";
+} from "./CreateApartmentPresenterScreen.styles"
 
 export const CreateApartmentPresenterScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>()
 
-  const [name, setName] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [name, setName] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleCreateApartment = async () => {
-    const apartmentName = name.trim();
+    const apartmentName = name.trim()
 
     if (!apartmentName) {
-      Alert.alert("Atenção", "Informe o nome do apartamento.");
-      return;
+      Alert.alert("Atenção", "Informe o nome do apartamento.")
+      return
     }
 
     if (apartmentName.length > 100) {
       Alert.alert(
         "Atenção",
         "O nome deve possuir no máximo 100 caracteres.",
-      );
-      return;
+      )
+      return
     }
 
-    if (isSubmitting) return;
+    if (isSubmitting) return
 
     try {
-      setIsSubmitting(true);
+      setIsSubmitting(true)
 
-      await createApartmentUseCase.execute(apartmentName);
+      await createApartmentUseCase.execute(apartmentName)
 
-      navigation.replace("Dashboard");
+      navigation.replace("Dashboard")
     } catch (error) {
       const message = error instanceof Error
         ? error.message
-        : "Não foi possível criar o apartamento.";
+        : "Não foi possível criar o apartamento."
 
-      Alert.alert("Erro ao criar apartamento", message);
+      Alert.alert("Erro ao criar apartamento", message)
     } finally {
-      setIsSubmitting(false);
+      setIsSubmitting(false)
     }
-  };
+  }
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title=""
-      />
-
       <Content>
         <Title>Crie seu apartamento</Title>
 
@@ -105,5 +99,5 @@ export const CreateApartmentPresenterScreen = () => {
         </ButtonContainer>
       </Content>
     </Container>
-  );
-};
+  )
+}

@@ -18,20 +18,20 @@ import {
   CloseText,
   ConfirmButton,
   ConfirmText,
-} from "./DateRangeDropdown.styles";
+} from "./DateRangeDropdown.styles"
 
 type DateRangePickerProps = {
-  label: string;
-  placeholder?: string;
+  label: string
+  placeholder?: string
   value?: {
-    startDate: string;
-    endDate: string;
-  };
+    startDate: string
+    endDate: string
+  }
   onChange?: (range: {
-    startDate: string;
-    endDate: string;
-  }) => void;
-};
+    startDate: string
+    endDate: string
+  }) => void
+}
 
 export const DateRangePicker = ({
   label,
@@ -39,32 +39,32 @@ export const DateRangePicker = ({
   value,
   onChange,
 }: DateRangePickerProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false)
   const [selectedDate, setSelectedDate] = useState(
     value?.startDate ?? "",
-  );
+  )
 
   useEffect(() => {
     if (!isOpen) {
-      setSelectedDate(value?.startDate ?? "");
+      setSelectedDate(value?.startDate ?? "")
     }
-  }, [isOpen, value?.startDate]);
+  }, [isOpen, value?.startDate])
 
   function handleDayPress(day: { dateString: string }) {
-    setSelectedDate(day.dateString);
+    setSelectedDate(day.dateString)
   }
 
   function handleConfirm() {
     if (!selectedDate) {
-      return;
+      return
     }
 
     onChange?.({
       startDate: selectedDate,
       endDate: selectedDate,
-    });
+    })
 
-    setIsOpen(false);
+    setIsOpen(false)
   }
 
   const markedDates: Record<string, object> = selectedDate
@@ -75,7 +75,7 @@ export const DateRangePicker = ({
         selectedTextColor: theme.colors.black,
       },
     }
-    : {};
+    : {}
 
   return (
     <Container>
@@ -127,5 +127,5 @@ export const DateRangePicker = ({
         </ModalOverlay>
       </Modal>
     </Container>
-  );
+  )
 }

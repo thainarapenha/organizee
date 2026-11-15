@@ -5,15 +5,15 @@ import {
   Content,
   Title,
   Subtitle,
-} from "./RadioButton.styles";
+} from "./RadioButton.styles"
 
 type RadioButtonProps = {
-  title: string;
-  subtitle: string;
-  selected: boolean;
-  disabled?: boolean;
-  onPress: () => void;
-};
+  title: string
+  subtitle: string
+  selected: boolean
+  disabled?: boolean
+  onPress: () => void
+}
 
 export const RadioButton = ({
   title,
@@ -45,5 +45,5 @@ export const RadioButton = ({
         </Subtitle>
       </Content>
     </Container>
-  );
+  )
 }

@@ -1,14 +1,14 @@
 export type TaskOccurrenceStatus =
   | "pending"
   | "completed"
-  | "overdue";
+  | "overdue"
 
 export interface TaskOccurrence {
-  id: string;
-  taskId: string;
-  scheduledDate: string;
-  status: TaskOccurrenceStatus;
-  completedAt: string | null;
-  createdAt: string;
-  updatedAt: string;
+  id: string
+  taskId: string
+  scheduledDate: string
+  status: TaskOccurrenceStatus
+  completedAt: string | null
+  createdAt: string
+  updatedAt: string
 }
