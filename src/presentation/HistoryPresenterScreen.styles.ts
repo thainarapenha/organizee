@@ -22,16 +22,6 @@ export const TitleContainer = styled.View`
   justify-content: space-between;
 `;
 
-export const TitleTextContainer = styled.View`
-  flex: 1;
-`;
-
-export const Title = styled.Text`
-  font-size: ${({ theme }) => theme.font_size.xxl}px;
-  font-weight: 700;
-  color: ${({ theme }) => theme.colors.black};
-`;
-
 export const Subtitle = styled.Text`
   margin-top: 6px;
 
@@ -64,31 +54,6 @@ export const List = styled.ScrollView.attrs({
   margin-top: 28px;
 `;
 
-export const Section = styled.View`
-  width: 100%;
-  margin-bottom: 24px;
-`;
-
-export const SectionTitle = styled.Text`
-  margin-bottom: 12px;
-
-  font-size: ${({ theme }) => theme.font_size.md}px;
-  font-weight: 600;
-
-  color: ${({ theme }) => theme.colors.black};
-`;
-
-export const TaskList = styled.View`
-  gap: 10px;
-`;
-
-export const EmptyMessage = styled.Text`
-  font-size: ${({ theme }) => theme.font_size.sm}px;
-  color: ${({ theme }) => theme.colors.gray_500};
-  text-align: center;
-  padding: 20px 0;
-`;
-
 export const ErrorMessage = styled.Text`
   margin-top: 32px;
 
@@ -112,4 +77,11 @@ export const LoadMoreText = styled.Text`
   font-size: ${({ theme }) => theme.font_size.sm}px;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.black};
+`;
+
+export const LoadMoreError = styled.Text`
+  margin: 8px 0 12px;
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  color: ${({ theme }) => theme.colors.danger};
+  text-align: center;
 `;
