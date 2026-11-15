@@ -128,13 +128,13 @@ export const ActionButton = styled.TouchableOpacity<ActionButtonProps>`
   align-items: center;
   justify-content: center;
 
+  border-radius: ${({ theme }) => theme.radii.button}px;
+
   background-color: ${({ theme, variant }) =>
     variant === "edit"
       ? theme.colors.info
       : theme.colors.danger};
 
-  ${({ variant }) =>
-    variant === "edit" ? "border-top-left-radius: 12px; border-bottom-left-radius: 12px;" : ""}
 `;
 
 export const ActionText = styled.Text`

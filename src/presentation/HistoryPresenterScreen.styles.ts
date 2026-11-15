@@ -45,7 +45,7 @@ export const FilterButton = styled.TouchableOpacity`
 
   margin-left: 16px;
 
-  border-radius: 23px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
 
   align-items: center;
   justify-content: center;
@@ -103,7 +103,7 @@ export const LoadMoreButton = styled.TouchableOpacity`
 
   min-height: 44px;
   margin: 8px 0 24px;
-  border-radius: 10px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
 
   background-color: ${({ theme }) => theme.colors.primary};
 `;

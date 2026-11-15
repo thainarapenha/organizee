@@ -16,8 +16,8 @@ export const Container = styled.View`
 export const ScrollContainer = styled.ScrollView.attrs({
   showsVerticalScrollIndicator: false,
   contentContainerStyle: {
-    paddingTop: 56,
-    paddingBottom: 140,
+    paddingTop: 10,
+    paddingBottom: 10,
     paddingHorizontal: 20,
   },
 })`
@@ -75,7 +75,7 @@ export const Avatar = styled.View`
   align-items: center;
   justify-content: center;
   border-radius: 29px;
-  background-color: ${({ theme }) => theme.colors.primarySoft};
+  background-color: ${({ theme }) => theme.colors.primary};
 `;
 
 export const AvatarText = styled.Text`
@@ -184,7 +184,7 @@ export const MemberItem = styled.View`
   align-items: center;
   padding: 12px 0;
   border-bottom-width: 1px;
-  border-bottom-color: ${({ theme }) => theme.colors.track};
+  border-bottom-color: ${({ theme }) => theme.colors.gray_100};
 `;
 
 export const MemberAvatar = styled.View`
@@ -311,7 +311,7 @@ export const PasswordInputContainer = styled.View`
   min-height: 52px;
   padding-right: 12px;
   border-width: 1px;
-  border-color: ${({ theme }) => theme.colors.track};
+  border-color: ${({ theme }) => theme.colors.gray_100};
   border-radius: 10px;
   background-color: ${({ theme }) => theme.colors.background};
 `;
@@ -341,7 +341,7 @@ export const PasswordSubmitButton = styled.Pressable`
   justify-content: center;
   min-height: 48px;
   margin-top: 18px;
-  border-radius: 10px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
   background-color: ${({ theme }) => theme.colors.primary};
 `;
 
@@ -371,7 +371,7 @@ export const InviteButton = styled.Pressable`
   justify-content: center;
   gap: 8px;
   padding: 13px;
-  border-radius: 10px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
   background-color: ${({ theme }) => theme.colors.primary};
 `;
 
@@ -386,7 +386,7 @@ export const LogoutButton = styled.Pressable`
   align-items: center;
   gap: 12px;
   padding: 16px;
-  border-radius: 14px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
   background-color: ${({ theme }) => theme.colors.surface};
 `;
 
@@ -402,7 +402,7 @@ export const LeaveButton = styled.Pressable`
   gap: 12px;
   padding: 16px;
   margin-bottom: 8px;
-  border-radius: 14px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
   background-color: ${({ theme }) => theme.colors.surface};
 `;
 

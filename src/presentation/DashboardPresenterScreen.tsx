@@ -316,17 +316,13 @@ export const DashboardPresenterScreen = () => {
       </ScrollContainer>
 
       <BottomMenu
-        activeItem="inicio"
         onNavigate={(screen) => {
           switch (screen) {
-            case "inicio":
-              navigation.navigate("Dashboard");
-              break;
             case "historico":
               navigation.navigate("History");
               break;
-            case "notificacoes":
-              navigation.navigate("Notifications");
+            case "criarTarefa":
+              navigation.navigate("CreateTask");
               break;
             case "perfil":
               navigation.navigate("Profile");

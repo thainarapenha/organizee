@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
-import { HeaderComponent } from "@/components/Header/Header";
 import { Button } from "@/components/Button/Button";
 import { createApartmentUseCase } from "@/infrastructure/factories/authFactory";
 
@@ -62,11 +61,6 @@ export const CreateApartmentPresenterScreen = () => {
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title=""
-      />
-
       <Content>
         <Title>Crie seu apartamento</Title>
 

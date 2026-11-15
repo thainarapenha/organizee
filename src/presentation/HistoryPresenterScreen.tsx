@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
 import type { TaskHistoryItem } from "@/domain/entities/TaskHistory";
@@ -10,10 +9,8 @@ import { getApartmentMembersUseCase } from "@/infrastructure/factories/authFacto
 import { getTaskHistoryUseCase } from "@/infrastructure/factories/taskHistoryFactory";
 import { parseTaskDate, startOfDay, startOfWeek } from "@/utils/date";
 
-import { HeaderComponent } from "@/components/Header/Header";
 import { HistoryTaskItem } from "@/components/HistoryTaskItem/HistoryTaskItem";
 import { HistoryFilterModalPresenterScreen } from "./HistoryFilterModalPresenterScreen";
-import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
 import theme from "@/theme/lightTheme";
 
 import {
@@ -54,8 +51,6 @@ const getHistoryDate = (item: TaskHistoryItem): Date =>
   startOfDay(parseTaskDate(getDateOnly(item.scheduledDate)));
 
 export const HistoryPresenterScreen = () => {
-  const navigation = useNavigation<any>();
-
   const [filterVisible, setFilterVisible] = useState(false);
   const [filterValues, setFilterValues] = useState(emptyFilters);
   const [appliedFilters, setAppliedFilters] = useState(emptyFilters);
@@ -217,11 +212,6 @@ export const HistoryPresenterScreen = () => {
 
   return (
     <Container>
-      <HeaderComponent
-        title="Histórico"
-        onPress={() => navigation.goBack()}
-      />
-
       <HeaderContainer>
         <TitleContainer>
           <Subtitle>Veja o que já foi feito no apê.</Subtitle>
@@ -302,26 +292,6 @@ export const HistoryPresenterScreen = () => {
           </List>
         )}
       </Content>
-
-      <BottomMenu
-        activeItem="historico"
-        onNavigate={(screen) => {
-          switch (screen) {
-            case "inicio":
-              navigation.navigate("Dashboard");
-              break;
-            case "historico":
-              break;
-            case "notificacoes":
-              navigation.navigate("Notifications");
-              break;
-            case "perfil":
-              navigation.navigate("Profile");
-              break;
-          }
-        }}
-        onAddPress={() => navigation.navigate("CreateTask")}
-      />
 
       <HistoryFilterModalPresenterScreen
         visible={filterVisible}

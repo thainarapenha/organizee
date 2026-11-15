@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
@@ -15,6 +14,7 @@ import { RegisterPresenterScreen } from "@/presentation/RegisterPresenterScreen"
 import { LoginPresenterScreen } from "@/presentation/LoginPresenterScreen";
 import { HistoryPresenterScreen } from "@/presentation/HistoryPresenterScreen";
 import { ProfilePresenterScreen } from "@/presentation/ProfilePresenterScreen";
+import { HeaderComponent } from "@/components/Header/Header";
 
 import { getSessionUseCase, getMyApartmentUseCase, logoutUseCase } from "@/infrastructure/factories/authFactory";
 import { ApiError } from "@/infrastructure/api/api";
@@ -24,6 +24,51 @@ import theme from "@/theme/lightTheme";
 const Stack = createNativeStackNavigator();
 
 type InitialRoute = "Start" | "Dashboard" | "ApartmentSetup";
+
+type StackHeaderProps = {
+  navigation: any;
+  route: {
+    name: string;
+  };
+};
+
+const headerTitles: Record<string, string> = {
+  CreateTask: "Criar tarefa",
+  History: "Histórico",
+};
+
+const fallbackRoutes: Record<string, string | undefined> = {
+  Register: "Start",
+  Login: "Start",
+  ApartmentSetup: "Start",
+  CreateApartment: "ApartmentSetup",
+  JoinApartment: "ApartmentSetup",
+  CreateTask: "Dashboard",
+  History: "Dashboard",
+  Profile: "Dashboard",
+};
+
+const StackHeader = ({ navigation, route }: StackHeaderProps) => {
+  const handleBack = () => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+      return;
+    }
+
+    const fallbackRoute = fallbackRoutes[route.name];
+
+    if (fallbackRoute) {
+      navigation.navigate(fallbackRoute);
+    }
+  };
+
+  return (
+    <HeaderComponent
+      title={headerTitles[route.name] ?? ""}
+      onPress={handleBack}
+    />
+  );
+};
 
 export const StackRoutes = () => {
   const [initialRoute, setInitialRoute] = useState<InitialRoute | null>(null);
@@ -147,13 +192,15 @@ export const StackRoutes = () => {
       <Stack.Navigator
         initialRouteName={initialRoute}
         screenOptions={{
-          headerShown: false,
+          headerShown: true,
+          header: (props) => <StackHeader {...props} />,
           animation: "slide_from_right",
         }}
       >
         <Stack.Screen
           name="Start"
           component={StartPresenterScreen}
+          options={{ headerShown: false }}
         />
 
         <Stack.Screen
@@ -184,6 +231,7 @@ export const StackRoutes = () => {
         <Stack.Screen
           name="Dashboard"
           component={DashboardPresenterScreen}
+          options={{ headerShown: false }}
         />
 
         <Stack.Screen

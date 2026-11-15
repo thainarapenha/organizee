@@ -3,7 +3,6 @@ import { Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { HeaderComponent } from "@/components/Header/Header";
 import { Button } from "@/components/Button/Button";
 import { joinApartmentUseCase } from "@/infrastructure/factories/authFactory";
 
@@ -66,11 +65,6 @@ export const JoinApartmentPresenterScreen = () => {
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title=""
-      />
-
       <Content>
         <Title>Entre em um apartamento</Title>
 

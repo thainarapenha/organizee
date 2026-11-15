@@ -8,7 +8,6 @@ declare global {
       Dashboard: undefined;
       CreateTask: undefined;
       History: undefined;
-      Notifications: undefined;
       Profile: undefined;
     }
   }

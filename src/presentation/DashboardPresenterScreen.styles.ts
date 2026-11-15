@@ -38,8 +38,8 @@ export const Tabs = styled.View`
   flex-direction: row;
   margin-top: 16px;
   padding: 4px;
-  border-radius: 20px;
-  background-color: ${({ theme }) => theme.colors.track};
+  border-radius: ${({ theme }) => theme.radii.button}px;
+  background-color: ${({ theme }) => theme.colors.gray_100};
 `;
 
 export const TabButton = styled.Pressable<TabProps>`
@@ -49,7 +49,7 @@ export const TabButton = styled.Pressable<TabProps>`
   justify-content: center;
   gap: 8px;
   padding: 12px 0;
-  border-radius: 16px;
+  border-radius: ${({ theme }) => theme.radii.button}px;
   background-color: ${({ theme, isActive }) =>
     isActive ? theme.colors.surface : "transparent"};
 `;

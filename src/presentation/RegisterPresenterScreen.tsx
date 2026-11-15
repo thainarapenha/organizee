@@ -3,7 +3,6 @@ import { Alert, Pressable } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { HeaderComponent } from "@/components/Header/Header";
 import { Button } from "@/components/Button/Button";
 import {
   registerUseCase,
@@ -97,11 +96,6 @@ export const RegisterPresenterScreen = () => {
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title=""
-      />
-
       <Content>
         <Title>Vamos começar?</Title>
         <Subtitle>Leva menos de 1 minuto.</Subtitle>

@@ -3,11 +3,11 @@ import { Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { HeaderComponent } from "@/components/Header/Header";
 import { Dropdown } from "@/components/Dropdown/Dropdown";
 import { DateRangePicker } from "@/components/DateRangeDropdown/DateRangeDropdown";
 import { SelectionCard } from "@/components/SelectionCard/SelectionCard";
 import { Button } from "@/components/Button/Button";
+import { Toast } from "@/components/Toast/Toast";
 
 import { taskOptions } from "@/constants/taskOptions";
 import { recurrenceOptions } from "@/constants/recurrenceOptions";
@@ -37,6 +37,7 @@ export const CreateTaskPresenterScreen = () => {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccessToastVisible, setIsSuccessToastVisible] = useState(false);
 
   const handleRoomChange = (room: TaskRoom) => {
     setSelectedRoom(room);
@@ -50,7 +51,7 @@ export const CreateTaskPresenterScreen = () => {
     recurrenceIntervalWeeks !== "";
 
   const handleSubmit = async () => {
-    if (!isFormValid || isSubmitting) return;
+    if (!isFormValid || isSubmitting || isSuccessToastVisible) return;
 
     const recurrenceValue =
       recurrenceIntervalWeeks === "none"
@@ -70,17 +71,7 @@ export const CreateTaskPresenterScreen = () => {
       console.log("Enviando criação de tarefa:", payload);
 
       await createTaskUseCase.execute(payload);
-
-      Alert.alert(
-        "Sucesso",
-        "Tarefa cadastrada com sucesso.",
-        [
-          {
-            text: "OK",
-            onPress: () => navigation.goBack(),
-          },
-        ],
-      );
+      setIsSuccessToastVisible(true);
     } catch (error) {
       Alert.alert(
         "Erro",
@@ -95,11 +86,6 @@ export const CreateTaskPresenterScreen = () => {
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title="Criar tarefa"
-      />
-
       <FormScroll showsVerticalScrollIndicator={false}>
         <ContainerForm>
           <Label>1. Onde será feito?</Label>
@@ -189,9 +175,18 @@ export const CreateTaskPresenterScreen = () => {
           title={isSubmitting ? "Cadastrando..." : "Cadastrar tarefa"}
           variant="filled"
           onPress={handleSubmit}
-          disabled={!isFormValid || isSubmitting}
+          disabled={!isFormValid || isSubmitting || isSuccessToastVisible}
         />
       </ButtonContainer>
+
+      <Toast
+        visible={isSuccessToastVisible}
+        message="Tarefa criada com sucesso."
+        onHide={() => {
+          setIsSuccessToastVisible(false);
+          navigation.goBack();
+        }}
+      />
     </Container>
   );
 };

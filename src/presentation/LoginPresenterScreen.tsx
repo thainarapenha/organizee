@@ -3,7 +3,6 @@ import { Alert, Pressable } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { HeaderComponent } from "@/components/Header/Header";
 import { Button } from "@/components/Button/Button";
 import { loginUseCase, getMyApartmentUseCase } from "@/infrastructure/factories/authFactory";
 import { ApiError } from "@/infrastructure/api/api";
@@ -75,11 +74,6 @@ export const LoginPresenterScreen = () => {
 
   return (
     <Container>
-      <HeaderComponent
-        onPress={() => navigation.goBack()}
-        title=""
-      />
-
       <Content>
         <Title>Bem-vindo de volta!</Title>
         <Subtitle>Entre na sua conta para continuar.</Subtitle>

@@ -4,7 +4,6 @@ import * as Clipboard from "expo-clipboard";
 import { useNavigation } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
 import { ApiError } from "@/infrastructure/api/api";
 import type { Apartment, ApartmentMember } from "@/domain/entities/Apartment";
 import type { User } from "@/domain/entities/User";
@@ -536,7 +535,7 @@ export const ProfilePresenterScreen = () => {
                       <Ionicons
                         name="people-outline"
                         size={22}
-                        color={theme.colors.secondary}
+                        color={theme.colors.success}
                       />
                     </OptionIcon>
 
@@ -625,7 +624,7 @@ export const ProfilePresenterScreen = () => {
                         <Ionicons
                           name="person-add-outline"
                           size={22}
-                          color={theme.colors.secondary}
+                          color={theme.colors.success}
                         />
                       </OptionIcon>
 
@@ -668,7 +667,7 @@ export const ProfilePresenterScreen = () => {
               <Ionicons
                 name="lock-closed-outline"
                 size={22}
-                color={theme.colors.secondary}
+                color={theme.colors.success}
               />
             </OptionIcon>
 
@@ -690,7 +689,7 @@ export const ProfilePresenterScreen = () => {
         </Section>
 
         <Section>
-          <SectionTitle>CONFIGURAÇÕES</SectionTitle>
+          <SectionTitle>SAIR</SectionTitle>
 
           {apartment && (
             <LeaveButton
@@ -893,26 +892,6 @@ export const ProfilePresenterScreen = () => {
         </InviteModalOverlay>
       </Modal>
 
-      <BottomMenu
-        activeItem="perfil"
-        onNavigate={(screen) => {
-          switch (screen) {
-            case "inicio":
-              navigation.navigate("Dashboard");
-              break;
-            case "historico":
-              navigation.navigate("History");
-              break;
-            case "notificacoes":
-              navigation.navigate("Notifications");
-              break;
-            case "perfil":
-              navigation.navigate("Profile");
-              break;
-          }
-        }}
-        onAddPress={() => navigation.navigate("CreateTask")}
-      />
     </Container>
   );
 };
