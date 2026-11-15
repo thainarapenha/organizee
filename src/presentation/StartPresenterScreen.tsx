@@ -2,6 +2,8 @@ import { useNavigation } from "@react-navigation/native"
 
 import { Button } from "@/components/Button/Button"
 
+import BannerImg from "@/assets/png/banner.jpeg"
+
 import {
   Container,
   Banner,
@@ -17,17 +19,17 @@ export const StartPresenterScreen = () => {
   return (
     <Container>
       <Banner
-        source={require("@/assets/png/banner.png")}
+        source={BannerImg}
         resizeMode="cover"
       />
 
       <Content>
         <Title>
-          Vamuus organizar esse apê?
+          Uma casa organizada começa aqui!
         </Title>
 
         <Subtitle>
-          Tarefas claras, menos estresse no dia a dia.
+          Divida as tarefas, organize a rotina e mantenha tudo em ordem.
         </Subtitle>
 
         <ButtonsContainer>
