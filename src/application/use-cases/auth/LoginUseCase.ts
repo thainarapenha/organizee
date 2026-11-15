@@ -1,5 +1,5 @@
-import type { AuthRepository, LoginData } from "@/domain/repositories/AuthRepository";
-import type { SessionRepository } from "@/domain/repositories/SessionRepository";
+import type { AuthRepository, LoginData } from "@/domain/repositories/AuthRepository"
+import type { SessionRepository } from "@/domain/repositories/SessionRepository"
 
 export class LoginUseCase {
   constructor(
@@ -8,8 +8,8 @@ export class LoginUseCase {
   ) { }
 
   async execute(data: LoginData): Promise<void> {
-    const token = await this.authRepository.login(data);
+    const token = await this.authRepository.login(data)
 
-    await this.sessionRepository.saveToken(token);
+    await this.sessionRepository.saveToken(token)
   }
 }

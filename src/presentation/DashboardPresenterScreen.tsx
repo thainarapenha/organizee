@@ -1,24 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert } from "react-native";
-import { useFocusEffect, useNavigation } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
+import { useCallback, useEffect, useRef, useState } from "react"
+import { ActivityIndicator, Alert } from "react-native"
+import { useFocusEffect, useNavigation } from "@react-navigation/native"
+import { Ionicons } from "@expo/vector-icons"
 
-import type { Task } from "@/domain/entities/Task";
-import type { DashboardTask } from "@/types/tasks";
+import type { Task } from "@/domain/entities/Task"
+import type { DashboardTask } from "@/types/tasks"
 
 import {
   getTasksUseCase,
   updateTaskOccurrenceUseCase,
   deleteTaskUseCase,
-} from "@/infrastructure/factories/taskFactory";
+} from "@/infrastructure/factories/taskFactory"
 
-import { getDashboardTasks } from "@/utils/dashboardTasks";
-import { startOfDay } from "@/utils/date";
-import { toTaskItemData } from "@/utils/taskPresentation";
+import { getDashboardTasks } from "@/utils/dashboardTasks"
+import { startOfDay } from "@/utils/date"
+import { toTaskItemData } from "@/utils/taskPresentation"
 
-import { TaskItem } from "@/components/TaskItem/TaskItem";
-import { WeekCalendar } from "@/components/WeekCalendar/WeekCalendar";
-import { BottomMenu } from "@/components/BottomMenu/BottomMenu";
+import { TaskItem } from "@/components/TaskItem/TaskItem"
+import { WeekCalendar } from "@/components/WeekCalendar/WeekCalendar"
+import { BottomMenu } from "@/components/BottomMenu/BottomMenu"
 
 import {
   Container,
@@ -32,105 +32,105 @@ import {
   SectionHeader,
   SectionLabel,
   EmptyText,
-} from "./DashboardPresenterScreen.styles";
-import theme from "@/theme/lightTheme";
+} from "./DashboardPresenterScreen.styles"
+import theme from "@/theme/lightTheme"
 
-type TabKey = "pending" | "done";
+type TabKey = "pending" | "done"
 
 export const DashboardPresenterScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>()
 
   const [currentDate, setCurrentDate] = useState(() =>
     startOfDay(new Date())
-  );
-  const [tab, setTab] = useState<TabKey>("pending");
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [updatingOccurrenceIds, setUpdatingOccurrenceIds] = useState<string[]>([]);
-  const [deletingTaskIds, setDeletingTaskIds] = useState<string[]>([]);
-  const [loadError, setLoadError] = useState(false);
-  const updatingOccurrenceIdsRef = useRef(new Set<string>());
-  const tasksRequestIdRef = useRef(0);
+  )
+  const [tab, setTab] = useState<TabKey>("pending")
+  const [tasks, setTasks] = useState<Task[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [updatingOccurrenceIds, setUpdatingOccurrenceIds] = useState<string[]>([])
+  const [deletingTaskIds, setDeletingTaskIds] = useState<string[]>([])
+  const [loadError, setLoadError] = useState(false)
+  const updatingOccurrenceIdsRef = useRef(new Set<string>())
+  const tasksRequestIdRef = useRef(0)
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentDate(startOfDay(new Date()));
-    }, 60_000);
+      setCurrentDate(startOfDay(new Date()))
+    }, 60_000)
 
-    return () => clearInterval(interval);
-  }, []);
+    return () => clearInterval(interval)
+  }, [])
 
   const loadTasks = useCallback(async () => {
-    const requestId = tasksRequestIdRef.current + 1;
-    tasksRequestIdRef.current = requestId;
+    const requestId = tasksRequestIdRef.current + 1
+    tasksRequestIdRef.current = requestId
 
     try {
-      setIsLoading(true);
-      setLoadError(false);
+      setIsLoading(true)
+      setLoadError(false)
 
-      const response = await getTasksUseCase.execute();
+      const response = await getTasksUseCase.execute()
 
       if (requestId !== tasksRequestIdRef.current) {
-        return;
+        return
       }
 
-      setTasks(response);
+      setTasks(response)
     } catch {
       if (requestId === tasksRequestIdRef.current) {
-        setLoadError(true);
+        setLoadError(true)
       }
     } finally {
       if (requestId === tasksRequestIdRef.current) {
-        setIsLoading(false);
+        setIsLoading(false)
       }
     }
-  }, []);
+  }, [])
 
   useFocusEffect(
     useCallback(() => {
-      loadTasks();
+      loadTasks()
 
       return () => {
-        tasksRequestIdRef.current += 1;
-      };
+        tasksRequestIdRef.current += 1
+      }
     }, [loadTasks])
-  );
+  )
 
   const { pendingTasks, doneTasks } = getDashboardTasks(
     tasks,
     currentDate,
-  );
+  )
 
-  const displayedTasks = tab === "pending" ? pendingTasks : doneTasks;
+  const displayedTasks = tab === "pending" ? pendingTasks : doneTasks
 
-  const pendingCount = pendingTasks.length;
-  const doneCount = doneTasks.length;
+  const pendingCount = pendingTasks.length
+  const doneCount = doneTasks.length
 
   const handleToggle = async (occurrence: DashboardTask) => {
     // The ref closes the gap between two quick presses and the next render.
     if (updatingOccurrenceIdsRef.current.has(occurrence.id)) {
-      return;
+      return
     }
 
     const newStatus =
-      occurrence.status === "completed" ? "pending" : "completed";
+      occurrence.status === "completed" ? "pending" : "completed"
 
     try {
-      updatingOccurrenceIdsRef.current.add(occurrence.id);
+      updatingOccurrenceIdsRef.current.add(occurrence.id)
       setUpdatingOccurrenceIds((current) => [
         ...current,
         occurrence.id,
-      ]);
+      ])
 
       await updateTaskOccurrenceUseCase.execute(
         occurrence.id,
         newStatus
-      );
+      )
 
       setTasks((current) =>
         current.map((task) => {
           if (task.id !== occurrence.taskId) {
-            return task;
+            return task
           }
 
           return {
@@ -148,49 +148,49 @@ export const DashboardPresenterScreen = () => {
                 }
                 : item
             ),
-          };
+          }
         })
-      );
+      )
     } catch {
       Alert.alert(
         "Erro",
         "Não foi possível atualizar o status da tarefa."
-      );
+      )
     } finally {
-      updatingOccurrenceIdsRef.current.delete(occurrence.id);
+      updatingOccurrenceIdsRef.current.delete(occurrence.id)
       setUpdatingOccurrenceIds((current) =>
         current.filter((id) => id !== occurrence.id)
-      );
+      )
     }
-  };
+  }
 
   const executeDelete = async (occurrence: DashboardTask) => {
     if (deletingTaskIds.includes(occurrence.taskId)) {
-      return;
+      return
     }
 
     try {
       setDeletingTaskIds((current) => [
         ...current,
         occurrence.taskId,
-      ]);
+      ])
 
-      await deleteTaskUseCase.execute(occurrence.taskId);
+      await deleteTaskUseCase.execute(occurrence.taskId)
 
       setTasks((current) =>
         current.filter((task) => task.id !== occurrence.taskId),
-      );
+      )
     } catch {
       Alert.alert(
         "Erro",
         "Não foi possível excluir a tarefa. Tente novamente.",
-      );
+      )
     } finally {
       setDeletingTaskIds((current) =>
         current.filter((id) => id !== occurrence.taskId),
-      );
+      )
     }
-  };
+  }
 
   const handleDelete = (occurrence: DashboardTask) => {
     if (occurrence.isRecurring) {
@@ -208,9 +208,9 @@ export const DashboardPresenterScreen = () => {
             onPress: () => executeDelete(occurrence),
           },
         ],
-      );
+      )
 
-      return;
+      return
     }
 
     Alert.alert(
@@ -227,18 +227,18 @@ export const DashboardPresenterScreen = () => {
           onPress: () => executeDelete(occurrence),
         },
       ],
-    );
-  };
+    )
+  }
 
   const renderSectionTitle = () => {
-    if (tab === "done") return "CONCLUÍDAS";
+    if (tab === "done") return "CONCLUÍDAS"
 
-    return "TAREFAS PENDENTES";
-  };
+    return "TAREFAS PENDENTES"
+  }
 
   const monthName = currentDate
     .toLocaleDateString("pt-BR", { month: "long" })
-    .replace(/^./, (letter) => letter.toUpperCase());
+    .replace(/^./, (letter) => letter.toUpperCase())
 
   return (
     <Container>
@@ -299,7 +299,7 @@ export const DashboardPresenterScreen = () => {
                   Alert.alert(
                     "Editar tarefa",
                     "A edição será implementada na próxima etapa."
-                  );
+                  )
                 } : undefined}
                 onDelete={tab !== "done" ? () => handleDelete(task) : undefined}
                 readOnly={tab === "done"}
@@ -319,18 +319,18 @@ export const DashboardPresenterScreen = () => {
         onNavigate={(screen) => {
           switch (screen) {
             case "historico":
-              navigation.navigate("History");
-              break;
+              navigation.navigate("History")
+              break
             case "criarTarefa":
-              navigation.navigate("CreateTask");
-              break;
+              navigation.navigate("CreateTask")
+              break
             case "perfil":
-              navigation.navigate("Profile");
-              break;
+              navigation.navigate("Profile")
+              break
           }
         }}
         onAddPress={() => navigation.navigate("CreateTask")}
       />
     </Container>
-  );
-};
+  )
+}

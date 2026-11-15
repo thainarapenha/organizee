@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { Ionicons } from "@expo/vector-icons";
-import { Swipeable } from "react-native-gesture-handler";
+import { useState } from "react"
+import { Ionicons } from "@expo/vector-icons"
+import { Swipeable } from "react-native-gesture-handler"
 
-import type { TaskItemData } from "@/types/tasks";
-import theme from "@/theme/lightTheme";
+import type { TaskItemData } from "@/types/tasks"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -17,15 +17,15 @@ import {
   ActionsContainer,
   ActionButton,
   ActionText,
-} from "./TaskItem.styles";
+} from "./TaskItem.styles"
 
 interface TaskItemProps {
-  task: TaskItemData;
-  onToggle?: () => void;
-  onEdit?: () => void;
-  onDelete?: () => void;
-  readOnly?: boolean;
-  isUpdating?: boolean;
+  task: TaskItemData
+  onToggle?: () => void
+  onEdit?: () => void
+  onDelete?: () => void
+  readOnly?: boolean
+  isUpdating?: boolean
 }
 
 export const TaskItem = ({
@@ -36,38 +36,38 @@ export const TaskItem = ({
   readOnly = false,
   isUpdating = false,
 }: TaskItemProps) => {
-  const isReadOnly = readOnly || task.status === "concluido";
-  const hasActions = !isReadOnly && Boolean(onEdit || onDelete);
+  const isReadOnly = readOnly || task.status === "concluido"
+  const hasActions = !isReadOnly && Boolean(onEdit || onDelete)
   const [localCompleted, setLocalCompleted] = useState(
     task.status === "concluido"
-  );
+  )
 
   const completed = onToggle
     ? task.status === "concluido"
-    : localCompleted;
+    : localCompleted
 
   const handleToggle = () => {
     if (isUpdating) {
-      return;
+      return
     }
 
     if (!onToggle && isReadOnly) {
-      return;
+      return
     }
 
     if (onToggle) {
-      onToggle();
-      return;
+      onToggle()
+      return
     }
 
-    setLocalCompleted((current) => !current);
-  };
+    setLocalCompleted((current) => !current)
+  }
 
   const currentStatus = completed
     ? "concluido"
     : task.status === "concluido"
       ? "pendente"
-      : task.status;
+      : task.status
 
   const renderRightActions = () => (
     <ActionsContainer>
@@ -99,7 +99,7 @@ export const TaskItem = ({
         </ActionButton>
       )}
     </ActionsContainer>
-  );
+  )
 
   return (
     <Swipeable
@@ -144,5 +144,5 @@ export const TaskItem = ({
         </Checkbox>
       </Container>
     </Swipeable>
-  );
-};
+  )
+}

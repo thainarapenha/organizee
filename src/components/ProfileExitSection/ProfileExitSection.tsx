@@ -1,6 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons"
 
-import theme from "@/theme/lightTheme";
+import theme from "@/theme/lightTheme"
 import {
   LeaveButton,
   LeaveText,
@@ -8,14 +8,14 @@ import {
   LogoutText,
   Section,
   SectionTitle,
-} from "./ProfileExitSection.styles";
+} from "./ProfileExitSection.styles"
 
 interface ProfileExitSectionProps {
-  hasApartment: boolean;
-  isActionInProgress: boolean;
-  isLeavingApartment: boolean;
-  onLeaveApartment: () => void;
-  onLogout: () => void;
+  hasApartment: boolean
+  isActionInProgress: boolean
+  isLeavingApartment: boolean
+  onLeaveApartment: () => void
+  onLogout: () => void
 }
 
 export const ProfileExitSection = ({
@@ -40,4 +40,4 @@ export const ProfileExitSection = ({
       <LogoutText>Sair da conta</LogoutText>
     </LogoutButton>
   </Section>
-);
+)

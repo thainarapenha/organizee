@@ -1,4 +1,4 @@
-import type { UserRepository } from "@/domain/repositories/UserRepository";
+import type { UserRepository } from "@/domain/repositories/UserRepository"
 
 export class ChangePasswordUseCase {
   constructor(
@@ -12,6 +12,6 @@ export class ChangePasswordUseCase {
     await this.userRepository.changePassword(
       currentPassword,
       newPassword,
-    );
+    )
   }
 }

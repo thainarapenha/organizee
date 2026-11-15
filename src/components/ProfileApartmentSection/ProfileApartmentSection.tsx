@@ -1,8 +1,8 @@
-import { ActivityIndicator } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { ActivityIndicator } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
 
-import type { Apartment, ApartmentMember } from "@/domain/entities/Apartment";
-import theme from "@/theme/lightTheme";
+import type { Apartment, ApartmentMember } from "@/domain/entities/Apartment"
+import theme from "@/theme/lightTheme"
 
 import {
   ApartmentName,
@@ -26,19 +26,19 @@ import {
   Section,
   SectionTitle,
   StateText,
-} from "./ProfileApartmentSection.styles";
+} from "./ProfileApartmentSection.styles"
 
 interface ProfileApartmentSectionProps {
-  apartment: Apartment | null;
-  members: ApartmentMember[];
-  showMembers: boolean;
-  isGeneratingInvite: boolean;
-  memberAction: string | null;
-  isActionInProgress: boolean;
-  onToggleMembers: () => void;
-  onGenerateInvite: () => void;
-  onRemoveMember: (member: ApartmentMember) => void;
-  onTransferAdmin: (member: ApartmentMember) => void;
+  apartment: Apartment | null
+  members: ApartmentMember[]
+  showMembers: boolean
+  isGeneratingInvite: boolean
+  memberAction: string | null
+  isActionInProgress: boolean
+  onToggleMembers: () => void
+  onGenerateInvite: () => void
+  onRemoveMember: (member: ApartmentMember) => void
+  onTransferAdmin: (member: ApartmentMember) => void
 }
 
 const getInitials = (name: string) =>
@@ -47,7 +47,7 @@ const getInitials = (name: string) =>
     .map((part) => part[0])
     .slice(0, 2)
     .join("")
-    .toUpperCase();
+    .toUpperCase()
 
 export const ProfileApartmentSection = ({
   apartment,
@@ -61,7 +61,7 @@ export const ProfileApartmentSection = ({
   onRemoveMember,
   onTransferAdmin,
 }: ProfileApartmentSectionProps) => {
-  const isAdmin = apartment?.role === "admin";
+  const isAdmin = apartment?.role === "admin"
 
   return (
     <Section>
@@ -93,9 +93,9 @@ export const ProfileApartmentSection = ({
                 <StateText>Nenhum membro encontrado.</StateText>
               ) : (
                 members.map((member) => {
-                  const memberIsAdmin = member.role === "admin";
-                  const isRemoving = memberAction === `remove:${member.id}`;
-                  const isTransferring = memberAction === `transfer:${member.id}`;
+                  const memberIsAdmin = member.role === "admin"
+                  const isRemoving = memberAction === `remove:${member.id}`
+                  const isTransferring = memberAction === `transfer:${member.id}`
 
                   return (
                     <MemberItem key={member.id}>
@@ -131,7 +131,7 @@ export const ProfileApartmentSection = ({
                         </MemberRole>
                       )}
                     </MemberItem>
-                  );
+                  )
                 })
               )}
             </MembersContainer>
@@ -159,5 +159,5 @@ export const ProfileApartmentSection = ({
         <StateText>Você ainda não participa de um apartamento.</StateText>
       )}
     </Section>
-  );
-};
+  )
+}

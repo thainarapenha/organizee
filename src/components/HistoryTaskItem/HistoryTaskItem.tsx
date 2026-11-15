@@ -1,9 +1,9 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons"
 
-import type { TaskHistoryItem } from "@/domain/entities/TaskHistory";
-import { formatDate as formatDateOnly } from "@/utils/formatDate";
-import { ROOM_ICONS } from "@/utils/taskPresentation";
-import theme from "@/theme/lightTheme";
+import type { TaskHistoryItem } from "@/domain/entities/TaskHistory"
+import { formatDate as formatDateOnly } from "@/utils/formatDate"
+import { ROOM_ICONS } from "@/utils/taskPresentation"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -15,19 +15,19 @@ import {
   StatusContainer,
   Status,
   Responsible,
-} from "./HistoryTaskItem.styles";
+} from "./HistoryTaskItem.styles"
 
 interface HistoryTaskItemProps {
-  task: TaskHistoryItem;
+  task: TaskHistoryItem
 }
 
 const formatScheduledDate = (value: string | null) =>
   value
     ? formatDateOnly(/^\d{4}-\d{2}-\d{2}/.exec(value)?.[0] ?? value)
-    : "Data não informada";
+    : "Data não informada"
 
 export const HistoryTaskItem = ({ task }: HistoryTaskItemProps) => {
-  const responsibleName = task.responsible.name ?? "Não informado";
+  const responsibleName = task.responsible.name ?? "Não informado"
 
   return (
     <Container>
@@ -52,5 +52,5 @@ export const HistoryTaskItem = ({ task }: HistoryTaskItemProps) => {
         </StatusContainer>
       </Content>
     </Container>
-  );
-};
+  )
+}

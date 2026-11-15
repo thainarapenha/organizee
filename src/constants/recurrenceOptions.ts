@@ -19,4 +19,4 @@ export const recurrenceOptions = [
     label: "A cada 4 semanas",
     value: "4"
   },
-];
+]

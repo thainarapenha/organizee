@@ -52,6 +52,6 @@ const theme = {
   radii: {
     button: 10,
   },
-};
+}
 
 export default theme;

@@ -1,4 +1,4 @@
-import type { SessionRepository } from "@/domain/repositories/SessionRepository";
+import type { SessionRepository } from "@/domain/repositories/SessionRepository"
 
 export class LogoutUseCase {
   constructor(
@@ -6,6 +6,6 @@ export class LogoutUseCase {
   ) { }
 
   async execute(): Promise<void> {
-    await this.sessionRepository.clearToken();
+    await this.sessionRepository.clearToken()
   }
 }

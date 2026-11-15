@@ -1,5 +1,5 @@
-import type { Task } from "@/domain/entities/Task";
-import type { TaskRepository } from "@/domain/repositories/TaskRepository";
+import type { Task } from "@/domain/entities/Task"
+import type { TaskRepository } from "@/domain/repositories/TaskRepository"
 
 export class GetTasksUseCase {
   constructor(
@@ -7,6 +7,6 @@ export class GetTasksUseCase {
   ) { }
 
   async execute(): Promise<Task[]> {
-    return this.taskRepository.getAll();
+    return this.taskRepository.getAll()
   }
 }

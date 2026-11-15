@@ -1,4 +1,4 @@
-import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository";
+import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository"
 
 export class RemoveApartmentMemberUseCase {
   constructor(
@@ -6,6 +6,6 @@ export class RemoveApartmentMemberUseCase {
   ) { }
 
   async execute(memberId: string): Promise<void> {
-    await this.apartmentRepository.removeMember(memberId);
+    await this.apartmentRepository.removeMember(memberId)
   }
 }

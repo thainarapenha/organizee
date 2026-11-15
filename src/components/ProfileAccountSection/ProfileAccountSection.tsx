@@ -1,5 +1,5 @@
-import type { Apartment } from "@/domain/entities/Apartment";
-import type { User } from "@/domain/entities/User";
+import type { Apartment } from "@/domain/entities/Apartment"
+import type { User } from "@/domain/entities/User"
 
 import {
   Avatar,
@@ -12,11 +12,11 @@ import {
   UserEmail,
   UserInfo,
   UserName,
-} from "./ProfileAccountSection.styles";
+} from "./ProfileAccountSection.styles"
 
 interface ProfileAccountSectionProps {
-  user: User;
-  apartment: Apartment | null;
+  user: User
+  apartment: Apartment | null
 }
 
 const getInitials = (name: string) =>
@@ -25,13 +25,13 @@ const getInitials = (name: string) =>
     .map((part) => part[0])
     .slice(0, 2)
     .join("")
-    .toUpperCase();
+    .toUpperCase()
 
 export const ProfileAccountSection = ({
   user,
   apartment,
 }: ProfileAccountSectionProps) => {
-  const isAdmin = apartment?.role === "admin";
+  const isAdmin = apartment?.role === "admin"
 
   return (
     <Section>
@@ -53,5 +53,5 @@ export const ProfileAccountSection = ({
         </UserInfo>
       </UserCard>
     </Section>
-  );
-};
+  )
+}

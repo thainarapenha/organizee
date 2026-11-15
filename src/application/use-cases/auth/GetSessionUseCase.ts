@@ -1,4 +1,4 @@
-import type { SessionRepository } from "@/domain/repositories/SessionRepository";
+import type { SessionRepository } from "@/domain/repositories/SessionRepository"
 
 export class GetSessionUseCase {
   constructor(
@@ -6,6 +6,6 @@ export class GetSessionUseCase {
   ) { }
 
   async execute(): Promise<string | null> {
-    return this.sessionRepository.getToken();
+    return this.sessionRepository.getToken()
   }
 }

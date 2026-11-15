@@ -1,17 +1,17 @@
-import { api } from "@/infrastructure/api/api";
-import type { User } from "@/domain/entities/User";
+import { api } from "@/infrastructure/api/api"
+import type { User } from "@/domain/entities/User"
 import type {
   AuthRepository,
   LoginData,
   RegisterData,
-} from "@/domain/repositories/AuthRepository";
+} from "@/domain/repositories/AuthRepository"
 
 interface RegisterResponse {
-  user: User;
+  user: User
 }
 
 interface LoginResponse {
-  token: string;
+  token: string
 }
 
 export class AuthRepositoryImpl implements AuthRepository {
@@ -20,9 +20,9 @@ export class AuthRepositoryImpl implements AuthRepository {
       "/auth/register",
       data,
       { authenticated: false },
-    );
+    )
 
-    return response.user;
+    return response.user
   }
 
   async login(data: LoginData): Promise<string> {
@@ -30,8 +30,8 @@ export class AuthRepositoryImpl implements AuthRepository {
       "/auth/login",
       data,
       { authenticated: false },
-    );
+    )
 
-    return response.token;
+    return response.token
   }
 }

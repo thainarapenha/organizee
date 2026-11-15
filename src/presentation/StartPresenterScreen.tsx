@@ -1,6 +1,6 @@
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native"
 
-import { Button } from "@/components/Button/Button";
+import { Button } from "@/components/Button/Button"
 
 import {
   Container,
@@ -9,10 +9,10 @@ import {
   Title,
   Subtitle,
   ButtonsContainer,
-} from "./StartPresenterScreen.styles";
+} from "./StartPresenterScreen.styles"
 
 export const StartPresenterScreen = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation()
 
   return (
     <Container>
@@ -45,5 +45,5 @@ export const StartPresenterScreen = () => {
         </ButtonsContainer>
       </Content>
     </Container>
-  );
+  )
 }

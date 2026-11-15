@@ -1,4 +1,4 @@
-import type { DropdownOption } from "@/components/Dropdown/Dropdown";
+import type { DropdownOption } from "@/components/Dropdown/Dropdown"
 
 export const taskOptions: Record<string, DropdownOption[]> = {
   kitchen: [
@@ -65,4 +65,4 @@ export const taskOptions: Record<string, DropdownOption[]> = {
     { label: "Lavar as toalhas", value: "Lavar as toalhas" },
     { label: "Limpar os azulejos", value: "Limpar os azulejos" },
   ],
-};
+}

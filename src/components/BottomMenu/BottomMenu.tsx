@@ -1,18 +1,18 @@
-import { Ionicons } from "@expo/vector-icons";
-import theme from "@/theme/lightTheme";
+import { Ionicons } from "@expo/vector-icons"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
   MenuItem,
   MenuLabel,
-} from "./BottomMenu.styles";
+} from "./BottomMenu.styles"
 
 interface BottomMenuProps {
-  activeItem?: "historico" | "criarTarefa" | "perfil";
+  activeItem?: "historico" | "criarTarefa" | "perfil"
   onNavigate?: (
     screen: "historico" | "criarTarefa" | "perfil"
-  ) => void;
-  onAddPress?: () => void;
+  ) => void
+  onAddPress?: () => void
 }
 
 export const BottomMenu = ({ activeItem, onNavigate }: BottomMenuProps) => {
@@ -66,5 +66,5 @@ export const BottomMenu = ({ activeItem, onNavigate }: BottomMenuProps) => {
         </MenuLabel>
       </MenuItem>
     </Container>
-  );
-};
+  )
+}

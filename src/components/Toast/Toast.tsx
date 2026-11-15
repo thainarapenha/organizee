@@ -1,18 +1,18 @@
-import { useEffect } from "react";
-import { Ionicons } from "@expo/vector-icons";
+import { useEffect } from "react"
+import { Ionicons } from "@expo/vector-icons"
 
-import theme from "@/theme/lightTheme";
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
   Message,
-} from "./Toast.styles";
+} from "./Toast.styles"
 
 interface ToastProps {
-  visible: boolean;
-  message: string;
-  duration?: number;
-  onHide: () => void;
+  visible: boolean
+  message: string
+  duration?: number
+  onHide: () => void
 }
 
 export const Toast = ({
@@ -23,16 +23,16 @@ export const Toast = ({
 }: ToastProps) => {
   useEffect(() => {
     if (!visible) {
-      return;
+      return
     }
 
-    const timeoutId = setTimeout(onHide, duration);
+    const timeoutId = setTimeout(onHide, duration)
 
-    return () => clearTimeout(timeoutId);
-  }, [duration, onHide, visible]);
+    return () => clearTimeout(timeoutId)
+  }, [duration, onHide, visible])
 
   if (!visible) {
-    return null;
+    return null
   }
 
   return (
@@ -44,5 +44,5 @@ export const Toast = ({
       />
       <Message>{message}</Message>
     </Container>
-  );
-};
+  )
+}

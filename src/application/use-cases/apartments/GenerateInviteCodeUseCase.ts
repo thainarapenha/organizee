@@ -1,4 +1,4 @@
-import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository";
+import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository"
 
 export class GenerateInviteCodeUseCase {
   constructor(
@@ -6,6 +6,6 @@ export class GenerateInviteCodeUseCase {
   ) { }
 
   async execute(): Promise<string> {
-    return this.apartmentRepository.generateInviteCode();
+    return this.apartmentRepository.generateInviteCode()
   }
 }

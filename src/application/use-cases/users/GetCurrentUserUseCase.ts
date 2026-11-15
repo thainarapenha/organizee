@@ -1,5 +1,5 @@
-import type { User } from "@/domain/entities/User";
-import type { UserRepository } from "@/domain/repositories/UserRepository";
+import type { User } from "@/domain/entities/User"
+import type { UserRepository } from "@/domain/repositories/UserRepository"
 
 export class GetCurrentUserUseCase {
   constructor(
@@ -7,6 +7,6 @@ export class GetCurrentUserUseCase {
   ) { }
 
   async execute(): Promise<User> {
-    return this.userRepository.getCurrentUser();
+    return this.userRepository.getCurrentUser()
   }
 }

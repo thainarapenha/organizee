@@ -1,4 +1,4 @@
-import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository";
+import type { ApartmentRepository } from "@/domain/repositories/ApartmentRepository"
 
 export class LeaveApartmentUseCase {
   constructor(
@@ -6,6 +6,6 @@ export class LeaveApartmentUseCase {
   ) { }
 
   async execute(): Promise<void> {
-    await this.apartmentRepository.leaveApartment();
+    await this.apartmentRepository.leaveApartment()
   }
 }

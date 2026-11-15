@@ -1,8 +1,8 @@
-import { Modal } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Modal } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
 
-import theme from "@/theme/lightTheme";
-import type { PasswordErrors } from "@/utils/password";
+import theme from "@/theme/lightTheme"
+import type { PasswordErrors } from "@/utils/password"
 import {
   InviteModalCloseButton,
   InviteModalContent,
@@ -19,26 +19,26 @@ import {
   PasswordSubmitButton,
   PasswordSubmitText,
   PasswordToggleButton,
-} from "./PasswordChangeModal.styles";
+} from "./PasswordChangeModal.styles"
 
 interface PasswordChangeModalProps {
-  visible: boolean;
-  currentPassword: string;
-  newPassword: string;
-  passwordConfirmation: string;
-  errors: PasswordErrors;
-  isChanging: boolean;
-  showCurrentPassword: boolean;
-  showNewPassword: boolean;
-  showPasswordConfirmation: boolean;
-  onCurrentPasswordChange: (value: string) => void;
-  onNewPasswordChange: (value: string) => void;
-  onPasswordConfirmationChange: (value: string) => void;
-  onToggleCurrentPassword: () => void;
-  onToggleNewPassword: () => void;
-  onTogglePasswordConfirmation: () => void;
-  onClose: () => void;
-  onSubmit: () => void;
+  visible: boolean
+  currentPassword: string
+  newPassword: string
+  passwordConfirmation: string
+  errors: PasswordErrors
+  isChanging: boolean
+  showCurrentPassword: boolean
+  showNewPassword: boolean
+  showPasswordConfirmation: boolean
+  onCurrentPasswordChange: (value: string) => void
+  onNewPasswordChange: (value: string) => void
+  onPasswordConfirmationChange: (value: string) => void
+  onToggleCurrentPassword: () => void
+  onToggleNewPassword: () => void
+  onTogglePasswordConfirmation: () => void
+  onClose: () => void
+  onSubmit: () => void
 }
 
 export const PasswordChangeModal = ({
@@ -93,7 +93,7 @@ export const PasswordChangeModal = ({
         ? "Ocultar confirmação da senha"
         : "Mostrar confirmação da senha",
     },
-  ];
+  ]
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
@@ -150,5 +150,5 @@ export const PasswordChangeModal = ({
         </InviteModalContent>
       </InviteModalOverlay>
     </Modal>
-  );
-};
+  )
+}

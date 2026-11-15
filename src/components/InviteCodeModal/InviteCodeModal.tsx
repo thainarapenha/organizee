@@ -1,7 +1,7 @@
-import { Modal } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { Modal } from "react-native"
+import { Ionicons } from "@expo/vector-icons"
 
-import theme from "@/theme/lightTheme";
+import theme from "@/theme/lightTheme"
 import {
   InviteButton,
   InviteButtonText,
@@ -12,13 +12,13 @@ import {
   InviteModalHeader,
   InviteModalOverlay,
   InviteModalTitle,
-} from "./InviteCodeModal.styles";
+} from "./InviteCodeModal.styles"
 
 interface InviteCodeModalProps {
-  visible: boolean;
-  inviteCode: string | null;
-  onClose: () => void;
-  onCopy: () => void;
+  visible: boolean
+  inviteCode: string | null
+  onClose: () => void
+  onCopy: () => void
 }
 
 export const InviteCodeModal = ({
@@ -47,4 +47,4 @@ export const InviteCodeModal = ({
       </InviteModalContent>
     </InviteModalOverlay>
   </Modal>
-);
+)

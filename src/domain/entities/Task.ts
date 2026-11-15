@@ -1,22 +1,22 @@
-import type { TaskOccurrence } from "@/domain/entities/TaskOccurrence";
+import type { TaskOccurrence } from "@/domain/entities/TaskOccurrence"
 
 export type TaskRoom =
   | "living_room"
   | "kitchen"
   | "bedroom"
-  | "bathroom";
+  | "bathroom"
 
-export type RecurrenceIntervalWeeks = 1 | 2 | 3 | 4;
+export type RecurrenceIntervalWeeks = 1 | 2 | 3 | 4
 
 export interface Task {
-  id: string;
-  apartmentId: string;
-  responsibleMemberId: string | null;
-  room: TaskRoom;
-  description: string;
-  recurrenceStartDate: string;
-  recurrenceIntervalWeeks: RecurrenceIntervalWeeks | null;
-  occurrences: TaskOccurrence[];
-  createdAt: string;
-  updatedAt: string;
+  id: string
+  apartmentId: string
+  responsibleMemberId: string | null
+  room: TaskRoom
+  description: string
+  recurrenceStartDate: string
+  recurrenceIntervalWeeks: RecurrenceIntervalWeeks | null
+  occurrences: TaskOccurrence[]
+  createdAt: string
+  updatedAt: string
 }

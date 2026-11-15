@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { Alert, Pressable } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react"
+import { Alert, Pressable } from "react-native"
+import { useNavigation } from "@react-navigation/native"
+import { Ionicons } from "@expo/vector-icons"
 
-import { Button } from "@/components/Button/Button";
-import { loginUseCase, getMyApartmentUseCase } from "@/infrastructure/factories/authFactory";
-import { ApiError } from "@/infrastructure/api/api";
-import theme from "@/theme/lightTheme";
+import { Button } from "@/components/Button/Button"
+import { loginUseCase, getMyApartmentUseCase } from "@/infrastructure/factories/authFactory"
+import { ApiError } from "@/infrastructure/api/api"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -20,57 +20,57 @@ import {
   ButtonContainer,
   PasswordInputContainer,
   PasswordInput,
-} from "./LoginPresenterScreen.styles";
+} from "./LoginPresenterScreen.styles"
 
 export const LoginPresenterScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>()
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleLogin = async () => {
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = email.trim().toLowerCase()
 
     if (!normalizedEmail || !password.trim()) {
-      Alert.alert("Atenção", "Preencha o e-mail e a senha.");
-      return;
+      Alert.alert("Atenção", "Preencha o e-mail e a senha.")
+      return
     }
 
     try {
-      setIsLoading(true);
+      setIsLoading(true)
 
       await loginUseCase.execute({
         email: normalizedEmail,
         password,
-      });
+      })
 
-      const apartment = await getMyApartmentUseCase.execute();
+      const apartment = await getMyApartmentUseCase.execute()
 
       if (apartment) {
-        navigation.replace("Dashboard");
+        navigation.replace("Dashboard")
       } else {
-        navigation.replace("ApartmentSetup");
+        navigation.replace("ApartmentSetup")
       }
     } catch (error) {
-      let message = "Não foi possível entrar. Tente novamente.";
+      let message = "Não foi possível entrar. Tente novamente."
 
       if (error instanceof ApiError) {
         if (error.status === 401) {
-          message = "E-mail ou senha incorretos.";
+          message = "E-mail ou senha incorretos."
         } else {
-          message = error.message;
+          message = error.message
         }
       } else if (error instanceof Error) {
-        message = error.message;
+        message = error.message
       }
 
-      Alert.alert("Erro ao entrar", message);
+      Alert.alert("Erro ao entrar", message)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   return (
     <Container>
@@ -143,5 +143,5 @@ export const LoginPresenterScreen = () => {
         </ButtonContainer>
       </Content>
     </Container>
-  );
-};
+  )
+}

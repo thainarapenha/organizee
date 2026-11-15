@@ -1,6 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons"
 
-import theme from "@/theme/lightTheme";
+import theme from "@/theme/lightTheme"
 import {
   OptionButton,
   OptionContent,
@@ -10,11 +10,11 @@ import {
   OptionTitle,
   Section,
   SectionTitle,
-} from "./ProfileSecuritySection.styles";
+} from "./ProfileSecuritySection.styles"
 
 interface ProfileSecuritySectionProps {
-  disabled: boolean;
-  onChangePassword: () => void;
+  disabled: boolean
+  onChangePassword: () => void
 }
 
 export const ProfileSecuritySection = ({
@@ -36,4 +36,4 @@ export const ProfileSecuritySection = ({
       </OptionRight>
     </OptionButton>
   </Section>
-);
+)

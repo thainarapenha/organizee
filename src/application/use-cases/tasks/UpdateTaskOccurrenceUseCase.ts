@@ -1,4 +1,4 @@
-import type { TaskRepository, UpdateTaskOccurrenceStatus } from "@/domain/repositories/TaskRepository";
+import type { TaskRepository, UpdateTaskOccurrenceStatus } from "@/domain/repositories/TaskRepository"
 
 export class UpdateTaskOccurrenceUseCase {
   constructor(
@@ -12,6 +12,6 @@ export class UpdateTaskOccurrenceUseCase {
     return this.taskRepository.updateOccurrenceStatus(
       occurrenceId,
       status,
-    );
+    )
   }
 }

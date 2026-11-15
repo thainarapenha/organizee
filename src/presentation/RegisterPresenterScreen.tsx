@@ -1,16 +1,16 @@
-import { useState } from "react";
-import { Alert, Pressable } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react"
+import { Alert, Pressable } from "react-native"
+import { useNavigation } from "@react-navigation/native"
+import { Ionicons } from "@expo/vector-icons"
 
-import { Button } from "@/components/Button/Button";
+import { Button } from "@/components/Button/Button"
 import {
   registerUseCase,
   loginUseCase,
   getMyApartmentUseCase,
-} from "@/infrastructure/factories/authFactory";
-import { ApiError } from "@/infrastructure/api/api";
-import theme from "@/theme/lightTheme";
+} from "@/infrastructure/factories/authFactory"
+import { ApiError } from "@/infrastructure/api/api"
+import theme from "@/theme/lightTheme"
 
 import {
   Container,
@@ -24,75 +24,75 @@ import {
   ButtonContainer,
   PasswordInput,
   PasswordInputContainer,
-} from "./RegisterPresenterScreen.styles";
+} from "./RegisterPresenterScreen.styles"
 
 export const RegisterPresenterScreen = () => {
-  const navigation = useNavigation<any>();
+  const navigation = useNavigation<any>()
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   const handleRegister = async () => {
-    const normalizedName = name.trim();
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedName = name.trim()
+    const normalizedEmail = email.trim().toLowerCase()
 
     if (!normalizedName || !normalizedEmail || !password) {
-      Alert.alert("Atenção", "Preencha todos os campos.");
-      return;
+      Alert.alert("Atenção", "Preencha todos os campos.")
+      return
     }
 
     if (password.length < 8) {
       Alert.alert(
         "Atenção",
         "A senha deve ter pelo menos 8 caracteres.",
-      );
-      return;
+      )
+      return
     }
 
     try {
-      setIsLoading(true);
+      setIsLoading(true)
 
       await registerUseCase.execute({
         name: normalizedName,
         email: normalizedEmail,
         password,
-      });
+      })
 
       await loginUseCase.execute({
         email: normalizedEmail,
         password,
-      });
+      })
 
-      const apartment = await getMyApartmentUseCase.execute();
+      const apartment = await getMyApartmentUseCase.execute()
 
       if (apartment) {
-        navigation.replace("Dashboard");
+        navigation.replace("Dashboard")
       } else {
-        navigation.replace("ApartmentSetup");
+        navigation.replace("ApartmentSetup")
       }
     } catch (error) {
-      let message = "Não foi possível realizar o cadastro. Tente novamente.";
+      let message = "Não foi possível realizar o cadastro. Tente novamente."
 
       if (error instanceof ApiError) {
         if (error.status === 409) {
-          message = "Este e-mail já está cadastrado.";
+          message = "Este e-mail já está cadastrado."
         } else if (error.status === 400) {
-          message = error.message;
+          message = error.message
         } else {
-          message = error.message;
+          message = error.message
         }
       } else if (error instanceof Error) {
-        message = error.message;
+        message = error.message
       }
 
-      Alert.alert("Erro ao cadastrar", message);
+      Alert.alert("Erro ao cadastrar", message)
     } finally {
-      setIsLoading(false);
+      setIsLoading(false)
     }
-  };
+  }
 
   return (
     <Container>
@@ -181,5 +181,5 @@ export const RegisterPresenterScreen = () => {
         </ButtonContainer>
       </Content>
     </Container>
-  );
-};
+  )
+}
