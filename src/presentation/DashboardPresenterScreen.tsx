@@ -18,7 +18,6 @@ import { toTaskItemData } from "@/utils/taskPresentation"
 
 import { TaskItem } from "@/components/TaskItem/TaskItem"
 import { WeekCalendar } from "@/components/WeekCalendar/WeekCalendar"
-import { BottomMenu } from "@/components/BottomMenu/BottomMenu"
 
 import {
   Container,
@@ -32,7 +31,18 @@ import {
   SectionHeader,
   SectionLabel,
   EmptyText,
+  MonthHeader,
+  AddTaskButton,
+  AddTaskText,
+  SeeTaskText,
+  ConfigButton,
+  DashboardHeader,
+  Greeting,
+  SeeTaskButton,
 } from "./DashboardPresenterScreen.styles"
+
+import { monthNames } from "@/utils/calendarLocale"
+
 import theme from "@/theme/lightTheme"
 
 type TabKey = "pending" | "done"
@@ -236,19 +246,37 @@ export const DashboardPresenterScreen = () => {
     return "TAREFAS PENDENTES"
   }
 
-  const monthName = currentDate
-    .toLocaleDateString("pt-BR", { month: "long" })
-    .replace(/^./, (letter) => letter.toUpperCase())
+  const fullMonth = monthNames[currentDate.getMonth()]
 
   return (
     <Container>
       <ScrollContainer>
-        <MonthButton>
-          <MonthText>
-            {monthName} {currentDate.getFullYear()}
-          </MonthText>
-          <Ionicons name="calendar-outline" size={18} />
-        </MonthButton>
+        <DashboardHeader>
+          <Greeting>task.io</Greeting>
+
+          <ConfigButton onPress={() => navigation.navigate("Profile")}>
+            <Ionicons name="settings-outline" size={28} color={theme.colors.text} />
+          </ConfigButton>
+        </DashboardHeader>
+
+        <MonthHeader>
+          <MonthButton>
+            <MonthText>
+              {fullMonth} {currentDate.getFullYear()}
+            </MonthText>
+            <Ionicons name="calendar-outline" size={18} />
+          </MonthButton>
+
+          <SeeTaskButton onPress={() => navigation.navigate("History")}>
+            <SeeTaskText>Ver histórico</SeeTaskText>
+            <Ionicons
+              name="eye-off-outline"
+              size={18}
+              color={theme.colors.text}
+            />
+          </SeeTaskButton>
+
+        </MonthHeader>
 
         <WeekCalendar />
 
@@ -287,6 +315,11 @@ export const DashboardPresenterScreen = () => {
           <>
             <SectionHeader>
               <SectionLabel>{renderSectionTitle()}</SectionLabel>
+
+              <AddTaskButton onPress={() => navigation.navigate("CreateTask")}>
+                <Ionicons name="add" size={18} color={theme.colors.white} />
+                <AddTaskText>Criar tarefa</AddTaskText>
+              </AddTaskButton>
             </SectionHeader>
 
             {displayedTasks.map((task) => (
@@ -314,23 +347,6 @@ export const DashboardPresenterScreen = () => {
           </EmptyText>
         )}
       </ScrollContainer>
-
-      <BottomMenu
-        onNavigate={(screen) => {
-          switch (screen) {
-            case "historico":
-              navigation.navigate("History")
-              break
-            case "criarTarefa":
-              navigation.navigate("CreateTask")
-              break
-            case "perfil":
-              navigation.navigate("Profile")
-              break
-          }
-        }}
-        onAddPress={() => navigation.navigate("CreateTask")}
-      />
     </Container>
   )
 }

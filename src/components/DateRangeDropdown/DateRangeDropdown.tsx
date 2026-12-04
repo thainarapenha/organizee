@@ -72,7 +72,7 @@ export const DateRangePicker = ({
       [selectedDate]: {
         selected: true,
         selectedColor: theme.colors.primary,
-        selectedTextColor: theme.colors.black,
+        selectedTextColor: theme.colors.white,
       },
     }
     : {}

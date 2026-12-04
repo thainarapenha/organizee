@@ -2,7 +2,7 @@ import styled from "styled-components/native";
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.background};
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 export const FormScroll = styled.ScrollView`
@@ -31,7 +31,7 @@ export const HeaderButton = styled.TouchableOpacity`
   border-radius: ${({ theme }) => theme.radii.button}px;
   align-items: center;
   justify-content: center;
-  background-color: ${({ theme }) => theme.colors.black};
+  background-color: ${({ theme }) => theme.colors.gray_100};
 `;
 
 export const Label = styled.Text`
@@ -40,9 +40,23 @@ export const Label = styled.Text`
   color: ${({ theme }) => theme.colors.black};
 `;
 
+export const TitleInput = styled.TextInput`
+  height: 48px;
+  padding: 0 16px;
+
+  border-width: 1px;
+  border-color: ${({ theme }) => theme.colors.black};
+  border-radius: 8px;
+
+  background-color: ${({ theme }) => theme.colors.white};
+
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  color: ${({ theme }) => theme.colors.black};
+`;
+
 export const SelectionGrid = styled.View`
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  row-gap: 10px;
 `;

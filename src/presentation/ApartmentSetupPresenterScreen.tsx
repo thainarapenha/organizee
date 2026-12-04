@@ -28,7 +28,7 @@ export const ApartmentSetupPresenterScreen = () => {
           <Title>Vamos organizar sua casa?</Title>
 
           <Subtitle>
-            Para começar, escolha como deseja participar de um apartamento.
+            Para começar, escolha como deseja organizar as tarefas da sua casa.
           </Subtitle>
 
           <OptionsContainer>
@@ -40,7 +40,7 @@ export const ApartmentSetupPresenterScreen = () => {
                 <Ionicons
                   name="home-outline"
                   size={28}
-                  color={theme.colors.black}
+                  color={theme.colors.white}
                 />
               </IconContainer>
 
@@ -48,8 +48,7 @@ export const ApartmentSetupPresenterScreen = () => {
                 <OptionTitle>Criar apartamento</OptionTitle>
 
                 <OptionDescription>
-                  Crie um novo apartamento e convide outras pessoas para
-                  organizar as tarefas juntos.
+                  Crie um apartamento e convide as pessoas que vão compartilhar as tarefas com você.
                 </OptionDescription>
 
                 <OptionFooter>
@@ -80,8 +79,7 @@ export const ApartmentSetupPresenterScreen = () => {
                 <OptionTitle>Entrar em apartamento</OptionTitle>
 
                 <OptionDescription>
-                  Já recebeu um código de convite? Utilize-o para entrar em
-                  um apartamento existente.
+                  Já recebeu um convite? Insira o código para entrar em um apartamento existente.
                 </OptionDescription>
 
                 <OptionFooter>

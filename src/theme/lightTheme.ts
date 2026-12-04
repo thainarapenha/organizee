@@ -1,6 +1,6 @@
 const theme = {
   colors: {
-    primary: "#FFBC03",
+    primary: "#2C5D98",
     success: "#01695B",
     danger: "#FE194E",
     warning: "#ED8E45",
@@ -13,7 +13,7 @@ const theme = {
     gray_300: "#BDBDBD",
     gray_500: "#757575",
 
-    background: "#F4F7FA",
+    background: "#EFEFEF",
     surface: "#FFFFFF",
     text: "#1B1F27",
     muted: "#8A93A3",

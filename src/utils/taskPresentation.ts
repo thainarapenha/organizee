@@ -1,18 +1,5 @@
-import { Ionicons } from "@expo/vector-icons"
-
-import type { TaskRoom } from "@/domain/entities/Task"
 import type { DashboardTask, TaskItemData } from "@/types/tasks"
 import { formatTaskDate } from "@/utils/date"
-
-export const ROOM_ICONS: Record<
-  TaskRoom,
-  keyof typeof Ionicons.glyphMap
-> = {
-  living_room: "home-outline",
-  kitchen: "restaurant-outline",
-  bedroom: "bed-outline",
-  bathroom: "water-outline",
-}
 
 export const toTaskItemData = (
   task: DashboardTask,
@@ -20,6 +7,7 @@ export const toTaskItemData = (
   return {
     id: task.id,
     title: task.description,
+    room: task.room,
     status:
       task.status === "completed"
         ? "concluido"
@@ -27,6 +15,5 @@ export const toTaskItemData = (
           ? "atrasado"
           : "pendente",
     date: formatTaskDate(task.scheduledDate),
-    icon: ROOM_ICONS[task.room],
   }
 }

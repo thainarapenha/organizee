@@ -4,7 +4,12 @@ export type TaskRoom =
   | "living_room"
   | "kitchen"
   | "bedroom"
+  | "balcony"
+  | "garage"
   | "bathroom"
+  | "laundry_area"
+  | "bills"
+  | "other"
 
 export type RecurrenceIntervalWeeks = 1 | 2 | 3 | 4
 

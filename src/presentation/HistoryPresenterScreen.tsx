@@ -4,9 +4,6 @@ import { Ionicons } from "@expo/vector-icons"
 
 import { HistorySection } from "@/components/HistorySection/HistorySection"
 import type { DropdownOption } from "@/components/Dropdown/Dropdown"
-import { useTaskHistory } from "@/hooks/useTaskHistory"
-import { getHistorySections } from "@/utils/history"
-import theme from "@/theme/lightTheme"
 
 import { HistoryFilterModalPresenterScreen } from "./HistoryFilterModalPresenterScreen"
 import {
@@ -22,6 +19,11 @@ import {
   Subtitle,
   TitleContainer,
 } from "./HistoryPresenterScreen.styles"
+
+import { useTaskHistory } from "@/hooks/useTaskHistory"
+import { getHistorySections } from "@/utils/history"
+
+import theme from "@/theme/lightTheme"
 
 export const HistoryPresenterScreen = () => {
   const [filterVisible, setFilterVisible] = useState(false)
@@ -130,8 +132,8 @@ export const HistoryPresenterScreen = () => {
           <FilterButton onPress={() => setFilterVisible(true)}>
             <Ionicons
               name="options-outline"
-              size={22}
-              color={theme.colors.black}
+              size={18}
+              color={theme.colors.white}
             />
           </FilterButton>
         </TitleContainer>

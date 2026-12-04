@@ -61,7 +61,7 @@ Repositório back-end no momento está privado.
 
 ##  O que falta com prioridade:
 - [ ] Recuperação de senha
-- [ ] Alteração de senha
+- [ ] Editar tarefa
 - [ ] Login com Google
 - [ ] Atualizar animações e feedback visual
 

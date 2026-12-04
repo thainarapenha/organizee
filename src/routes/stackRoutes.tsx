@@ -33,8 +33,8 @@ type StackHeaderProps = {
 }
 
 const headerTitles: Record<string, string> = {
-  CreateTask: "Criar tarefa",
-  History: "Histórico",
+  CreateTask: "Criar Tarefa",
+  History: "Histórico de tarefas",
 }
 
 const fallbackRoutes: Record<string, string | undefined> = {

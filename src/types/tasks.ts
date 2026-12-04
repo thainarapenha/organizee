@@ -1,13 +1,24 @@
-export type {
+import type {
   Task,
   TaskRoom,
   RecurrenceIntervalWeeks,
 } from "@/domain/entities/Task"
 
-export type {
+import type {
   TaskOccurrence,
   TaskOccurrenceStatus,
 } from "@/domain/entities/TaskOccurrence"
+
+export type {
+  Task,
+  TaskRoom,
+  RecurrenceIntervalWeeks,
+}
+
+export type {
+  TaskOccurrence,
+  TaskOccurrenceStatus,
+}
 
 export type TaskItemStatus = "pendente" | "atrasado" | "concluido"
 
@@ -25,7 +36,7 @@ export interface DashboardTask {
 export interface TaskItemData {
   id: string
   title: string
+  room: TaskRoom
   status: TaskItemStatus
   date: string
-  icon: string
 }

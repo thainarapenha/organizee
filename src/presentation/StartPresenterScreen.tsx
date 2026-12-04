@@ -2,45 +2,40 @@ import { useNavigation } from "@react-navigation/native"
 
 import { Button } from "@/components/Button/Button"
 
-import BannerImg from "@/assets/png/banner.jpeg"
+import BannerImg from "@/assets/png/taskio-logo.png"
 
 import {
   Container,
-  Banner,
   Content,
   Title,
   Subtitle,
   ButtonsContainer,
+  Banner,
 } from "./StartPresenterScreen.styles"
 
 export const StartPresenterScreen = () => {
-  const navigation = useNavigation()
+  const navigation = useNavigation<any>()
 
   return (
     <Container>
-      <Banner
-        source={BannerImg}
-        resizeMode="cover"
-      />
+      <Banner source={BannerImg} />
 
       <Content>
-        <Title>
-          Uma casa organizada começa aqui!
-        </Title>
+        <Title>Menos tarefas, mais tempo para você!</Title>
 
         <Subtitle>
-          Divida as tarefas, organize a rotina e mantenha tudo em ordem.
+          Organize as tarefas da casa, divida responsabilidades e acompanhe tudo em um só lugar.
         </Subtitle>
 
         <ButtonsContainer>
           <Button
-            title="Cadastre-se"
+            title="Criar minha conta"
             variant="filled"
             onPress={() => navigation.navigate("Register")}
           />
 
           <Button
-            title="Já tem uma conta? Entre"
+            title="Já tenho uma conta"
             variant="outline"
             onPress={() => navigation.navigate("Login")}
           />

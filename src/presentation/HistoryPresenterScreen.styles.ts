@@ -2,7 +2,7 @@ import styled from "styled-components/native";
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.background};
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 export const HeaderContainer = styled.View`
@@ -13,7 +13,7 @@ export const Content = styled.View`
   flex: 1;
   padding: 0 8% 0;
   height: 85%;
-  background-color: ${({ theme }) => theme.colors.background};
+  background-color: ${({ theme }) => theme.colors.white};
 `;
 
 export const TitleContainer = styled.View`
@@ -30,8 +30,8 @@ export const Subtitle = styled.Text`
 `;
 
 export const FilterButton = styled.TouchableOpacity`
-  width: 46px;
-  height: 46px;
+  width: 32px;
+  height: 32px;
 
   margin-left: 16px;
 
