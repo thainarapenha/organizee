@@ -1,10 +1,10 @@
-# Organizee
+# Task.io
 
-<img width="4096" height="3072" alt="Mock-Organizee" src="https://github.com/user-attachments/assets/d6765914-d2af-4d76-b544-09ddf6a3e7ac" />
+<img width="4096" height="3072" alt="banner-task-io" src="https://github.com/user-attachments/assets/96e54acb-9f94-4af3-a145-49edbb72ce74" />
 
 É uma aplicação mobile voltada à organização de tarefas e responsabilidades compartilhadas entre moradores de uma mesma casa ou apartamento.
 
-O projeto surgiu a partir de uma referência de UI/UX publicada no Behance, utilizada como ponto de partida para a concepção visual. A partir dela, foram desenvolvidos fluxos de navegação e experiências próprias, alinhados às regras de negócio e à proposta do produto.
+O projeto surgiu a partir da percepção de uma dificuldade comum em moradias compartilhadas. A partir disso, foram desenvolvidos fluxos de navegação, alinhados às regras de negócio desenvolvida e à proposta do produto.
 
 A aplicação busca facilitar a convivência em moradias compartilhadas, permitindo organizar atividades domésticas, distribuir responsabilidades e acompanhar as tarefas da casa de forma colaborativa.
 
@@ -80,13 +80,13 @@ Repositório back-end no momento está privado.
 Clonando o repositório:
 
 ```
-https://github.com/thainarapenha/organizee.git
+https://github.com/thainarapenha/task-io.git
 ```
 
 Entrar na pasta do projeto:
 
 ```
-cd organizee
+cd task-io
 ```
 
 Instalando todos os pacotes:
