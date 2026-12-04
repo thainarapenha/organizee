@@ -1,6 +1,5 @@
 import styled from "styled-components/native";
 
-
 export const ClearSelectionButton = styled.TouchableOpacity`
   width: 100%;
   height: 48px;

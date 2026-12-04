@@ -114,10 +114,6 @@ export const ProfilePresenterScreen = () => {
   return (
     <Container>
       <ScrollContainer>
-        <Header>
-          <Title>Meu perfil</Title>
-          <Subtitle>Gerencie sua conta e seu apartamento.</Subtitle>
-        </Header>
 
         {renderProfileContent()}
 
@@ -125,6 +121,7 @@ export const ProfilePresenterScreen = () => {
           disabled={password.isChangingPassword}
           onChangePassword={password.openPasswordModal}
         />
+
         <ProfileExitSection
           hasApartment={Boolean(apartment)}
           isActionInProgress={apartmentActions.isActionInProgress}
@@ -140,6 +137,7 @@ export const ProfilePresenterScreen = () => {
         onClose={() => apartmentActions.setIsInviteModalVisible(false)}
         onCopy={apartmentActions.copyInviteCode}
       />
+
       <PasswordChangeModal
         visible={password.isPasswordModalVisible}
         currentPassword={password.currentPassword}

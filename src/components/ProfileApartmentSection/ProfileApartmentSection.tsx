@@ -5,7 +5,6 @@ import type { Apartment, ApartmentMember } from "@/domain/entities/Apartment"
 import theme from "@/theme/lightTheme"
 
 import {
-  ApartmentName,
   MemberActionButton,
   MemberActionText,
   MemberActions,
@@ -24,7 +23,6 @@ import {
   OptionRight,
   OptionTitle,
   Section,
-  SectionTitle,
   StateText,
 } from "./ProfileApartmentSection.styles"
 
@@ -65,13 +63,11 @@ export const ProfileApartmentSection = ({
 
   return (
     <Section>
-      <SectionTitle>MEU APARTAMENTO</SectionTitle>
       {apartment ? (
         <>
-          <ApartmentName>{apartment.name}</ApartmentName>
           <OptionButton onPress={onToggleMembers}>
             <OptionIcon>
-              <Ionicons name="people-outline" size={22} color={theme.colors.success} />
+              <Ionicons name="people-outline" size={22} />
             </OptionIcon>
             <OptionContent>
               <OptionTitle>Membros do apartamento</OptionTitle>
@@ -139,7 +135,7 @@ export const ProfileApartmentSection = ({
           {isAdmin && (
             <OptionButton disabled={isGeneratingInvite} onPress={onGenerateInvite}>
               <OptionIcon>
-                <Ionicons name="person-add-outline" size={22} color={theme.colors.success} />
+                <Ionicons name="person-add-outline" size={22} color={theme.colors.text} />
               </OptionIcon>
               <OptionContent>
                 <OptionTitle>Convidar pessoas</OptionTitle>

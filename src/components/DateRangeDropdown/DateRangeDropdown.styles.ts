@@ -12,7 +12,7 @@ export const Label = styled.Text`
 `;
 
 export const DropdownButton = styled.TouchableOpacity`
-  height: 58px;
+  height: 48px;
   padding: 0 16px;
 
   border-width: 1px;

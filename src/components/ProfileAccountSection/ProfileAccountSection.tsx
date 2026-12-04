@@ -35,14 +35,15 @@ export const ProfileAccountSection = ({
 
   return (
     <Section>
-      <SectionTitle>MINHA CONTA</SectionTitle>
       <UserCard>
         <Avatar>
           <AvatarText>{getInitials(user.name)}</AvatarText>
         </Avatar>
+
         <UserInfo>
           <UserName>{user.name}</UserName>
           <UserEmail>{user.email}</UserEmail>
+
           {apartment && (
             <RoleBadge isAdmin={isAdmin}>
               <RoleText isAdmin={isAdmin}>

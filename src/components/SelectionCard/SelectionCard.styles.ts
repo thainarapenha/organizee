@@ -1,15 +1,15 @@
 import styled from "styled-components/native";
 
 export const Container = styled.TouchableOpacity<{ selected: boolean }>`
-  width: 48%;
-  height: 48px;
+  width: 32%;
+  height: 84px;
 
-  flex-direction: row;
+  flex-direction: column;
 
   align-items: center;
   justify-content: center;
 
-  padding: 0 10px;
+  padding: 8px 4px;
 
   border-width: 1px;
   border-radius: 8px;
@@ -26,14 +26,16 @@ export const Container = styled.TouchableOpacity<{ selected: boolean }>`
 `;
 
 export const IconContainer = styled.View`
-  margin-right: 8%;
+  margin-bottom: 4px;
 `;
 
 export const Label = styled.Text<{ selected: boolean }>`
   font-size: ${({ theme }) => theme.font_size.md}px;
 
+  text-align: center;
+
   color: ${({ theme, selected }) =>
     selected
-      ? theme.colors.black
+      ? theme.colors.white
       : theme.colors.black};
 `;

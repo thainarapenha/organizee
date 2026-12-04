@@ -57,7 +57,7 @@ export const IconContainer = styled.View<{
   background-color: ${({ variant }) =>
     variant === "create"
       ? theme.colors.primary
-      : theme.colors.secondary};
+      : theme.colors.success};
 `;
 
 export const OptionContent = styled.View`

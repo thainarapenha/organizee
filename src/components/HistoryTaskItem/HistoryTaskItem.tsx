@@ -1,56 +1,45 @@
-import { Ionicons } from "@expo/vector-icons"
-
 import type { TaskHistoryItem } from "@/domain/entities/TaskHistory"
 import { formatDate as formatDateOnly } from "@/utils/formatDate"
-import { ROOM_ICONS } from "@/utils/taskPresentation"
-import theme from "@/theme/lightTheme"
+import { roomLabels } from "@/constants/rooms"
 
 import {
   Container,
-  IconContainer,
-  Content,
-  TaskInfo,
+  SideBar,
+  InfoContainer,
+  Room,
   Title,
-  Date as TaskDate,
-  StatusContainer,
+  Date,
+  DetailsContainer,
   Status,
   Responsible,
 } from "./HistoryTaskItem.styles"
-
-interface HistoryTaskItemProps {
-  task: TaskHistoryItem
-}
 
 const formatScheduledDate = (value: string | null) =>
   value
     ? formatDateOnly(/^\d{4}-\d{2}-\d{2}/.exec(value)?.[0] ?? value)
     : "Data não informada"
 
+interface HistoryTaskItemProps {
+  task: TaskHistoryItem
+}
+
 export const HistoryTaskItem = ({ task }: HistoryTaskItemProps) => {
   const responsibleName = task.responsible.name ?? "Não informado"
 
   return (
     <Container>
-      <IconContainer>
-        <Ionicons
-          name={ROOM_ICONS[task.room]}
-          size={22}
-          color={theme.colors.black}
-        />
-      </IconContainer>
+      <SideBar />
 
-      <Content>
-        <TaskInfo>
-          <Title>{task.description}</Title>
+      <InfoContainer>
+        <Room>{roomLabels[task.room]}</Room>
+        <Title>{task.description}</Title>
+        <Date>{formatScheduledDate(task.scheduledDate)}</Date>
+      </InfoContainer>
 
-          <TaskDate>{formatScheduledDate(task.scheduledDate)}</TaskDate>
-        </TaskInfo>
-
-        <StatusContainer>
-          <Status status="concluido">Concluída</Status>
-          <Responsible>{responsibleName}</Responsible>
-        </StatusContainer>
-      </Content>
+      <DetailsContainer>
+        <Status>Concluída</Status>
+        <Responsible>{responsibleName}</Responsible>
+      </DetailsContainer>
     </Container>
   )
 }

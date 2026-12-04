@@ -1,4 +1,3 @@
-
 import styled, { css } from "styled-components/native";
 
 type ButtonVariant = "filled" | "outline";
@@ -45,6 +44,6 @@ export const Text = styled.Text<ButtonStyleProps>`
     disabled
       ? theme.colors.gray_500
       : variant === "filled"
-        ? theme.colors.black
+        ? theme.colors.white
         : theme.colors.primary};
 `;

@@ -26,7 +26,6 @@ export const ProfileExitSection = ({
   onLogout,
 }: ProfileExitSectionProps) => (
   <Section>
-    <SectionTitle>SAIR</SectionTitle>
     {hasApartment && (
       <LeaveButton disabled={isActionInProgress} onPress={onLeaveApartment}>
         <Ionicons name="exit-outline" size={22} color={theme.colors.danger} />

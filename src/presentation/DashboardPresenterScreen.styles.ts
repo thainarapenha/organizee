@@ -6,7 +6,7 @@ interface TabProps {
 
 export const Container = styled.View`
   flex: 1;
-  background-color: ${({ theme }) => theme.colors.background};
+  background-color: ${({ theme }) => theme.colors.surface};
 `;
 
 export const ScrollContainer = styled.ScrollView.attrs({
@@ -25,12 +25,11 @@ export const MonthButton = styled.View`
   flex-direction: row;
   align-items: center;
   gap: 6px;
-  margin-bottom: 20px;
 `;
 
 export const MonthText = styled.Text`
   color: ${({ theme }) => theme.colors.text};
-  font-size: ${({ theme }) => theme.font_size.xl}px;
+  font-size: ${({ theme }) => theme.font_size.md}px;
   font-family: ${({ theme }) => theme.font_family.bold};
 `;
 
@@ -71,6 +70,7 @@ export const TabCount = styled.Text<TabProps>`
 export const SectionHeader = styled.View`
   flex-direction: row;
   align-items: center;
+  justify-content: space-between;
   margin-top: 24px;
   margin-bottom: 12px;
 `;
@@ -90,3 +90,63 @@ export const EmptyText = styled.Text`
   font-size: ${({ theme }) => theme.font_size.sm}px;
   font-family: ${({ theme }) => theme.font_family.regular};
 `;
+
+export const MonthHeader = styled.View`
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+`
+
+export const DashboardHeader = styled.View`
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+`
+
+export const Greeting = styled.Text`
+  color: ${({ theme }) => theme.colors.black};
+  font-size: ${({ theme }) => theme.font_size.xl}px;
+  font-family: ${({ theme }) => theme.font_family.bold};
+`
+
+export const ConfigButton = styled.TouchableOpacity`
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+`
+
+export const AddTaskButton = styled.TouchableOpacity`
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 8px;
+  border-radius: 8px;
+  background-color: ${({ theme }) => theme.colors.primary};
+`
+
+export const AddTaskText = styled.Text`
+  margin-left: 4px;
+  color: ${({ theme }) => theme.colors.white};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.medium};
+`
+
+export const SeeTaskButton = styled.TouchableOpacity`
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-bottom-width: 1px;
+  border-bottom-color: ${({ theme }) => theme.colors.text};
+  background-color: transparent;
+`
+
+export const SeeTaskText = styled.Text`
+  margin-right: 4px;
+  color: ${({ theme }) => theme.colors.text};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.medium};
+`

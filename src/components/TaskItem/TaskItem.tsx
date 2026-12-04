@@ -1,14 +1,16 @@
-import { useState } from "react"
+import React, { useState } from "react"
 import { Ionicons } from "@expo/vector-icons"
 import { Swipeable } from "react-native-gesture-handler"
 
 import type { TaskItemData } from "@/types/tasks"
+import { roomLabels } from "@/constants/rooms"
 import theme from "@/theme/lightTheme"
 
 import {
   Container,
-  IconContainer,
+  SideBar,
   InfoContainer,
+  Room,
   Title,
   StatusContainer,
   Status,
@@ -18,6 +20,12 @@ import {
   ActionButton,
   ActionText,
 } from "./TaskItem.styles"
+
+const STATUS_LABELS = {
+  pendente: "Pendente",
+  atrasado: "Atrasada",
+  concluido: "Concluída",
+} as const
 
 interface TaskItemProps {
   task: TaskItemData
@@ -38,6 +46,7 @@ export const TaskItem = ({
 }: TaskItemProps) => {
   const isReadOnly = readOnly || task.status === "concluido"
   const hasActions = !isReadOnly && Boolean(onEdit || onDelete)
+
   const [localCompleted, setLocalCompleted] = useState(
     task.status === "concluido"
   )
@@ -47,11 +56,7 @@ export const TaskItem = ({
     : localCompleted
 
   const handleToggle = () => {
-    if (isUpdating) {
-      return
-    }
-
-    if (!onToggle && isReadOnly) {
+    if (isUpdating || (!onToggle && isReadOnly)) {
       return
     }
 
@@ -69,13 +74,13 @@ export const TaskItem = ({
       ? "pendente"
       : task.status
 
+  const roomLabel = roomLabels[task.room]
+  const statusLabel = STATUS_LABELS[currentStatus]
+
   const renderRightActions = () => (
     <ActionsContainer>
       {onEdit && !isReadOnly && (
-        <ActionButton
-          variant="edit"
-          onPress={onEdit}
-        >
+        <ActionButton variant="edit" onPress={onEdit}>
           <Ionicons
             name="create-outline"
             size={22}
@@ -86,10 +91,7 @@ export const TaskItem = ({
       )}
 
       {onDelete && !isReadOnly && (
-        <ActionButton
-          variant="delete"
-          onPress={onDelete}
-        >
+        <ActionButton variant="delete" onPress={onDelete}>
           <Ionicons
             name="trash-outline"
             size={22}
@@ -103,28 +105,21 @@ export const TaskItem = ({
 
   return (
     <Swipeable
-      renderRightActions={hasActions
-        ? renderRightActions
-        : undefined}
+      renderRightActions={hasActions ? renderRightActions : undefined}
       overshootRight={false}
       friction={2}
       rightThreshold={40}
     >
       <Container>
-        <IconContainer>
-          <Ionicons
-            name={task.icon as keyof typeof Ionicons.glyphMap}
-            size={22}
-          />
-        </IconContainer>
+        <SideBar status={currentStatus} />
 
         <InfoContainer>
+          <Room>{roomLabel}</Room>
+
           <Title completed={completed}>{task.title}</Title>
 
           <StatusContainer>
-            <Status status={currentStatus}>
-              {currentStatus}
-            </Status>
+            <Status status={currentStatus}>{statusLabel}</Status>
             <Date>{task.date}</Date>
           </StatusContainer>
         </InfoContainer>

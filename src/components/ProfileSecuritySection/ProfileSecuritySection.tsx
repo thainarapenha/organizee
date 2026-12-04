@@ -22,10 +22,9 @@ export const ProfileSecuritySection = ({
   onChangePassword,
 }: ProfileSecuritySectionProps) => (
   <Section>
-    <SectionTitle>SEGURANÇA</SectionTitle>
     <OptionButton disabled={disabled} onPress={onChangePassword}>
       <OptionIcon>
-        <Ionicons name="lock-closed-outline" size={22} color={theme.colors.success} />
+        <Ionicons name="lock-closed-outline" size={22} />
       </OptionIcon>
       <OptionContent>
         <OptionTitle>Alterar senha</OptionTitle>

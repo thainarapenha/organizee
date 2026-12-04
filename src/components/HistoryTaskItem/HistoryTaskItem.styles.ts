@@ -1,95 +1,77 @@
-import styled from "styled-components/native";
-
-type HistoryStatus =
-  | "concluido"
-  | "atrasado"
-  | "pendente"
-  | "Concluída"
-  | "Atrasada"
-  | "Pendente";
+import styled from "styled-components/native"
 
 export const Container = styled.View`
   width: 100%;
-  min-height: 76px;
-
-  padding: 12px;
+  min-height: 92px;
 
   flex-direction: row;
   align-items: center;
 
-  border-radius: 10px;
+  margin-vertical: 4px;
+  padding-right: 4%;
+
+  border-radius: 12px;
+  border-width: 1px;
+  border-color: ${({ theme }) => theme.colors.gray_50};
 
   background-color: ${({ theme }) => theme.colors.white};
-`;
+`
 
-export const IconContainer = styled.View`
-  width: 42px;
-  height: 42px;
-
+export const SideBar = styled.View`
+  width: 8px;
+  align-self: stretch;
   margin-right: 12px;
 
-  border-radius: 21px;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
 
-  align-items: center;
+  background-color: ${({ theme }) => theme.colors.success};
+`
+
+export const InfoContainer = styled.View`
+  flex: 1;
   justify-content: center;
+`
 
-  background-color: ${({ theme }) => theme.colors.primary};
-`;
-
-export const Content = styled.View`
-  flex: 1;
-
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-`;
-
-export const TaskInfo = styled.View`
-  flex: 1;
-`;
+export const Room = styled.Text`
+  color: ${({ theme }) => theme.colors.gray_500};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.medium};
+`
 
 export const Title = styled.Text`
-  font-size: ${({ theme }) => theme.font_size.md}px;
-  font-weight: 600;
-
   color: ${({ theme }) => theme.colors.black};
-`;
+
+  font-size: ${({ theme }) => theme.font_size.md}px;
+  font-family: ${({ theme }) => theme.font_family.bold};
+`
 
 export const Date = styled.Text`
   margin-top: 4px;
 
-  font-size: ${({ theme }) => theme.font_size.sm}px;
-
   color: ${({ theme }) => theme.colors.black};
-`;
 
-export const StatusContainer = styled.View`
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.regular};
+`
+
+export const DetailsContainer = styled.View`
   align-items: flex-end;
-  margin-left: 12px;
-`;
+  justify-content: center;
 
-export const Status = styled.Text<{ status: HistoryStatus }>`
-  font-size: ${({ theme }) => theme.font_size.ssm}px;
-  font-weight: 600;
+  margin-left: 8px;
+`
 
-  color: ${({ theme, status }) => {
-    switch (status) {
-      case "concluido":
-        return theme.colors.success;
-
-      case "atrasado":
-        return theme.colors.danger;
-
-      default:
-        return theme.colors.primary;
-    }
-  }};
-`;
+export const Status = styled.Text`
+  color: ${({ theme }) => theme.colors.success};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.medium};
+`
 
 export const Responsible = styled.Text`
   margin-top: 4px;
 
-  font-size: ${({ theme }) => theme.font_size.ssm}px;
-
-  color: ${({ theme }) => theme.colors.black};
-`;
+  color: ${({ theme }) => theme.colors.gray_500};
+  font-size: ${({ theme }) => theme.font_size.sm}px;
+  font-family: ${({ theme }) => theme.font_family.regular};
+`
